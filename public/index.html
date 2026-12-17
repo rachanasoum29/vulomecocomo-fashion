@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Thoughtful wardrobe staples, made to be lived in. Discover the VULOMECOCOMO FASHION collection.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>VULOMECOCOMO FASHION — Considered, always</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { paper: "#f7f5f0", ink: "#24231f", olive: "#777b62", sand: "#e9e5dc" }, fontFamily: { editorial: ["Georgia", "serif"], sans: ["Arial", "sans-serif"] } } } };
+  </script>
+  <style>
+    :root{--paper:#f7f5f0;--ink:#24231f;--muted:#77766f;--line:#dedbd3;--olive:#777b62;--serif:"Iowan Old Style",Georgia,serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    button,input,select{font:inherit}
+    button{color:inherit}
+    .serif{font-family:var(--serif)}
+    .eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase}
+    .site-header{height:100px;background:rgba(247,245,240,.98);border-top:8px solid var(--ink);border-bottom:1px solid rgba(36,35,31,.1);z-index:30}
+    .wordmark{font-family:var(--serif);font-size:22px;letter-spacing:.17em;white-space:nowrap}
+    .brand-mark{width:44px;height:44px;flex:none}
+    .nav-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s}
+    .nav-link:hover{opacity:.55}
+    .desktop-nav{margin-left:auto;margin-right:32px}
+    .icon-button{width:44px;height:44px;display:grid;place-items:center;position:relative;transition:background .2s}
+    .icon-button:hover{background:#eeece5}
+    .icon-button svg,.heart-button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+    .bag-count{position:absolute;right:2px;top:3px;min-width:16px;height:16px;border-radius:20px;background:var(--ink);color:white;font-size:9px;display:grid;place-items:center;padding:0 4px}
+    .hero{min-height:520px;background:#e8e4dc}
+    .hero-photo{background-image:url("images/cover.jpg");background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:contain}
+    .hero-copy{background:#ece9e1}
+    .primary-button{background:var(--ink);color:#fff;border:1px solid var(--ink);transition:all .2s}
+    .primary-button:hover{background:transparent;color:var(--ink)}
+    .outline-button{border:1px solid var(--line);transition:all .2s}
+    .outline-button:hover{border-color:var(--ink)}
+    .product-image{background:#ebe9e3;overflow:hidden;position:relative;aspect-ratio:3/4}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+    .product-card:hover .product-image img{transform:scale(1.035)}
+    .heart-button{width:36px;height:36px;border-radius:50%;background:rgba(247,245,240,.9);display:grid;place-items:center;transition:transform .2s,background .2s}
+    .heart-button:hover{transform:scale(1.08);background:white}
+    .heart-button.saved svg{fill:#8c625b;stroke:#8c625b}
+    .swatch{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15);vertical-align:middle}
+    .drawer-backdrop,.modal-backdrop{position:fixed;inset:0;background:rgba(24,23,20,.36);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+    .drawer-backdrop.open,.modal-backdrop.open{opacity:1;pointer-events:auto}
+    .drawer{position:fixed;z-index:51;right:0;top:0;height:100dvh;width:min(460px,100%);background:var(--paper);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+    .drawer.open{transform:translateX(0)}
+    .drawer-scroll{overflow:auto;flex:1}
+    .search-panel{position:fixed;z-index:20;inset:100px 0 auto;background:var(--paper);border-bottom:1px solid var(--line);padding:24px max(24px,calc((100vw - 1200px)/2));transform:translateY(-120%);transition:transform .28s}
+    .search-panel.open{transform:translateY(0)}
+    .search-input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 0;font:28px var(--serif);outline:none}
+    .search-input::placeholder{color:#aaa69b}
+    .modal{position:relative;width:min(620px,calc(100% - 32px));max-height:90dvh;overflow:auto;background:var(--paper);padding:32px}
+    .size-chip{min-width:46px;height:42px;border:1px solid var(--line);transition:all .2s}
+    .size-chip:hover,.size-chip.selected{border-color:var(--ink);background:var(--ink);color:white}
+    .size-chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:#efede7}
+    .color-chip{width:25px;height:25px;border-radius:50%;border:1px solid rgba(0,0,0,.15);position:relative}
+    .color-chip.selected:after{content:"";position:absolute;inset:-4px;border:1px solid var(--ink);border-radius:50%}
+    .thumb{width:74px;height:92px;object-fit:cover;cursor:pointer;opacity:.65;border:1px solid transparent}
+    .thumb.selected{opacity:1;border-color:var(--ink)}
+    .toast{position:fixed;z-index:80;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--ink);color:white;padding:13px 20px;font-size:12px;pointer-events:none}
+    .toast.show{transform:translate(-50%,0);opacity:1}
+    .detail-main-image{background:#ebe9e3;aspect-ratio:4/5}
+    .detail-main-image img{width:100%;height:100%;object-fit:cover}
+    .progress-track{height:3px;background:#e5e2db}
+    .progress-fill{height:100%;background:var(--olive);transition:width .25s}
+    .cart-qty button{width:26px;height:26px;border:1px solid var(--line);display:grid;place-items:center}
+    .cart-qty button:hover{border-color:var(--ink)}
+    @media(max-width:640px){
+      .site-header{height:64px;border-top:0}.wordmark{font-size:10px;letter-spacing:.02em}.brand-mark{width:26px;height:26px}.icon-button{width:28px;height:38px}
+      .desktop-nav{display:flex;gap:.4rem;margin-right:6px}.nav-link{font-size:8px;letter-spacing:.04em}.search-panel{inset:64px 0 auto;padding:18px 22px}
+      .hero{min-height:0}.hero-copy{min-height:310px}.hero-photo{min-height:330px}
+      .product-image{aspect-ratio:3/4}.modal{padding:24px 18px}
+    }
+    @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:16px;letter-spacing:.08em}.desktop-nav{gap:1rem;margin-right:16px}.nav-link{font-size:10px}.icon-button{width:34px}}
+    @media(min-width:1280px){.wordmark{font-size:28px}}
+    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:9px;letter-spacing:0}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
+  </style>
+</head>
+<body>
+  <header class="site-header sticky top-0 flex items-center justify-between px-3 md:px-10 lg:px-20 xl:px-[6.7vw]">
+    <a href="#" class="wordmark flex items-center gap-1" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false"><img src="favicon.svg" class="brand-mark" alt=""><span>VULOMECOCOMO FASHION</span></a>
+    <nav class="desktop-nav flex items-center gap-9" aria-label="Main navigation">
+      <a class="nav-link" href="#shop" onclick="setCategory('All')">Shop All</a><a class="nav-link" href="#shop" onclick="setCategory('Shirts')">Shirts</a><a class="nav-link" href="#shop" onclick="setCategory('Dresses')">Dresses</a>
+    </nav>
+    <div class="flex items-center gap-1">
+      <button class="icon-button" aria-label="Search" onclick="toggleSearch()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="icon-button" aria-label="Wishlist" onclick="openDrawer('wishlist')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button>
+      <button class="icon-button" aria-label="Shopping bag" onclick="openDrawer('bag')"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="bagCount">0</span></button>
+    </div>
+  </header>
+  <section id="searchPanel" class="search-panel" aria-label="Search products">
+    <div class="flex items-center gap-4"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" class="search-input" type="search" placeholder="Search the collection" oninput="renderProducts()" aria-label="Search by product or category"><button onclick="toggleSearch(false)" class="eyebrow">Close</button></div>
+  </section>
+  <main>
+    <div id="shopView">
+      <section class="hero grid md:grid-cols-2">
+        <div class="hero-copy flex items-center px-8 py-14 md:px-16 lg:px-24">
+          <div class="max-w-md">
+            <p class="eyebrow text-olive mb-6">The new season · 2026</p>
+            <h1 class="serif text-5xl md:text-6xl lg:text-7xl leading-[1.03] tracking-[-.045em]">A softer<br>kind of <i>statement.</i></h1>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Considered pieces for the everyday. Natural textures, thoughtful details, and room to make them your own.</p>
+            <a href="#shop" class="primary-button inline-flex mt-8 px-7 py-4 text-[10px] tracking-[.18em] uppercase">Shop collection <span class="ml-8">→</span></a>
+            <div class="eyebrow mt-12 text-stone-500">01 — 03 &nbsp; Quiet essentials</div>
+          </div>
+        </div>
+        <div class="hero-photo min-h-[410px] md:min-h-[590px]" role="img" aria-label="Women in relaxed, timeless wardrobe essentials"></div>
+      </section>
+      <section id="shop" class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
+        <div class="mb-9"><p class="eyebrow text-olive mb-3">Made for your everyday</p><h2 class="serif text-4xl md:text-5xl tracking-tight">The collection</h2></div>
+        <div id="productGrid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-14"></div>
+      </section>
+    </div>
+    <div id="detailView" class="hidden"></div>
+  </main>
+  <footer class="px-6 py-10 md:px-10">
+    <div class="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 border-t border-black/10 pt-8 md:flex-row md:items-end">
+      <div><div class="wordmark flex items-center gap-1"><img src="favicon.svg" class="brand-mark" alt=""><span>VULOMECOCOMO FASHION</span></div><p class="mt-2 text-xs text-stone-500">Thoughtful clothing, made to be lived in.</p></div>
+      <div class="eyebrow text-stone-500">© 2026 VULOMECOCOMO FASHION <span class="mx-3">·</span> Considered, always</div>
+    </div>
+  </footer>
+  <div id="backdrop" class="drawer-backdrop" onclick="closeDrawers()"></div>
+  <aside id="bagDrawer" class="drawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+    <div class="flex items-center justify-between border-b border-black/10 px-6 py-5"><div><p class="eyebrow text-stone-500">Your edit</p><h2 class="serif mt-1 text-2xl">Shopping bag <span id="bagHeadingCount" class="text-base text-stone-500"></span></h2></div><button class="icon-button" aria-label="Close shopping bag" onclick="closeDrawers()">✕</button></div>
+    <div id="bagContents" class="drawer-scroll px-6"></div>
+    <div id="bagFooter" class="border-t border-black/10 px-6 py-5"></div>
+  </aside>
+  <aside id="wishlistDrawer" class="drawer" aria-label="Wishlist" aria-modal="true" role="dialog">
+    <div class="flex items-center justify-between border-b border-black/10 px-6 py-5"><div><p class="eyebrow text-stone-500">Your favourites</p><h2 class="serif mt-1 text-2xl">Saved pieces</h2></div><button class="icon-button" aria-label="Close wishlist" onclick="closeDrawers()">✕</button></div>
+    <div id="wishlistContents" class="drawer-scroll px-6 py-5"></div>
+  </aside>
+  <div id="modalBackdrop" class="modal-backdrop grid place-items-center" onclick="if(event.target===this)closeSizeGuide()">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle">
+      <button onclick="closeSizeGuide()" class="absolute right-5 top-5 text-xl" aria-label="Close size guide">×</button>
+      <p class="eyebrow text-olive">A considered fit</p><h2 id="sizeGuideTitle" class="serif mt-2 text-3xl">Size guide</h2><p class="mt-3 text-sm leading-6 text-stone-600">Measurements are body measurements. If you are between sizes, we recommend choosing the larger size.</p>
+      <div class="mt-7 overflow-x-auto"><table class="w-full min-w-[460px] border-collapse text-left text-xs"><thead><tr class="eyebrow border-b border-black/15 text-stone-500"><th class="py-3">Size</th><th>Bust cm / in</th><th>Waist cm / in</th><th>Hips cm / in</th><th>Length cm / in</th></tr></thead><tbody class="divide-y divide-black/10">
+        <tr><td class="py-3">XS</td><td>80 / 31.5</td><td>62 / 24.5</td><td>88 / 34.5</td><td>62 / 24.5</td></tr><tr><td class="py-3">S</td><td>84 / 33</td><td>66 / 26</td><td>92 / 36</td><td>64 / 25</td></tr><tr><td class="py-3">M</td><td>90 / 35.5</td><td>72 / 28.5</td><td>98 / 38.5</td><td>66 / 26</td></tr><tr><td class="py-3">L</td><td>96 / 38</td><td>78 / 31</td><td>104 / 41</td><td>68 / 27</td></tr><tr><td class="py-3">XL</td><td>102 / 40</td><td>84 / 33</td><td>110 / 43.5</td><td>70 / 27.5</td></tr>
+      </tbody></table></div><p class="mt-5 text-xs text-stone-500">Need a hand? Our atelier team is happy to help with fit.</p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      {id:"01",name:"The Everyday Shirt",category:"Shirts",price:148,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/shop1.jpg","photo-1598033129183-c4f50c736f10","photo-1596755094514-f87e34085b2c"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
+      {id:"02",name:"Sculpted Poplin Shirt",category:"Shirts",price:168,colors:[["Ivory","#e7e2d7"],["Ink","#33353a"]],images:["images/shop2.jpg","photo-1598033129183-c4f50c736f10","photo-1596755094514-f87e34085b2c"],tag:"New",newness:12,description:"Crisp cotton poplin and a sculpted, gently curved silhouette bring a little intention to your everyday layers."},
+      {id:"03",name:"The Sunday Dress",category:"Dresses",price:228,colors:[["Sand","#c8b9a2"],["Black","#363331"]],images:["images/shop3.jpg","photo-1515886657613-9f3515b0c78f","photo-1496747611176-843222e1e57c"],tag:"",newness:8,description:"An effortless midi dress in tactile, washed linen. A softly gathered waist and quietly considered details make it an easy favourite."},
+      {id:"04",name:"Linen Column Dress",category:"Dresses",price:248,colors:[["Oat","#d4c7b5"],["Moss","#747967"],["Ink","#33353a"]],images:["images/shop4.jpg","photo-1539008835657-9e8e9680c956","photo-1515886657613-9f3515b0c78f"],tag:"",newness:11,description:"A clean column silhouette in airy European linen. Made to be worn barefoot at home or dressed up for somewhere lovely."},
+      {id:"05",name:"Soft Form Blouse",category:"Shirts",price:138,colors:[["Petal","#c8aaa4"],["Chalk","#e7e2d7"]],images:["images/shop5.jpg","photo-1598033129183-c4f50c736f10","photo-1598554747436-c9293d6a588f"],tag:"",newness:6,description:"A fluid blouse with softly dropped shoulders and a rounded hem. The kind of piece that makes getting dressed feel simple."},
+      {id:"06",name:"The Gathered Midi",category:"Dresses",price:218,colors:[["Terracotta","#aa7766"],["Ivory","#e7e2d7"]],images:["images/shop6.jpg","photo-1496747611176-843222e1e57c","photo-1539008835657-9e8e9680c956"],tag:"",newness:7,description:"Lightweight cotton falls into an easy gathered skirt, balanced with a simple neckline. Designed for long, unhurried days."},
+      {id:"07",name:"Relaxed Linen Shirt",category:"Shirts",price:158,colors:[["Natural","#d4c7b5"],["Blue stripe","#94a8b1"]],images:["images/shop7.jpg","photo-1598554747436-c9293d6a588f","photo-1596755094514-f87e34085b2c"],tag:"",newness:5,description:"A relaxed linen layer with a lived-in softness from the very first wear. Leave it loose, or tuck it in and make it your own."},
+      {id:"08",name:"Daylight Slip Dress",category:"Dresses",price:198,colors:[["Fig","#7a5d62"],["Black","#363331"]],images:["images/shop8.jpg","photo-1515886657613-9f3515b0c78f","photo-1496747611176-843222e1e57c"],tag:"",newness:10,description:"A simple slip dress that moves with you. Cut on the bias in a softly lustrous fabric with an adjustable, delicate strap."},
+      {id:"09",name:"The Weekend Tunic",category:"Shirts",price:128,colors:[["Cream","#e7e2d7"],["Sage","#abb19c"]],images:["images/shop9.jpg","photo-1598033129183-c4f50c736f10","photo-1598554747436-c9293d6a588f"],tag:"",newness:4,description:"A longer, easy tunic in soft cotton voile. A little extra room, a little extra ease, and a hundred ways to wear it."},
+      {id:"10",name:"Longline Shirt Dress",category:"Dresses",price:238,colors:[["Stone","#b8b0a3"],["White","#e7e2d7"]],images:["images/shop10.jpg","photo-1539008835657-9e8e9680c956","photo-1515886657613-9f3515b0c78f"],tag:"",newness:3,description:"The ease of a shirt, the quiet confidence of a dress. A longline shape with a detachable belt in washed, breathable cotton."}
+    ];
+    const photo=(id,width=900)=>id.startsWith("images/")?id:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
+    const image=(product,index=0,width=900)=>photo(product.images[index%product.images.length],width);
+    const stored=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
+    let cart=stored("atelier-vera-cart",[]),wishlist=stored("atelier-vera-wishlist",[]),category="All",currentProduct=null,selectedImage=0,selectedSize="",quantity=1;
+    function persist(){try{localStorage.setItem("atelier-vera-cart",JSON.stringify(cart));localStorage.setItem("atelier-vera-wishlist",JSON.stringify(wishlist))}catch(error){console.warn("Could not save your bag or wishlist.",error);showToast("Your browser could not save this change.")}}
+    function showToast(message){const node=document.getElementById("toast");node.textContent=message;node.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>node.classList.remove("show"),2600)}
+    function money(value){return `$${value.toFixed(2)}`}
+    function isSaved(id){return wishlist.includes(id)}
+    function renderProducts(){
+      const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+      let list=products.filter(p=>(category==="All"||p.category===category)&&(!query||`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query)));
+      document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card group cursor-pointer" onclick="openProduct('${p.id}')">
+        <div class="product-image">${p.tag?`<span class="absolute left-3 top-3 z-10 bg-paper/90 px-2.5 py-1.5 text-[9px] uppercase tracking-[.14em]">${p.tag}</span>`:""}<img src="${image(p)}" alt="${p.name}" loading="lazy"><button class="heart-button ${isSaved(p.id)?"saved":""} absolute right-3 top-3 z-10" aria-label="${isSaved(p.id)?"Remove from":"Add to"} wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button><button onclick="event.stopPropagation();openProduct('${p.id}')" class="absolute bottom-3 left-3 right-3 translate-y-2 bg-paper/95 py-3 text-[10px] uppercase tracking-[.16em] opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 max-sm:hidden">View piece</button></div>
+        <div class="flex items-start justify-between gap-2 pt-4"><div><h3 class="text-[12px] md:text-[13px]">${p.name}</h3><p class="mt-1 text-[10px] text-stone-500">${p.category==="Shirts"?"The shirt edit":"The dress edit"}</p></div><p class="whitespace-nowrap text-xs">${money(p.price)}</p></div>
+      </article>`).join(""):`<p class="col-span-full py-16 text-center text-sm text-stone-500">No pieces found. Try another search.</p>`;
+    }
+    function setCategory(value){category=value;renderProducts()}
+    function showShop(){document.getElementById("detailView").classList.add("hidden");document.getElementById("shopView").classList.remove("hidden");currentProduct=null;window.scrollTo({top:0,behavior:"smooth"});renderProducts()}
+    function openProduct(id){
+      const p=products.find(item=>item.id===id);if(!p)return;
+      currentProduct=p;selectedImage=0;selectedSize="";quantity=1;
+      document.getElementById("shopView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+      renderDetail();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function renderDetail(){
+      const p=currentProduct;if(!p)return;
+      const recommendations=products.filter(x=>x.id!==p.id&&x.category===p.category).slice(0,4);
+      document.getElementById("detailView").innerHTML=`<div class="mx-auto max-w-[1440px] px-5 py-7 md:px-10 md:py-10">
+        <button onclick="showShop()" class="eyebrow text-stone-500 hover:text-ink">← &nbsp; Back to shop</button>
+        <div class="mt-7 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
+          <div><div class="detail-main-image"><img src="${image(p,selectedImage,1200)}" alt="${p.name}, view ${selectedImage+1}"></div><div class="mt-3 flex gap-2">${p.images.map((img,i)=>`<img class="thumb ${i===selectedImage?"selected":""}" src="${photo(img,180)}" alt="View ${i+1} of ${p.name}" onclick="selectedImage=${i};renderDetail()">`).join("")}</div></div>
+          <div class="lg:pt-8"><p class="eyebrow text-olive">${p.category} · VULOMECOCOMO FASHION</p><h1 class="serif mt-3 text-4xl leading-tight tracking-tight md:text-5xl">${p.name}</h1>
+            <div class="mt-4 flex items-center gap-3"><span class="text-sm">${money(p.price)}</span><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
+            <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p>
+            <div class="mt-8"><div class="flex items-center justify-between"><p class="eyebrow">Select size ${selectedSize?`<span class="normal-case tracking-normal text-stone-500">· ${selectedSize}</span>`:""}</p><button class="eyebrow underline underline-offset-4" onclick="openSizeGuide()">Size guide</button></div><div class="mt-4 flex gap-2">${["XS","S","M","L","XL"].map(s=>`<button class="size-chip ${selectedSize===s?"selected":""}" ${s==="L"?"disabled aria-label='Size L out of stock' title='Out of stock'":""} onclick="selectedSize='${s}';renderDetail()">${s}</button>`).join("")}</div><p class="mt-2 text-[10px] text-stone-500">Size L is currently out of stock.</p></div>
+            <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')">Add to bag — ${money(p.price*quantity)}</button></div>
+            <button onclick="toggleWishlist('${p.id}');renderDetail()" class="outline-button mt-3 flex h-[50px] w-full items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em]">${isSaved(p.id)?"♥ Saved to wishlist":"♡ Save to wishlist"}</button>
+            <div class="mt-9 divide-y divide-black/10 border-y border-black/10">${[["Fabric & Care","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."],["Fit Notes","Designed for an easy, relaxed fit. Model is 5'9\" and wears a size S. See the size guide for garment measurements."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
+          </div>
+        </div>
+        <section class="mt-20 border-t border-black/10 pt-12"><div class="flex items-end justify-between"><div><p class="eyebrow text-olive">A considered pairing</p><h2 class="serif mt-2 text-3xl md:text-4xl">You may also like</h2></div><button onclick="showShop()" class="eyebrow underline underline-offset-4">View all</button></div><div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-7">${recommendations.map(r=>`<article onclick="openProduct('${r.id}')" class="product-card cursor-pointer"><div class="product-image"><img src="${image(r)}" alt="${r.name}" loading="lazy"></div><div class="flex justify-between gap-2 pt-3"><h3 class="text-xs">${r.name}</h3><span class="whitespace-nowrap text-xs">${money(r.price)}</span></div></article>`).join("")}</div></section>
+      </div>`;
+    }
+    function toggleWishlist(id){
+      wishlist=wishlist.includes(id)?wishlist.filter(item=>item!==id):[...wishlist,id];persist();renderProducts();renderWishlist();
+      showToast(wishlist.includes(id)?"Saved to your wishlist":"Removed from wishlist");
+    }
+    function openSizeGuide(){document.getElementById("modalBackdrop").classList.add("open");document.body.style.overflow="hidden"}
+    function closeSizeGuide(){document.getElementById("modalBackdrop").classList.remove("open");if(!document.querySelector(".drawer.open"))document.body.style.overflow=""}
+    function addToBag(id){
+      if(!selectedSize){showToast("Please choose a size first.");return}
+      const p=products.find(item=>item.id===id),key=`${id}-${selectedSize}`;
+      const existing=cart.find(item=>item.id===id&&item.size===selectedSize);
+      if(existing)existing.quantity+=quantity;else cart.push({key,id,size:selectedSize,quantity});
+      persist();renderBag();showToast(`${p.name} added to your bag.`);
+    }
+    function openDrawer(which){closeDrawers();document.getElementById("backdrop").classList.add("open");document.getElementById(which==="bag"?"bagDrawer":"wishlistDrawer").classList.add("open");document.body.style.overflow="hidden";if(which==="bag")renderBag();else renderWishlist()}
+    function closeDrawers(){document.getElementById("backdrop").classList.remove("open");document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));if(!document.getElementById("modalBackdrop").classList.contains("open"))document.body.style.overflow=""}
+    function changeCart(key,amount){const item=cart.find(x=>x.key===key);if(!item)return;item.quantity+=amount;if(item.quantity<1)cart=cart.filter(x=>x.key!==key);persist();renderBag()}
+    function removeCart(key){cart=cart.filter(x=>x.key!==key);persist();renderBag()}
+    function cartTotal(){return cart.reduce((sum,item)=>sum+(products.find(p=>p.id===item.id)?.price||0)*item.quantity,0)}
+    function renderBag(){
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal);
+      document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
+      document.getElementById("bagContents").innerHTML=cart.length?`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div><span class="text-xs">${money(p.price*item.quantity)}</span></div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
+      document.getElementById("bagFooter").innerHTML=cart.length?`<div class="flex justify-between text-sm"><span>Subtotal</span><span>${money(subtotal)}</span></div><p class="mt-2 text-[10px] text-stone-500">Taxes and shipping calculated at checkout.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Continue to checkout <span class="ml-3">→</span></button>`:"";
+    }
+    function checkout(){if(!cart.length)return;cart=[];persist();renderBag();showToast("Thank you — your order is confirmed.");}
+    function renderWishlist(){
+      const saved=products.filter(p=>wishlist.includes(p.id));
+      document.getElementById("wishlistContents").innerHTML=saved.length?saved.map(p=>`<article class="flex gap-4 border-b border-black/10 py-5"><button onclick="closeDrawers();openProduct('${p.id}')" class="shrink-0"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"></button><div class="flex flex-1 flex-col"><div class="flex justify-between gap-2"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">${p.category}</p></div><span class="text-xs">${money(p.price)}</span></div><div class="mt-auto flex flex-wrap items-center gap-2 pt-4"><label class="eyebrow text-stone-500">Size <select id="wish-size-${p.id}" class="ml-1 border border-black/15 bg-transparent p-2 text-[10px] text-ink"><option>XS</option><option>S</option><option selected>M</option><option disabled>L — out</option><option>XL</option></select></label><button class="primary-button px-3 py-2 text-[9px] uppercase tracking-widest" onclick="moveWishlistToBag('${p.id}')">Add to bag</button><button onclick="toggleWishlist('${p.id}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`).join(""):`<div class="py-20 text-center"><p class="serif text-2xl">A little room for what you love.</p><p class="mt-2 text-sm text-stone-500">Save a piece to find it here later.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Explore the collection</button></div>`;
+    }
+    function moveWishlistToBag(id){
+      const p=products.find(item=>item.id===id),size=document.getElementById(`wish-size-${id}`).value,key=`${id}-${size}`,existing=cart.find(item=>item.id===id&&item.size===size);
+      if(existing)existing.quantity+=1;else cart.push({key,id,size,quantity:1});
+      wishlist=wishlist.filter(item=>item!==id);persist();renderBag();renderWishlist();renderProducts();showToast(`${p.name} moved to your bag.`);
+    }
+    function toggleSearch(force){const panel=document.getElementById("searchPanel");const opening=force===undefined?!panel.classList.contains("open"):force;panel.classList.toggle("open",opening);if(opening){document.getElementById("searchInput").focus()}else{document.getElementById("searchInput").value="";renderProducts()}}
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
+    renderProducts();renderBag();
+  </script>
+</body>
+</html>
