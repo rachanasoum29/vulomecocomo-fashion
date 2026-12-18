@@ -80,12 +80,16 @@
     .size-chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:#efede7}
     .color-chip{width:25px;height:25px;border-radius:50%;border:1px solid rgba(0,0,0,.15);position:relative}
     .color-chip.selected:after{content:"";position:absolute;inset:-4px;border:1px solid var(--ink);border-radius:50%}
-    .thumb{width:74px;height:92px;object-fit:cover;cursor:pointer;opacity:.65;border:1px solid transparent}
+    .thumb{aspect-ratio:3/4;width:100%;min-width:0;overflow:hidden;padding:0;cursor:pointer;opacity:.65;border:1px solid transparent;background:#ebe9e3}
     .thumb.selected{opacity:1;border-color:var(--ink)}
+    .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
     .toast{position:fixed;z-index:80;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--ink);color:white;padding:13px 20px;font-size:12px;pointer-events:none}
     .toast.show{transform:translate(-50%,0);opacity:1}
-    .detail-main-image{background:#ebe9e3;aspect-ratio:4/5}
-    .detail-main-image img{width:100%;height:100%;object-fit:cover}
+    .detail-main-image{background:#ebe9e3;aspect-ratio:4/5;max-width:432px;max-height:540px;margin-inline:auto;overflow:hidden}
+    .detail-main-image img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .detail-image-track{display:flex;width:200%;height:100%;transform:translateX(0);transition:transform 300ms cubic-bezier(.42,0,.58,1);will-change:transform}
+    .detail-image-track img{display:block;flex:0 0 50%;width:50%;height:100%;object-fit:cover;object-position:top}
+    @media (prefers-reduced-motion:reduce){.detail-image-track{transition:none}}
     .progress-track{height:3px;background:#e5e2db}
     .progress-fill{height:100%;background:var(--olive);transition:width .25s}
     .cart-qty button{width:26px;height:26px;border:1px solid var(--line);display:grid;place-items:center}
@@ -274,16 +278,16 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     const products = [
-      {id:"01",name:"The Everyday Shirt",category:"Shirts",divisions:["Missy"],fabric:["Cotton"],price:148,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/shop1.jpg","photo-1598033129183-c4f50c736f10","photo-1596755094514-f87e34085b2c"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
-      {id:"02",name:"Sculpted Poplin Shirt",category:"Shirts",divisions:["Missy","Petite"],fabric:["Cotton"],price:168,colors:[["Ivory","#e7e2d7"],["Ink","#33353a"]],images:["images/shop2.jpg","photo-1598033129183-c4f50c736f10","photo-1596755094514-f87e34085b2c"],tag:"New",newness:12,description:"Crisp cotton poplin and a sculpted, gently curved silhouette bring a little intention to your everyday layers."},
-      {id:"03",name:"The Sunday Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Linen"],price:228,colors:[["Sand","#c8b9a2"],["Black","#363331"]],images:["images/shop3.jpg","photo-1515886657613-9f3515b0c78f","photo-1496747611176-843222e1e57c"],tag:"",newness:8,description:"An effortless midi dress in tactile, washed linen. A softly gathered waist and quietly considered details make it an easy favourite."},
-      {id:"04",name:"Linen Column Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Linen"],price:248,colors:[["Oat","#d4c7b5"],["Moss","#747967"],["Ink","#33353a"]],images:["images/shop4.jpg","photo-1539008835657-9e8e9680c956","photo-1515886657613-9f3515b0c78f"],tag:"",newness:11,description:"A clean column silhouette in airy European linen. Made to be worn barefoot at home or dressed up for somewhere lovely."},
-      {id:"05",name:"Soft Form Blouse",category:"Shirts",divisions:["Missy","Petite"],fabric:["Silk"],price:138,colors:[["Petal","#c8aaa4"],["Chalk","#e7e2d7"]],images:["images/shop5.jpg","photo-1598033129183-c4f50c736f10","photo-1598554747436-c9293d6a588f"],tag:"",newness:6,description:"A fluid blouse with softly dropped shoulders and a rounded hem. The kind of piece that makes getting dressed feel simple."},
-      {id:"06",name:"The Gathered Midi",category:"Dresses",divisions:["Plus"],fabric:["Cotton"],price:218,colors:[["Terracotta","#aa7766"],["Ivory","#e7e2d7"]],images:["images/shop6.jpg","photo-1496747611176-843222e1e57c","photo-1539008835657-9e8e9680c956"],tag:"",newness:7,description:"Lightweight cotton falls into an easy gathered skirt, balanced with a simple neckline. Designed for long, unhurried days."},
-      {id:"07",name:"Relaxed Linen Shirt",category:"Shirts",divisions:["Missy","Plus"],fabric:["Linen"],price:158,colors:[["Natural","#d4c7b5"],["Blue stripe","#94a8b1"]],images:["images/shop7.jpg","photo-1598554747436-c9293d6a588f","photo-1596755094514-f87e34085b2c"],tag:"",newness:5,description:"A relaxed linen layer with a lived-in softness from the very first wear. Leave it loose, or tuck it in and make it your own."},
-      {id:"08",name:"Daylight Slip Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Silk"],price:198,colors:[["Fig","#7a5d62"],["Black","#363331"]],images:["images/shop8.jpg","photo-1515886657613-9f3515b0c78f","photo-1496747611176-843222e1e57c"],tag:"",newness:10,description:"A simple slip dress that moves with you. Cut on the bias in a softly lustrous fabric with an adjustable, delicate strap."},
-      {id:"09",name:"The Weekend Tunic",category:"Shirts",divisions:["Missy","Plus"],fabric:["Cotton"],price:128,colors:[["Cream","#e7e2d7"],["Sage","#abb19c"]],images:["images/shop9.jpg","photo-1598033129183-c4f50c736f10","photo-1598554747436-c9293d6a588f"],tag:"",newness:4,description:"A longer, easy tunic in soft cotton voile. A little extra room, a little extra ease, and a hundred ways to wear it."},
-      {id:"10",name:"Longline Shirt Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Cotton"],price:238,colors:[["Stone","#b8b0a3"],["White","#e7e2d7"]],images:["images/shop10.jpg","photo-1539008835657-9e8e9680c956","photo-1515886657613-9f3515b0c78f"],tag:"",newness:3,description:"The ease of a shirt, the quiet confidence of a dress. A longline shape with a detachable belt in washed, breathable cotton."}
+      {id:"01",name:"The Everyday Shirt",category:"Shirts",divisions:["Missy"],fabric:["Cotton"],price:148,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/1-1.webp","images/1-2.webp","images/1-3.webp","images/1-4.webp"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
+      {id:"02",name:"Sculpted Poplin Shirt",category:"Shirts",divisions:["Missy","Petite"],fabric:["Cotton"],price:168,colors:[["Ivory","#e7e2d7"],["Ink","#33353a"]],images:["images/2-1.webp","images/2-2.webp","images/2-3.webp","images/2-4.webp"],tag:"New",newness:12,description:"Crisp cotton poplin and a sculpted, gently curved silhouette bring a little intention to your everyday layers."},
+      {id:"03",name:"The Sunday Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Linen"],price:228,colors:[["Sand","#c8b9a2"],["Black","#363331"]],images:["images/3-1.webp","images/3-2.webp","images/3-3.webp","images/3-4.webp"],tag:"",newness:8,description:"An effortless midi dress in tactile, washed linen. A softly gathered waist and quietly considered details make it an easy favourite."},
+      {id:"04",name:"Linen Column Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Linen"],price:248,colors:[["Oat","#d4c7b5"],["Moss","#747967"],["Ink","#33353a"]],images:["images/4-1.webp","images/4-2.webp","images/4-3.webp","images/4-4.webp"],tag:"",newness:11,description:"A clean column silhouette in airy European linen. Made to be worn barefoot at home or dressed up for somewhere lovely."},
+      {id:"05",name:"Soft Form Blouse",category:"Shirts",divisions:["Missy","Petite"],fabric:["Silk"],price:138,colors:[["Petal","#c8aaa4"],["Chalk","#e7e2d7"]],images:["images/5-1.webp","images/5-2.webp","images/5-3.webp","images/5-4.webp"],tag:"",newness:6,description:"A fluid blouse with softly dropped shoulders and a rounded hem. The kind of piece that makes getting dressed feel simple."},
+      {id:"06",name:"The Gathered Midi",category:"Dresses",divisions:["Plus"],fabric:["Cotton"],price:218,colors:[["Terracotta","#aa7766"],["Ivory","#e7e2d7"]],images:["images/6-1.webp","images/6-2.webp","images/6-3.webp","images/6-4.webp"],tag:"",newness:7,description:"Lightweight cotton falls into an easy gathered skirt, balanced with a simple neckline. Designed for long, unhurried days."},
+      {id:"07",name:"Relaxed Linen Shirt",category:"Shirts",divisions:["Missy","Plus"],fabric:["Linen"],price:158,colors:[["Natural","#d4c7b5"],["Blue stripe","#94a8b1"]],images:["images/7-1.webp","images/7-2.webp","images/7-3.webp","images/7-4.webp"],tag:"",newness:5,description:"A relaxed linen layer with a lived-in softness from the very first wear. Leave it loose, or tuck it in and make it your own."},
+      {id:"08",name:"Daylight Slip Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Silk"],price:198,colors:[["Fig","#7a5d62"],["Black","#363331"]],images:["images/8-1.webp","images/8-2.webp","images/8-3.webp","images/8-4.webp"],tag:"",newness:10,description:"A simple slip dress that moves with you. Cut on the bias in a softly lustrous fabric with an adjustable, delicate strap."},
+      {id:"09",name:"The Weekend Tunic",category:"Shirts",divisions:["Missy","Plus"],fabric:["Cotton"],price:128,colors:[["Cream","#e7e2d7"],["Sage","#abb19c"]],images:["images/9-1.webp","images/9-2.webp","images/9-3.webp","images/9-4.webp"],tag:"",newness:4,description:"A longer, easy tunic in soft cotton voile. A little extra room, a little extra ease, and a hundred ways to wear it."},
+      {id:"10",name:"Longline Shirt Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Cotton"],price:238,colors:[["Stone","#b8b0a3"],["White","#e7e2d7"]],images:["images/10-1.webp","images/10-2.webp","images/10-3.webp","images/10-4.webp"],tag:"",newness:3,description:"The ease of a shirt, the quiet confidence of a dress. A longline shape with a detachable belt in washed, breathable cotton."}
     ];
     const filterGroups=[
       {key:"division",label:"DIVISION",options:[{value:"Missy",label:"Missy"},{value:"Plus",label:"Plus"},{value:"Petite",label:"Petite"}]},
@@ -302,7 +306,99 @@
     const stored=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
     const storedObject=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"&&!Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
     let cart=stored("atelier-vera-cart",[]),wishlist=stored("atelier-vera-wishlist",[]),users=stored("atelier-vera-users",[]),currentUser=storedObject("atelier-vera-user",null),authMode="login",pendingCheckout=false,lastOrder=null,currentProduct=null,selectedImage=0,selectedSize="",quantity=1,filters=emptyFilters();
+    let galleryTimer=null,galleryAnimationTimer=null,galleryDirection=1,galleryPaused=false;
+    const galleryHoldMs=1600,galleryTransitionMs=300,galleryMotionPreference=typeof window.matchMedia==="function"?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
     let productPaymentGroup="",selectedProductBank=null,checkoutPaymentIntent=null;
+    function galleryImageIndexes(product=currentProduct){return product?product.images.slice(0,4).map((image,index)=>index):[]}
+    function clearProductGalleryTimers(){
+      if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
+      if(galleryAnimationTimer!==null){clearTimeout(galleryAnimationTimer);galleryAnimationTimer=null}
+    }
+    function prefersReducedGalleryMotion(){return Boolean(galleryMotionPreference&&galleryMotionPreference.matches)}
+    function scheduleProductGalleryAdvance(){
+      if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
+      if(!currentProduct||galleryPaused||prefersReducedGalleryMotion()||!document.getElementById("detailImageTrack"))return;
+      galleryTimer=setTimeout(advanceProductGallery,galleryHoldMs);
+    }
+    function pauseProductGallery(){
+      galleryPaused=true;
+      if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
+    }
+    function resumeProductGallery(){
+      const gallery=document.getElementById("productDetailGallery");
+      galleryPaused=Boolean(gallery&&(gallery.matches(":hover")||gallery.contains(document.activeElement)));
+      if(!galleryPaused)scheduleProductGalleryAdvance();
+    }
+    function updateProductGalleryThumbnails(){
+      document.querySelectorAll("#productDetailGallery .thumb").forEach(button=>{
+        const active=Number(button.dataset.imageIndex)===selectedImage;
+        button.classList.toggle("selected",active);
+        button.setAttribute("aria-pressed",String(active));
+      });
+    }
+    function showProductGalleryImage(nextIndex,direction){
+      const indexes=galleryImageIndexes();
+      if(!currentProduct||!indexes.includes(nextIndex))return;
+      if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
+      if(nextIndex===selectedImage){scheduleProductGalleryAdvance();return}
+      const track=document.getElementById("detailImageTrack");
+      const images=track?track.querySelectorAll("img"):[];
+      if(!track||images.length<2){selectedImage=nextIndex;renderDetail();return}
+      if(galleryAnimationTimer!==null){clearTimeout(galleryAnimationTimer);galleryAnimationTimer=null}
+      const previousIndex=selectedImage;
+      const previousSrc=photo(currentProduct.images[previousIndex],1200);
+      const nextSrc=photo(currentProduct.images[nextIndex],1200);
+      const previousAlt=`${currentProduct.name}, view ${indexes.indexOf(previousIndex)+1}`;
+      const nextAlt=`${currentProduct.name}, view ${indexes.indexOf(nextIndex)+1}`;
+      track.style.transition="none";
+      track.style.transform=direction>0?"translateX(0)":"translateX(-50%)";
+      images[0].src=direction>0?previousSrc:nextSrc;
+      images[0].alt=direction>0?previousAlt:nextAlt;
+      images[1].src=direction>0?nextSrc:previousSrc;
+      images[1].alt=direction>0?nextAlt:previousAlt;
+      track.offsetWidth;
+      track.style.transition="";
+      track.style.transform=direction>0?"translateX(-50%)":"translateX(0)";
+      selectedImage=nextIndex;
+      updateProductGalleryThumbnails();
+      galleryAnimationTimer=setTimeout(()=>{
+        const currentTrack=document.getElementById("detailImageTrack");
+        if(currentTrack!==track){galleryAnimationTimer=null;return}
+        const trackImages=track.querySelectorAll("img");
+        const src=photo(currentProduct.images[selectedImage],1200);
+        const alt=`${currentProduct.name}, view ${indexes.indexOf(selectedImage)+1}`;
+        track.style.transition="none";
+        track.style.transform="translateX(0)";
+        trackImages[0].src=src;
+        trackImages[0].alt=alt;
+        trackImages[1].src=src;
+        trackImages[1].alt="";
+        trackImages[1].setAttribute("aria-hidden","true");
+        track.offsetWidth;
+        track.style.transition="";
+        galleryAnimationTimer=null;
+        scheduleProductGalleryAdvance();
+      },galleryTransitionMs);
+    }
+    function selectProductGalleryImage(index){
+      const indexes=galleryImageIndexes();
+      const currentPosition=indexes.indexOf(selectedImage),nextPosition=indexes.indexOf(index);
+      if(nextPosition<0)return;
+      if(nextPosition!==currentPosition)galleryDirection=nextPosition>currentPosition?1:-1;
+      showProductGalleryImage(index,galleryDirection);
+    }
+    function advanceProductGallery(){
+      galleryTimer=null;
+      if(!currentProduct||galleryPaused||prefersReducedGalleryMotion())return;
+      const indexes=galleryImageIndexes(),currentPosition=indexes.indexOf(selectedImage);
+      if(currentPosition<0||indexes.length<2)return;
+      let nextPosition=currentPosition+galleryDirection;
+      if(nextPosition<0||nextPosition>=indexes.length){
+        galleryDirection*=-1;
+        nextPosition=currentPosition+galleryDirection;
+      }
+      showProductGalleryImage(indexes[nextPosition],galleryDirection);
+    }
     function readStateFromUrl(){
       const params=new URLSearchParams(window.location.search);
       const next=emptyFilters();
@@ -392,9 +488,10 @@
       document.getElementById("filterSidebar").classList.remove("open");
       if(!document.getElementById("modalBackdrop").classList.contains("open"))document.body.style.overflow="";
     }
-    function showShop(scrollToTop=true){document.getElementById("detailView").classList.add("hidden");document.getElementById("authView").classList.add("hidden");document.getElementById("checkoutView").classList.add("hidden");document.getElementById("shopView").classList.remove("hidden");currentProduct=null;if(scrollToTop)window.scrollTo({top:0,behavior:"smooth"});renderProducts()}
+    function showShop(scrollToTop=true){clearProductGalleryTimers();galleryPaused=false;document.getElementById("detailView").classList.add("hidden");document.getElementById("authView").classList.add("hidden");document.getElementById("checkoutView").classList.add("hidden");document.getElementById("shopView").classList.remove("hidden");currentProduct=null;if(scrollToTop)window.scrollTo({top:0,behavior:"smooth"});renderProducts()}
     function openProduct(id){
       const p=products.find(item=>item.id===id);if(!p)return;
+      clearProductGalleryTimers();galleryPaused=false;galleryDirection=1;
       currentProduct=p;selectedImage=0;selectedSize="";quantity=1;
       productPaymentGroup="";selectedProductBank=null;checkoutPaymentIntent=null;
       document.getElementById("shopView").classList.add("hidden");
@@ -417,6 +514,7 @@
       if(btn)btn.setAttribute("aria-label",currentUser?`Account (${currentUser.name})`:"Sign in or account");
     }
     function openAuthView(mode="login",fromCheckout=false){
+      clearProductGalleryTimers();
       authMode=mode;
       pendingCheckout=fromCheckout;
       closeDrawers();
@@ -517,12 +615,16 @@
       showToast("You have signed out.");
     }
     function renderDetail(){
+      clearProductGalleryTimers();
       const p=currentProduct;if(!p)return;
       const recommendations=products.filter(x=>x.id!==p.id&&x.category===p.category).slice(0,4);
       document.getElementById("detailView").innerHTML=`<div class="mx-auto max-w-[1440px] px-5 py-7 md:px-10 md:py-10">
         <button onclick="showShop()" class="eyebrow text-stone-500 hover:text-ink">← &nbsp; Back to shop</button>
         <div class="mt-7 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
-          <div><div class="detail-main-image"><img src="${image(p,selectedImage,1200)}" alt="${p.name}, view ${selectedImage+1}"></div><div class="mt-3 flex gap-2">${p.images.map((img,i)=>`<img class="thumb ${i===selectedImage?"selected":""}" src="${photo(img,180)}" alt="View ${i+1} of ${p.name}" onclick="selectedImage=${i};renderDetail()">`).join("")}</div></div>
+          <div id="productDetailGallery" onmouseenter="pauseProductGallery()" onmouseleave="resumeProductGallery()" onfocusin="pauseProductGallery()" onfocusout="if(!this.contains(event.relatedTarget))resumeProductGallery()">
+            <div class="detail-main-image"><div id="detailImageTrack" class="detail-image-track"><img src="${image(p,selectedImage,1200)}" alt="${p.name}, view ${galleryImageIndexes(p).indexOf(selectedImage)+1}"><img src="${image(p,selectedImage,1200)}" alt="" aria-hidden="true"></div></div>
+            <div class="mx-auto mt-3 grid max-w-[432px] grid-cols-4 gap-2">${galleryImageIndexes(p).map((imageIndex,thumbnailIndex)=>`<button type="button" class="thumb ${imageIndex===selectedImage?"selected":""}" data-image-index="${imageIndex}" aria-label="View ${thumbnailIndex+1} of ${p.name}" aria-pressed="${imageIndex===selectedImage}" onclick="selectProductGalleryImage(${imageIndex})"><img src="${photo(p.images[imageIndex],180)}" alt=""></button>`).join("")}</div>
+          </div>
           <div class="lg:pt-8"><p class="eyebrow text-olive">${p.category} · VULOMECOCOMO FASHION</p><h1 class="serif mt-3 text-4xl leading-tight tracking-tight md:text-5xl">${p.name}</h1>
             <div class="mt-4 flex items-center gap-3"><span class="text-sm">${money(p.price)}</span><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
             <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p>
@@ -530,11 +632,14 @@
             <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')">Add to bag — ${money(p.price*quantity)}</button></div>
             <button onclick="toggleWishlist('${p.id}');renderDetail()" class="outline-button mt-3 flex h-[50px] w-full items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em]">${isSaved(p.id)?"♥ Saved to wishlist":"♡ Save to wishlist"}</button>
             ${renderProductPaymentSelector(p)}
-            <div class="mt-7 divide-y divide-black/10 border-y border-black/10">${[["Fabric & Care","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."],["Fit Notes","Designed for an easy, relaxed fit. Model is 5'9\" and wears a size S. See the size guide for garment measurements."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
+            <div class="mt-7 divide-y divide-black/10 border-y border-black/10">${[["Fabric","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
           </div>
         </div>
         <section class="mt-20 border-t border-black/10 pt-12"><div class="flex items-end justify-between"><div><p class="eyebrow text-olive">A considered pairing</p><h2 class="serif mt-2 text-3xl md:text-4xl">You may also like</h2></div><button onclick="showShop()" class="eyebrow underline underline-offset-4">View all</button></div><div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-7">${recommendations.map(r=>`<article onclick="openProduct('${r.id}')" class="product-card cursor-pointer"><div class="product-image"><img src="${image(r)}" alt="${r.name}" loading="lazy"></div><div class="flex justify-between gap-2 pt-3"><h3 class="text-xs">${r.name}</h3><span class="whitespace-nowrap text-xs">${money(r.price)}</span></div></article>`).join("")}</div></section>
       </div>`;
+      const gallery=document.getElementById("productDetailGallery");
+      galleryPaused=Boolean(gallery&&(gallery.matches(":hover")||gallery.contains(document.activeElement)));
+      scheduleProductGalleryAdvance();
     }
     function productOrderTotal(p){
       const subtotal=cartTotal()+p.price*quantity;
@@ -673,6 +778,7 @@
     }
     function openCheckoutView(){
       if(!cart.length){showShop();return}
+      clearProductGalleryTimers();
       lastOrder=null;
       closeDrawers();
       document.getElementById("shopView").classList.add("hidden");
@@ -835,6 +941,17 @@
       const input=document.getElementById("newsletterEmail");
       if(input)input.value="";
       showToast("Thank you — you're on the list.");
+    }
+    if(galleryMotionPreference){
+      const handleGalleryMotionPreferenceChange=()=>{
+        if(prefersReducedGalleryMotion()){
+          if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
+        }else{
+          scheduleProductGalleryAdvance();
+        }
+      };
+      if(typeof galleryMotionPreference.addEventListener==="function")galleryMotionPreference.addEventListener("change",handleGalleryMotionPreferenceChange);
+      else if(typeof galleryMotionPreference.addListener==="function")galleryMotionPreference.addListener(handleGalleryMotionPreferenceChange);
     }
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
     if(window.location.pathname.endsWith("/index.html")){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
