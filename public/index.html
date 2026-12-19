@@ -1005,7 +1005,7 @@
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
     if(window.location.pathname.endsWith("/index.html")){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
     readStateFromUrl();renderFilterSidebar();renderProducts();renderBag();updateAccountIndicator();
-    if(!window.location.hash){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"instant",block:"start"}))}
+    if(!window.location.hash){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"}))}
   </script>
 </body>
 </html>
