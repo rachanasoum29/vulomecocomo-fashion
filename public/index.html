@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="Thoughtful wardrobe staples, made to be lived in. Discover the VULOMECOCOMO FASHION collection.">
-  <link rel="icon" type="image/svg+xml" href="Volumecocomo.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Volumecocomo — Considered, always</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -21,12 +21,13 @@
     .serif{font-family:var(--serif)}
     .eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase}
     .site-header{height:100px;background:rgba(247,245,240,.98);border-top:8px solid var(--ink);border-bottom:1px solid rgba(36,35,31,.1);z-index:30}
-    .wordmark{font-family:var(--serif);font-size:15px;letter-spacing:.14em;white-space:nowrap;color:var(--ink)}
-    .brand-mark{width:30px;height:30px;flex:none}
+    .wordmark{font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;letter-spacing:normal;white-space:nowrap;color:var(--ink)}
+    .brand-mark{width:40px;height:40px;flex:none}
     .nav-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s}
     .nav-link:hover{opacity:.55}
     .desktop-nav{margin-left:auto;margin-right:32px}
     #productGrid{scroll-margin-top:112px}
+    #collection{scroll-margin-top:100px}
     .shop-layout{display:flex;gap:40px;align-items:flex-start}
     .filter-sidebar{width:260px;flex-shrink:0;position:sticky;top:120px;max-height:calc(100dvh - 140px);overflow-y:auto;padding:0 8px 0 4px}
     .filter-sidebar-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -108,27 +109,27 @@
       .hero-banner-img,.hero-stagger-1,.hero-stagger-2,.hero-stagger-3,.hero-scroll-cue{animation:none;opacity:1;transform:none}
     }
     @media(max-width:640px){
-      .site-header{height:64px;border-top:0}.wordmark{font-size:12px;letter-spacing:.1em}.brand-mark{width:28px;height:28px}.icon-button{width:28px;height:38px}
+      .site-header{height:64px;border-top:0}.wordmark{font-size:12px;letter-spacing:normal}.brand-mark{width:40px;height:40px}.icon-button{width:28px;height:38px}
       .desktop-nav{display:flex;gap:.4rem;margin-right:6px}.nav-link{font-size:8px;letter-spacing:.04em}.search-panel{inset:64px 0 auto;padding:18px 22px}
       .product-image{aspect-ratio:3/4}.modal{padding:24px 18px}
+      #collection{scroll-margin-top:64px}
     }
     @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:14px;letter-spacing:.12em}.desktop-nav{gap:1rem;margin-right:16px}.nav-link{font-size:10px}.icon-button{width:34px}}
-    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:.08em}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
+    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:normal}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
   </style>
 </head>
 <body>
   <header class="site-header sticky top-0 flex items-center justify-between px-3 md:px-10 lg:px-20 xl:px-[6.7vw]">
-    <a href="/" class="wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.75"/>
-        <text x="32" y="38.5" text-anchor="middle" fill="currentColor" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="-1">VC</text>
-      </svg>
+    <a href="/" class="wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VolumeCocomo Apparel Inc. home" onclick="showShop();return false">
+      <img class="brand-mark" src="Volumecocomo.svg" alt="">
       <span class="flex flex-col leading-none">
-        <span>VOLUMECOCOMO</span>
-        <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">FASHION</span>
+        <span>VolumeCocomo</span>
+        <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">APPAREL INC.</span>
       </span>
     </a>
-    <nav class="desktop-nav flex items-center gap-9" aria-label="Main navigation"></nav>
+    <nav class="desktop-nav flex items-center gap-9" aria-label="Main navigation">
+      <a href="https://vulomecocomo-apparel.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Profile</a>
+    </nav>
     <div class="flex items-center gap-1">
       <button class="icon-button" aria-label="Search" onclick="toggleSearch()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
       <button id="accountButton" class="icon-button" aria-label="Sign in or account" onclick="openAuthView()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span id="accountDot" class="hidden absolute right-2 top-2 h-2 w-2 rounded-full bg-olive"></span></button>
@@ -149,16 +150,16 @@
             <div class="max-w-md text-white">
               <h1 class="hero-stagger-1 serif text-2xl tracking-[.16em] sm:text-3xl md:text-4xl">THE NEW SEASON</h1>
               <p class="hero-stagger-2 mt-3 text-sm font-light tracking-wide text-white/85 sm:text-base">Explore timeless silhouettes.</p>
-              <a href="#shop" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false" class="hero-stagger-3 mt-6 inline-flex items-center gap-3 border border-white/40 bg-white/15 px-6 py-3 text-[11px] uppercase tracking-[.18em] text-white backdrop-blur-sm transition-all hover:bg-white hover:text-ink">
+              <a href="#collection" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="hero-stagger-3 mt-6 inline-flex items-center gap-3 border border-white/40 bg-white/15 px-6 py-3 text-[11px] uppercase tracking-[.18em] text-white backdrop-blur-sm transition-all hover:bg-white hover:text-ink">
                 <span>Shop Collection</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-          <button type="button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" class="hero-scroll-cue absolute bottom-4 left-1/2 z-10 grid h-8 w-8 place-items-center rounded-full text-sm text-white/80 transition-colors hover:text-white" aria-label="Scroll down to products">↓</button>
+          <button type="button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})" class="hero-scroll-cue absolute bottom-4 left-1/2 z-10 grid h-8 w-8 place-items-center rounded-full text-sm text-white/80 transition-colors hover:text-white" aria-label="Scroll down to products">↓</button>
         </div>
       </section>
-      <section id="shop" class="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14">
+      <section id="collection" class="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14">
         <div class="mb-9"><p class="eyebrow text-olive mb-3">Made for your everyday</p><h2 class="serif text-4xl md:text-5xl tracking-tight">The collection</h2></div>
         <div class="shop-layout">
           <aside id="filterSidebar" class="filter-sidebar" aria-label="Product filters">
@@ -197,14 +198,11 @@
     <div class="mx-auto max-w-[1440px]">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr] lg:gap-12">
         <div>
-          <a href="/" class="wordmark inline-flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
-            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.75"/>
-              <text x="32" y="38.5" text-anchor="middle" fill="currentColor" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="-1">VC</text>
-            </svg>
+          <a href="/" class="wordmark inline-flex items-center gap-2 sm:gap-2.5" aria-label="VolumeCocomo Apparel Inc. home" onclick="showShop();return false">
+            <img class="brand-mark" src="Volumecocomo.svg" alt="">
             <span class="flex flex-col leading-none">
-              <span>VULOMECOCOMO</span>
-              <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">FASHION</span>
+              <span>VolumeCocomo</span>
+              <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">APPAREL INC.</span>
             </span>
           </a>
           <p class="mt-4 max-w-xs text-xs leading-6 text-stone-600">Timeless silhouettes designed for everyday versatility.</p>
@@ -223,11 +221,11 @@
         <div>
           <h3 class="eyebrow text-stone-500">Shop</h3>
           <ul class="mt-4 space-y-2.5 text-xs text-stone-700">
-            <li><a href="#shop" onclick="resetFilters();showShop(false);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">All Products</a></li>
-            <li><a href="#shop" onclick="selectDivisionFilter('Plus');return false" class="transition-colors hover:text-ink">Plus</a></li>
-            <li><a href="#shop" onclick="selectDivisionFilter('Petite');return false" class="transition-colors hover:text-ink">Petite</a></li>
-            <li><a href="#shop" onclick="selectDivisionFilter('Missy');return false" class="transition-colors hover:text-ink">Missy</a></li>
-            <li><a href="#shop" onclick="resetFilters();showShop(false);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">New Arrivals</a></li>
+            <li><a href="#collection" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">All Products</a></li>
+            <li><a href="#collection" onclick="selectDivisionFilter('Plus');return false" class="transition-colors hover:text-ink">Plus</a></li>
+            <li><a href="#collection" onclick="selectDivisionFilter('Petite');return false" class="transition-colors hover:text-ink">Petite</a></li>
+            <li><a href="#collection" onclick="selectDivisionFilter('Missy');return false" class="transition-colors hover:text-ink">Missy</a></li>
+            <li><a href="#collection" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">New Arrivals</a></li>
           </ul>
         </div>
         <div>
@@ -985,7 +983,7 @@
       filters.division=[value];
       syncUrlState();
       showShop(false);
-      document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});
+      document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});
     }
     function handleNewsletterSubmit(event){
       event.preventDefault();

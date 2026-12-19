@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
-  <rect width="768" height="768" fill="#000"/>
-  <circle cx="384" cy="384" r="286" fill="none" stroke="#fff" stroke-width="8"/>
-  <circle cx="384" cy="384" r="273" fill="none" stroke="#fff" stroke-width="5"/>
-  <text x="384" y="492" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="298" letter-spacing="-28">VC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#000"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="1.75"/>
+  <text x="32" y="39" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="-1">VC</text>
 </svg>
