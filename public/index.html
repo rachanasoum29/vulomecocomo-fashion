@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="Thoughtful wardrobe staples, made to be lived in. Discover the VULOMECOCOMO FASHION collection.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Volumecocomo — Considered, always</title>
+  <title>Volumecocomo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: { colors: { paper: "#f7f5f0", ink: "#24231f", olive: "#777b62", sand: "#e9e5dc" }, fontFamily: { editorial: ["Georgia", "serif"], sans: ["Arial", "sans-serif"] } } } };
@@ -21,7 +21,7 @@
     .serif{font-family:var(--serif)}
     .eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase}
     .site-header{height:100px;background:rgba(247,245,240,.98);border-top:8px solid var(--ink);border-bottom:1px solid rgba(36,35,31,.1);z-index:30}
-    .wordmark{font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;letter-spacing:normal;white-space:nowrap;color:var(--ink)}
+    .wordmark{font-family:var(--serif);font-size:15px;letter-spacing:.14em;white-space:nowrap;color:var(--ink)}
     .brand-mark{width:40px;height:40px;flex:none}
     .nav-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s}
     .nav-link:hover{opacity:.55}
@@ -109,22 +109,22 @@
       .hero-banner-img,.hero-stagger-1,.hero-stagger-2,.hero-stagger-3,.hero-scroll-cue{animation:none;opacity:1;transform:none}
     }
     @media(max-width:640px){
-      .site-header{height:64px;border-top:0}.wordmark{font-size:12px;letter-spacing:normal}.brand-mark{width:40px;height:40px}.icon-button{width:28px;height:38px}
+      .site-header{height:64px;border-top:0}.wordmark{font-size:12px;letter-spacing:.1em}.brand-mark{width:40px;height:40px}.icon-button{width:28px;height:38px}
       .desktop-nav{display:flex;gap:.4rem;margin-right:6px}.nav-link{font-size:8px;letter-spacing:.04em}.search-panel{inset:64px 0 auto;padding:18px 22px}
       .product-image{aspect-ratio:3/4}.modal{padding:24px 18px}
       #collection{scroll-margin-top:64px}
     }
     @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:14px;letter-spacing:.12em}.desktop-nav{gap:1rem;margin-right:16px}.nav-link{font-size:10px}.icon-button{width:34px}}
-    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:normal}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
+    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:.08em}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
   </style>
 </head>
 <body>
   <header class="site-header sticky top-0 flex items-center justify-between px-3 md:px-10 lg:px-20 xl:px-[6.7vw]">
-    <a href="/" class="wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VolumeCocomo Apparel Inc. home" onclick="showShop();return false">
+    <a href="/" class="wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
       <img class="brand-mark" src="Volumecocomo.svg" alt="">
       <span class="flex flex-col leading-none">
-        <span>VolumeCocomo</span>
-        <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">APPAREL INC.</span>
+        <span>VOLUMECOCOMO</span>
+        <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">FASHION</span>
       </span>
     </a>
     <nav class="desktop-nav flex items-center gap-9" aria-label="Main navigation">
@@ -198,11 +198,11 @@
     <div class="mx-auto max-w-[1440px]">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr] lg:gap-12">
         <div>
-          <a href="/" class="wordmark inline-flex items-center gap-2 sm:gap-2.5" aria-label="VolumeCocomo Apparel Inc. home" onclick="showShop();return false">
+          <a href="/" class="wordmark inline-flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
             <img class="brand-mark" src="Volumecocomo.svg" alt="">
             <span class="flex flex-col leading-none">
-              <span>VolumeCocomo</span>
-              <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">APPAREL INC.</span>
+              <span>VULOMECOCOMO</span>
+              <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">FASHION</span>
             </span>
           </a>
           <p class="mt-4 max-w-xs text-xs leading-6 text-stone-600">Timeless silhouettes designed for everyday versatility.</p>
@@ -707,7 +707,7 @@
         <div class="mt-3">
           <p class="eyebrow text-[8px] text-stone-500">LOCAL BANK</p>
           <div class="mt-2 grid grid-cols-3 gap-2">
-            ${localPaymentBanks.map(item=>{const selected=productPaymentGroup==="bank"&&selectedProductBank===item.id;return `<button type="button" aria-label="${item.name}, show QR payment" aria-pressed="${selected}" aria-expanded="${selected}" onclick="selectProductBank('${item.id}')" class="flex min-h-[64px] min-w-0 items-center justify-center bg-transparent p-3 transition-all ${selected?"scale-105":"opacity-75 hover:opacity-100"}"><img src="${item.logoPath}" alt="" aria-hidden="true" onerror="this.hidden=true" class="h-8 w-auto max-w-full object-contain"></button>`}).join("")}
+            ${localPaymentBanks.map(item=>{const selected=productPaymentGroup==="bank"&&selectedProductBank===item.id;return `<button type="button" aria-label="${item.name}, show QR payment" aria-pressed="${selected}" aria-expanded="${selected}" onclick="selectProductBank('${item.id}')" class="flex min-h-[64px] min-w-0 items-center justify-center border px-3 py-3 transition-all ${selected?"scale-105 border-ink bg-ink/5":"border-black/15 opacity-75 hover:border-ink hover:opacity-100"}"><img src="${item.logoPath}" alt="" aria-hidden="true" onerror="this.hidden=true" class="h-8 w-auto max-w-full object-contain"></button>`}).join("")}
           </div>
           <div class="mt-2 grid grid-cols-2 gap-2">
             <button type="button" aria-pressed="${productPaymentGroup==="card"}" aria-expanded="${productPaymentGroup==="card"}" onclick="toggleProductPaymentGroup('card')" class="flex min-h-[58px] items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${productPaymentGroup==="card"?"border-ink bg-ink/5":"border-black/15 hover:border-ink"}">
