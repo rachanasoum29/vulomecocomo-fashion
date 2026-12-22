@@ -11,6 +11,7 @@
   <script>
     tailwind.config = { theme: { extend: { colors: { paper: "#f7f5f0", ink: "#24231f", olive: "#777b62", sand: "#e9e5dc" }, fontFamily: { editorial: ["Georgia", "serif"], sans: ["Arial", "sans-serif"] } } } };
   </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap">
   <style>
     :root{--paper:#f7f5f0;--ink:#24231f;--muted:#77766f;--line:#dedbd3;--olive:#777b62;--serif:"Iowan Old Style",Georgia,serif}
     *{box-sizing:border-box}
@@ -209,6 +210,20 @@
     body .desktop-nav .nav-link[aria-current="page"]{background:var(--ink);color:var(--paper)}
     @media(max-width:1180px){body .desktop-nav .nav-link{font-size:12px;padding:6px 9px}}
     @media(min-width:641px) and (max-width:800px){body .desktop-nav{gap:0;margin-right:4px}body .desktop-nav .nav-link{font-size:11px;padding:6px}}
+    /* Year-end sale banner */
+    .sale-banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;min-height:400px;padding:36px clamp(20px,5vw,72px);border-radius:12px;color:#fff;background:linear-gradient(90deg,#000,#c79116)}
+    .sale-banner h1,.sale-offer{font-family:Montserrat,Arial,sans-serif}
+    .sale-banner h1{margin:8px 0 0;font-size:clamp(28px,5vw,64px);font-weight:700;line-height:1.1}
+    .sale-banner p{margin:0;font-size:clamp(12px,1.4vw,17px);line-height:1.5}
+    .sale-banner .sale-kicker,.sale-banner .sale-note{color:#bfe3cc}
+    .sale-banner .sale-kicker{font-weight:700}
+    .sale-banner .sale-note{margin-top:12px;font-size:clamp(11px,1.1vw,14px)}
+    .sale-rule{height:1px;max-width:320px;margin:20px 0;background:#bfe3cc}
+    .sale-tag{display:inline-block;margin-top:20px;padding:10px 18px;background:#fff;color:#12352a;font-size:13px;font-weight:700;transform:rotate(-3deg)}
+    .sale-offer{text-align:center}
+    .sale-offer strong{display:block;font-size:clamp(60px,12vw,170px);font-weight:800;line-height:1}
+    .sale-offer span{display:block;font-size:clamp(13px,2.6vw,36px);font-weight:700}
+    @media(max-width:640px){.sale-banner{gap:10px;min-height:280px;padding:24px 18px}.sale-rule{margin:12px 0}.sale-tag{margin-top:14px;padding:8px 12px;font-size:11px}}
   </style>
 </head>
 <body>
@@ -239,21 +254,17 @@
   <main>
     <div id="shopView">
       <section class="mx-auto max-w-[1440px] px-5 pt-6 md:px-10 md:pt-8" aria-label="New season editorial banner">
-        <div class="relative h-[360px] w-full overflow-hidden rounded-xl bg-[#24231f] sm:h-[420px] md:h-[480px] lg:h-[510px]">
-          <img src="images/hero.jpg" onerror="this.onerror=null;this.src='images/cover.jpg'" alt="Editorial fashion look from the new season" class="hero-banner-img absolute inset-0 h-full w-full object-cover object-center">
-          <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden="true"></div>
-          <div class="relative z-10 flex h-full items-center px-7 sm:px-12 md:px-16">
-            <div class="max-w-md text-white">
-              <h1 class="hero-stagger-1 serif text-2xl tracking-[.16em] sm:text-3xl md:text-4xl">THE NEW SEASON</h1>
-              <p class="hero-stagger-2 mt-3 text-sm font-light tracking-wide text-white/85 sm:text-base">Explore timeless silhouettes.</p>
-              <a href="#collection" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="hero-stagger-3 mt-6 inline-flex items-center gap-3 border border-white/40 bg-white/15 px-6 py-3 text-[11px] uppercase tracking-[.18em] text-white backdrop-blur-sm transition-all hover:bg-white hover:text-ink">
-                <span>Shop Collection</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+        <a href="#collection" class="sale-banner" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false">
+          <div>
+            <p class="sale-kicker">YEAR-END SALE</p>
+            <h1>Year-end<br>discount</h1>
+            <div class="sale-rule"></div>
+            <p>Shop in store and online while stocks last.</p>
+            <p class="sale-note">Ask our team for the full details.</p>
+            <span class="sale-tag">LIMITED TIME</span>
           </div>
-          <button type="button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})" class="hero-scroll-cue absolute bottom-4 left-1/2 z-10 grid h-8 w-8 place-items-center rounded-full text-sm text-white/80 transition-colors hover:text-white" aria-label="Scroll down to products">↓</button>
-        </div>
+          <div class="sale-offer"><strong>30%</strong><span>OFF EVERYTHING</span></div>
+        </a>
       </section>
       <section id="collection" class="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14">
         <div class="mb-9"><p class="eyebrow text-olive mb-3">Made for your everyday</p><h2 class="serif text-4xl md:text-5xl tracking-tight">The collection</h2></div>
@@ -397,13 +408,13 @@
   },
   {
     productId: "02",
-    discountPercent: 10,
+    discountPercent: 30,
     description: "Discover this style at a reduced price. Enjoy a little extra value with your purchase.",
     conditions: "Valid for the selected product only."
   },
   {
     productId: "03",
-    discountPercent: 10,
+    discountPercent: 30,
     description: "Find your next favorite look with this special offer on our selected dress.",
     conditions: "Valid for the selected product only."
   }
