@@ -25,6 +25,10 @@
     .brand-mark{width:40px;height:40px;flex:none}
     .nav-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s}
     .nav-link:hover{opacity:.55}
+    .nav-link[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
+    .profile-link{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 10px;border:1px solid var(--ink)}
+    .profile-link:hover{background:var(--ink);color:var(--paper);opacity:1}
+    .product-card .product-image>span{background:#b42318}
     .desktop-nav{margin-left:auto;margin-right:32px}
     #productGrid{scroll-margin-top:112px}
     #collection{scroll-margin-top:100px}
@@ -78,6 +82,16 @@
     .modal{position:relative;width:min(620px,calc(100% - 32px));max-height:90dvh;overflow:auto;background:var(--paper);padding:32px}
     .size-chip{min-width:46px;height:42px;border:1px solid var(--line);transition:all .2s}
     .size-chip:hover,.size-chip.selected{border-color:var(--ink);background:var(--ink);color:white}
+    .card-size-option{display:inline-flex;width:100%;min-width:0;height:40px;align-items:center;justify-content:center;padding:0 2px;border:0;background:transparent;box-shadow:none;color:var(--ink);font-size:12px;letter-spacing:.04em;transition:color .2s,font-weight .2s}
+    .card-size-option:not(:disabled):hover{color:var(--olive);font-weight:600}
+    .card-size-option.selected{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+    .card-size-option:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+    .card-size-option:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through;color:var(--muted)}
+    .quick-add-panel{padding:4px 8px;background:#fff;box-shadow:none;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
+    .product-card:hover .quick-add-panel,.product-card:focus-within .quick-add-panel{opacity:1;transform:translateY(0);pointer-events:auto}
+    .quick-add-panel .size-options{display:grid;width:min(100%,260px);grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:auto}
+    .quick-add-panel>.primary-button{display:none}
+    @media(hover:none){.quick-add-panel{opacity:1;transform:none;pointer-events:auto}}
     .size-chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:#efede7}
     .color-chip{width:25px;height:25px;border-radius:50%;border:1px solid rgba(0,0,0,.15);position:relative}
     .color-chip.selected:after{content:"";position:absolute;inset:-4px;border:1px solid var(--ink);border-radius:50%}
@@ -109,18 +123,97 @@
       .hero-banner-img,.hero-stagger-1,.hero-stagger-2,.hero-stagger-3,.hero-scroll-cue{animation:none;opacity:1;transform:none}
     }
     @media(max-width:640px){
-      .site-header{height:64px;border-top:0}.wordmark{font-size:12px;letter-spacing:.1em}.brand-mark{width:40px;height:40px}.icon-button{width:28px;height:38px}
-      .desktop-nav{display:flex;gap:.4rem;margin-right:6px}.nav-link{font-size:8px;letter-spacing:.04em}.search-panel{inset:64px 0 auto;padding:18px 22px}
+      .site-header{display:grid;height:auto;min-height:92px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "nav nav";align-content:center;row-gap:4px;padding-top:7px;padding-bottom:7px;border-top:0}
+      .site-brand{grid-area:brand}.header-actions{grid-area:actions}
+      .wordmark{font-size:12px;letter-spacing:.1em}.brand-mark{width:40px;height:40px}.icon-button{width:28px;height:38px}
+      .desktop-nav{grid-area:nav;display:flex;width:100%;justify-content:space-between;gap:4px;margin:0;overflow-x:auto}.nav-link{font-size:7px;letter-spacing:.03em;white-space:nowrap}.profile-link{height:28px;padding:0 7px}.search-panel{inset:92px 0 auto;padding:18px 22px}
       .product-image{aspect-ratio:3/4}.modal{padding:24px 18px}
-      #collection{scroll-margin-top:64px}
+      #collection{scroll-margin-top:92px}
     }
-    @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:14px;letter-spacing:.12em}.desktop-nav{gap:1rem;margin-right:16px}.nav-link{font-size:10px}.icon-button{width:34px}}
-    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:.08em}.nav-link{font-size:7px}.desktop-nav{gap:.25rem;margin-right:4px}.icon-button{width:26px}}
+    @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:14px;letter-spacing:.12em}.desktop-nav{gap:.5rem;margin-right:10px}.nav-link{font-size:8px;letter-spacing:.05em}.icon-button{width:34px}}
+    @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:.08em}.nav-link{font-size:7px}.desktop-nav{gap:3px}.icon-button{width:26px}}
+    .view-toggle{display:inline-flex;border:1px solid var(--line);margin-left:auto}
+    .view-toggle button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+    .view-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+    .view-toggle svg{width:14px;height:14px;fill:currentColor}
+    .product-description{display:none}
+    .row-thumbs{display:none}
+    .row-payment{display:none}
+    #productGrid.view-row .row-payment{display:block;grid-column:2;grid-row:3;max-width:360px;margin-top:20px}
+    #productGrid.view-row .row-payment>section{margin-top:0}
+    #productGrid.view-row .row-payment button[aria-expanded]:not([aria-label]){min-height:44px}
+    #productGrid.view-row .row-payment [aria-label="Visa and Mastercard"]{display:none}
+    #productGrid.view-row .row-payment .sm\:flex-row{flex-direction:column;text-align:center}
+    #productGrid.view-row .price-block>div:first-child,#productGrid.view-row .price-block>div>span:first-child{display:none}
+    #productGrid.view-row .price-block>div{justify-content:flex-start}
+    #productGrid.view-row .product-card{cursor:default}
+    #productGrid.view-row .row-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:260px;margin-top:10px}
+    #productGrid.view-row{grid-template-columns:minmax(0,1fr);row-gap:24px}
+    #productGrid.view-row .product-card{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+    #productGrid.view-row .product-image{grid-column:1;grid-row:1 / span 2;align-self:start}
+    #productGrid.view-row .product-info{grid-column:2;grid-row:1;padding-top:4px}
+    #productGrid.view-row .product-info h3{font-size:16px}
+    #productGrid.view-row .product-info .price-block{max-width:260px}
+    #productGrid.view-row .product-description{display:block;max-width:52ch;margin-top:12px;font-size:13px;line-height:1.7;color:var(--muted)}
+    #productGrid.view-row .quick-add-panel{grid-column:2;grid-row:2;align-self:start;margin-top:16px;padding:0;background:transparent;opacity:1;transform:none;pointer-events:auto}
+    #productGrid.view-row .size-options{margin-inline:0}
+    #productGrid.view-row .quick-add-panel>.primary-button{display:block;max-width:260px;height:44px}
+    @media(max-width:640px){
+      .view-toggle button span{display:none}
+      #productGrid.view-row .product-card{grid-template-columns:120px minmax(0,1fr);column-gap:14px}
+      #productGrid.view-row .product-description{display:none}
+      #productGrid.view-row .product-image{grid-row:1}
+      #productGrid.view-row .quick-add-panel{grid-column:1 / -1}
+      #productGrid.view-row .row-payment{grid-column:1 / -1;max-width:none}
+      #productGrid.view-row .product-image>span{left:6px;top:6px;padding:4px 7px;font-size:8px}
+    }
+    @media(min-width:1200px){
+      #productGrid.view-row .product-card{grid-template-columns:240px minmax(0,1fr) 300px;column-gap:28px}
+      #productGrid.view-row .row-payment{grid-column:3;grid-row:1 / span 2;align-self:start;margin-top:0;padding-left:28px;border-left:1px solid var(--line);width:100%;max-width:none}
+    }
+    button[aria-label$="QR payment"]{width:60px;height:60px;min-height:0;flex:none;padding:5px;overflow:hidden;opacity:1}
+    button[aria-label$="QR payment"] img{width:100%;height:100%;max-width:none;object-fit:cover}
+    button[aria-label$="QR payment"][aria-pressed="true"]{border:2px solid var(--ink);padding:4px}
+    .bank-frame{display:flex;justify-content:space-around;gap:12px;border:1px solid var(--line);padding:10px}
+    .bank-frame button{border:0;opacity:1}
+    .bank-frame button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
+    @media(min-width:1001px) and (max-width:1180px){
+      header.site-header{padding-left:40px;padding-right:40px}
+      .desktop-nav{gap:18px;margin-right:12px}
+      .desktop-nav .nav-link{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+    }
+    @media(max-width:1000px){.desktop-nav .nav-link{font-size:10px}}
+    @media(max-width:360px){
+      .site-header .wordmark{font-size:10px;letter-spacing:.03em;gap:6px}
+      .site-header .brand-mark{width:28px;height:28px}
+    }
+    @media(max-width:1023px){.filter-sidebar:not(.open){box-shadow:none}}
+    /* Button style: soft rounded */
+    body .primary-button,body .outline-button,body .mobile-filter-trigger,body .profile-link{border-radius:10px;text-transform:none;letter-spacing:.01em;font-size:14px;transition:background .2s,color .2s,transform .15s}
+    body .profile-link{font-size:13px}
+    body button:active{transform:scale(.97)}
+    body .size-options{gap:4px}
+    body .card-size-option,body .size-chip{border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;text-decoration-line:none}
+    body .card-size-option:not(:disabled):hover{border-color:var(--ink);color:var(--ink)}
+    body .card-size-option.selected,body .size-chip.selected,body .size-chip:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:#fff}
+    body .view-toggle{border-radius:10px;overflow:hidden;background:#fff}
+    body .view-toggle button{text-transform:none;letter-spacing:.01em;font-size:13px}
+    body .bank-frame,body .bank-frame button,body section[aria-label="Payment options"] button[aria-expanded]:not([aria-label]){border-radius:10px}
+    body section[aria-label="Payment options"] button[aria-expanded]:not([aria-label]) span:first-child{text-transform:none;letter-spacing:.01em;font-size:13px}
+    body .card-size-option.selected{text-decoration:none}
+    body main input:not([type="checkbox"]),body main form{border-radius:10px}
+    /* Menu: soft rounded tabs */
+    body .desktop-nav{gap:4px}
+    body .desktop-nav .nav-link{padding:8px 14px;border-radius:10px;text-transform:none;letter-spacing:.01em;font-size:14px;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
+    body .desktop-nav .nav-link:hover{opacity:1;background:#e9e5dc}
+    body .desktop-nav .nav-link[aria-current="page"]{background:var(--ink);color:var(--paper)}
+    @media(max-width:1180px){body .desktop-nav .nav-link{font-size:12px;padding:6px 9px}}
+    @media(min-width:641px) and (max-width:800px){body .desktop-nav{gap:0;margin-right:4px}body .desktop-nav .nav-link{font-size:11px;padding:6px}}
   </style>
 </head>
 <body>
   <header class="site-header sticky top-0 flex items-center justify-between px-3 md:px-10 lg:px-20 xl:px-[6.7vw]">
-    <a href="/" class="wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
+    <a href="/index.html" class="site-brand wordmark flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home">
       <img class="brand-mark" src="Volumecocomo.svg" alt="">
       <span class="flex flex-col leading-none">
         <span>VOLUMECOCOMO</span>
@@ -128,13 +221,16 @@
       </span>
     </a>
     <nav class="desktop-nav flex items-center gap-9" aria-label="Main navigation">
-      <a href="https://vulomecocomo-apparel.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Profile</a>
+      <a href="#collection" class="nav-link" data-catalog-filter="bestseller" onclick="selectCatalogFilter('bestseller');return false">Best Seller</a>
+      <a href="#collection" class="nav-link" data-catalog-filter="in-stock" onclick="selectCatalogFilter('in-stock');return false">In Stock</a>
+      <a href="#collection" class="nav-link" data-catalog-filter="out-of-stock" onclick="selectCatalogFilter('out-of-stock');return false">Out of Stock</a>
     </nav>
-    <div class="flex items-center gap-1">
+    <div class="header-actions flex items-center gap-1">
       <button class="icon-button" aria-label="Search" onclick="toggleSearch()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
       <button id="accountButton" class="icon-button" aria-label="Sign in or account" onclick="openAuthView()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span id="accountDot" class="hidden absolute right-2 top-2 h-2 w-2 rounded-full bg-olive"></span></button>
       <button class="icon-button" aria-label="Wishlist" onclick="openDrawer('wishlist')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button>
       <button class="icon-button" aria-label="Shopping bag" onclick="openDrawer('bag')"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="bagCount">0</span></button>
+      <a href="https://vulomecocomo-apparel.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link profile-link">Profile</a>
     </div>
   </header>
   <section id="searchPanel" class="search-panel" aria-label="Search products">
@@ -144,7 +240,7 @@
     <div id="shopView">
       <section class="mx-auto max-w-[1440px] px-5 pt-6 md:px-10 md:pt-8" aria-label="New season editorial banner">
         <div class="relative h-[360px] w-full overflow-hidden rounded-xl bg-[#24231f] sm:h-[420px] md:h-[480px] lg:h-[510px]">
-          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" onerror="this.onerror=null;this.src='images/cover.jpg'" alt="Editorial fashion look from the new season" class="hero-banner-img absolute inset-0 h-full w-full object-cover object-center">
+          <img src="images/hero.jpg" onerror="this.onerror=null;this.src='images/cover.jpg'" alt="Editorial fashion look from the new season" class="hero-banner-img absolute inset-0 h-full w-full object-cover object-center">
           <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden="true"></div>
           <div class="relative z-10 flex h-full items-center px-7 sm:px-12 md:px-16">
             <div class="max-w-md text-white">
@@ -183,9 +279,13 @@
                 </button>
                 <p id="productCountText" class="text-sm text-stone-700" aria-live="polite">Shop All Products (10 items)</p>
               </div>
+              <div class="view-toggle" role="group" aria-label="Choose product layout">
+                <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" onclick="setProductView('grid')"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg><span>Grid</span></button>
+                <button type="button" data-view="row" aria-pressed="false" aria-label="Row view" onclick="setProductView('row')"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zm0 4.5h14v3H1zM1 11h14v3H1z"/></svg><span>Row</span></button>
+              </div>
             </div>
             <div id="filterSummary" class="filter-summary mb-6 hidden text-xs text-stone-500" aria-live="polite"></div>
-            <div id="productGrid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14 2xl:grid-cols-5"></div>
+            <div id="productGrid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14 2xl:grid-cols-4"></div>
           </div>
         </div>
       </section>
@@ -277,7 +377,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     const products = [
-      {id:"01",name:"The Everyday Shirt",category:"Shirts",divisions:["Missy"],fabric:["Cotton"],price:20,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/1-1.webp","images/1-2.webp","images/1-3.webp","images/1-4.webp"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
+      {id:"01",name:"The Everyday Shirt",category:"Shirts",divisions:["Missy"],fabric:["Cotton"],price:20,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/1-1.webp","images/1-2.webp","images/1-3.webp","images/1-4.webp","images/print.jpg"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
       {id:"02",name:"Sculpted Poplin Shirt",category:"Shirts",divisions:["Missy","Petite"],fabric:["Cotton"],price:10,colors:[["Ivory","#e7e2d7"],["Ink","#33353a"]],images:["images/2-1.webp","images/2-2.webp","images/2-3.webp","images/2-4.webp"],tag:"New",newness:12,description:"Crisp cotton poplin and a sculpted, gently curved silhouette bring a little intention to your everyday layers."},
       {id:"03",name:"The Sunday Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Linen"],price:20,colors:[["Sand","#c8b9a2"],["Black","#363331"]],images:["images/3-1.webp","images/3-2.webp","images/3-3.webp","images/3-4.webp"],tag:"",newness:8,description:"An effortless midi dress in tactile, washed linen. A softly gathered waist and quietly considered details make it an easy favourite."},
       {id:"04",name:"Linen Column Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Linen"],price:10,colors:[["Oat","#d4c7b5"],["Moss","#747967"],["Ink","#33353a"]],images:["images/4-1.webp","images/4-2.webp","images/4-3.webp","images/4-4.webp"],tag:"",newness:11,description:"A clean column silhouette in airy European linen. Made to be worn barefoot at home or dressed up for somewhere lovely."},
@@ -288,18 +388,42 @@
       {id:"09",name:"The Weekend Tunic",category:"Shirts",divisions:["Missy","Plus"],fabric:["Cotton"],price:20,colors:[["Cream","#e7e2d7"],["Sage","#abb19c"]],images:["images/9-1.webp","images/9-2.webp","images/9-3.webp","images/9-4.webp"],tag:"",newness:4,description:"A longer, easy tunic in soft cotton voile. A little extra room, a little extra ease, and a hundred ways to wear it."},
       {id:"10",name:"Longline Shirt Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Cotton"],price:10,colors:[["Stone","#b8b0a3"],["White","#e7e2d7"]],images:["images/10-1.webp","images/10-2.webp","images/10-3.webp","images/10-4.webp"],tag:"",newness:3,description:"The ease of a shirt, the quiet confidence of a dress. A longline shape with a detachable belt in washed, breathable cotton."}
     ];
+    const staticPromotions=[
+  {
+    productId: "01",
+    discountPercent: 30,
+    description: "Explore this selected style at a special price. Add a fresh piece to your wardrobe while this offer is available.",
+    conditions: "Valid for the selected product only."
+  },
+  {
+    productId: "02",
+    discountPercent: 10,
+    description: "Discover this style at a reduced price. Enjoy a little extra value with your purchase.",
+    conditions: "Valid for the selected product only."
+  },
+  {
+    productId: "03",
+    discountPercent: 10,
+    description: "Find your next favorite look with this special offer on our selected dress.",
+    conditions: "Valid for the selected product only."
+  }
+];
+
     const filterGroups=[
       {key:"division",label:"DIVISION",options:[{value:"Missy",label:"Missy"},{value:"Plus",label:"Plus"},{value:"Petite",label:"Petite"}]},
       {key:"category",label:"CATEGORY",options:[{value:"Dresses",label:"Dresses"},{value:"Shirts",label:"Shirts"},{value:"Skirts",label:"Skirts"}]},
       {key:"price",label:"PRICE",options:[{value:"under50",label:"Under $50"},{value:"50to100",label:"$50 - $100"},{value:"100to200",label:"$100 - $200"},{value:"200plus",label:"$200+"}]},
-      {key:"fabric",label:"FABRIC",options:[{value:"Cotton",label:"Cotton"},{value:"Linen",label:"Linen"},{value:"Silk",label:"Silk"},{value:"Knit",label:"Knit"},{value:"Wool",label:"Wool"},{value:"Denim",label:"Denim"}]}
+      {key:"fabric",label:"FABRIC",options:[{value:"Cotton",label:"Cotton"},{value:"Linen",label:"Linen"},{value:"Silk",label:"Silk"},{value:"Knit",label:"Knit"},{value:"Wool",label:"Wool"},{value:"Denim",label:"Denim"}]},
+      {key:"print", label:"PRINT", options:[{value:"solid", label:"Solid"},{value:"striped", label:"Striped"},{value:"floral", label:"Floral"}]}
     ];
     const localPaymentBanks=[
       {id:"aba",name:"ABA Bank",appName:"ABA",logoPath:"/images/aba.png",qrPath:"/images/payments/qr-aba.png"},
       {id:"wing",name:"Wing Bank",appName:"Wing",logoPath:"/images/wing.png",qrPath:"/images/payments/qr-wing.png"},
       {id:"ac",name:"AC Bank (ACLEDA)",appName:"ACLEDA",logoPath:"/images/ac.webp",qrPath:"/images/payments/qr-ac.png"}
     ];
-    const emptyFilters=()=>({division:[],category:[],price:[],fabric:[]});
+    const emptyFilters=()=>({division:[],category:[],price:[],fabric:[],print:[]});
+    const catalogFilterLabels={"bestseller":"Best Seller","in-stock":"In Stock","out-of-stock":"Out of Stock"};
+    let catalogFilter="";
     const photo=(id,width=900)=>id.startsWith("images/")?id:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
     const image=(product,index=0,width=900)=>photo(product.images[index%product.images.length],width);
     const stored=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
@@ -308,7 +432,7 @@
     let galleryTimer=null,galleryAnimationTimer=null,galleryDirection=1,galleryPaused=false,galleryTouchStartX=0,galleryTouchStartY=0,galleryPointerStartX=0,galleryPointerStartY=0,gallerySwipeMoved=false;
     const galleryHoldMs=2400,galleryTransitionMs=220,galleryMotionPreference=typeof window.matchMedia==="function"?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
     let productPaymentGroup="",selectedProductBank=null,checkoutPaymentIntent=null;
-    function galleryImageIndexes(product=currentProduct){return product?product.images.slice(0,4).map((image,index)=>index):[]}
+    function galleryImageIndexes(product=currentProduct){return product?product.images.slice(0,5).map((image,index)=>index):[]}
     function clearProductGalleryTimers(){
       if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}
       if(galleryAnimationTimer!==null){clearTimeout(galleryAnimationTimer);galleryAnimationTimer=null}
@@ -455,12 +579,14 @@
         next[group.key]=[...new Set(values)];
       });
       filters=next;
+      catalogFilter=Object.prototype.hasOwnProperty.call(catalogFilterLabels,params.get("catalog"))?params.get("catalog"):"";
     }
     function syncUrlState(){
       const params=new URLSearchParams();
       filterGroups.forEach(group=>{
         if(filters[group.key].length)params.set(group.key,filters[group.key].join(","));
       });
+      if(catalogFilter)params.set("catalog",catalogFilter);
       const query=params.toString();
       const nextUrl=`${window.location.pathname}${query?`?${query}`:""}${window.location.hash}`;
       window.history.replaceState(null,"",nextUrl);
@@ -486,10 +612,65 @@
     function showToast(message){const node=document.getElementById("toast");node.textContent=message;node.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>node.classList.remove("show"),2600)}
     function money(value){return `$${value.toFixed(2)}`}
     function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    function getProductPromotion(product){return staticPromotions.find(promotion=>promotion.productId===product.id)||null}
+    function getProductSalePrice(product){
+      const promotion=getProductPromotion(product);
+      if(!promotion)return product.price;
+      return Math.round((product.price*(100-promotion.discountPercent)+Number.EPSILON))/100;
+    }
+    function getProductSavings(product){return Math.round((product.price-getProductSalePrice(product)+Number.EPSILON)*100)/100}
+    function formatPromotionPeriod(promotion){
+      const formatDate=value=>{
+        const date=new Date(value);
+        return Number.isNaN(date.getTime())?"":date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+      };
+      const start=promotion.startDate?formatDate(promotion.startDate):"";
+      const end=promotion.endDate?formatDate(promotion.endDate):"";
+      if(start&&end)return `${start} – ${end}`;
+      if(start)return `From ${start}`;
+      if(end)return `Until ${end}`;
+      return "";
+    }
+    function renderProductPricing(product){
+      const promotion=getProductPromotion(product);
+      if(!promotion)return `<p class="mt-4 text-sm">${money(product.price)}</p>`;
+      const conditions=Array.isArray(promotion.conditions)?promotion.conditions.join(" · "):typeof promotion.conditions==="string"?promotion.conditions:"";
+      const period=formatPromotionPeriod(promotion);
+      const description=typeof promotion.description==="string"&&promotion.description.trim()?promotion.description:"Enjoy a special price on this piece.";
+      return `<div class="mt-4">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-xl font-semibold text-[#8c625b]">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
+        <p class="mt-1.5 text-xs font-medium text-[#8c625b]">You save ${money(getProductSavings(product))}</p>
+        <div class="mt-3 border-l-2 border-[#8c625b]/50 bg-[#f2efe8] px-4 py-3">
+          <p class="text-xs leading-5 text-stone-600">${escapeHtml(description)}</p>
+          ${period?`<p class="mt-1.5 text-[10px] text-stone-500">Promotion period: ${escapeHtml(period)}</p>`:""}
+          ${conditions?`<p class="mt-1 text-[10px] text-stone-500">Conditions: ${escapeHtml(conditions)}</p>`:""}
+        </div>
+      </div>`;
+    }
+    function renderLineItemPrice(product,quantity){
+      const salePrice=getProductSalePrice(product)*quantity;
+      if(!getProductPromotion(product))return `<span class="text-xs">${money(salePrice)}</span>`;
+      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s></span>`;
+    }
     function isSaved(id){return wishlist.includes(id)}
+    function productReference(){return "ID: 3HC86J983940B12346-9"}
+    function renderProductCard(p){
+      const promotion=getProductPromotion(p);
+      const salesPrice=getProductSalePrice(p);
+      const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
+      const priceMarkup=promotion?`<div class="price-block mt-2 space-y-1.5 text-[10px]">
+        <div class="flex items-center justify-between gap-2"><span class="text-stone-500">Discount</span><span class="font-medium">${promotion.discountPercent}%</span></div>
+        <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-sm text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
+      </div>`:`<p class="mt-1 whitespace-nowrap text-xs">${money(p.price)}</p>`;
+      return `<article class="product-card group cursor-pointer" data-product-id="${p.id}" onclick="openProductFromCard('${p.id}')">
+        <div class="product-image">${badgeText?`<span class="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#24231f] px-3 py-1.5 text-[9px] font-semibold text-white">${badgeText}</span>`:""}<img src="${image(p)}" alt="${p.name}" loading="lazy"></div><div class="quick-add-panel text-ink" onclick="event.stopPropagation()"><div class="size-options">${["XS","S","M","L","XL"].map(size=>`<button type="button" class="card-size-option" data-size="${size}" aria-label="Select size ${size}" aria-pressed="false" onclick="selectCardSize(this)">${size}</button>`).join("")}</div><button type="button" class="primary-button mt-2 w-full px-3 py-2 text-[9px] uppercase tracking-[.15em]" onclick="addCardToBag('${p.id}',this.closest('.quick-add-panel').dataset.selectedSize)">Add to bag</button><div class="row-thumbs">${p.images.slice(0,5).map((src,i)=>`<button type="button" class="thumb ${i===0?"selected":""}" aria-label="View ${i+1} of ${p.name}" aria-pressed="${i===0}" onclick="selectRowThumb(this,'${p.id}',${i})"><img src="${image(p,i,180)}" alt="" loading="lazy"></button>`).join("")}</div></div><div class="row-payment" data-id="${p.id}" onclick="event.stopPropagation()"></div>
+        <div class="product-info flex items-start justify-between gap-2 pt-4"><div class="min-w-0 flex-1"><h3 class="text-[12px] md:text-[13px]">${p.name}</h3><p class="mt-1 text-[10px] text-ink">${productReference(p)}</p>${priceMarkup}<p class="product-description">${p.description}</p></div><button class="heart-button ${isSaved(p.id)?"saved":""} shrink-0" aria-label="${isSaved(p.id)?"Remove from":"Add to"} wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button></div>
+      </article>`;
+    }
     function renderProducts(){
       const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
       let list=products.filter(p=>
+        (!catalogFilter||(catalogFilter==="bestseller"&&p.tag.toLowerCase()==="bestseller")||(catalogFilter==="in-stock"))&&
         (!query||`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query))&&
         (!filters.division.length||filters.division.some(d=>p.divisions.includes(d)))&&
         (!filters.category.length||filters.category.includes(p.category))&&
@@ -498,20 +679,77 @@
       );
       const countText=document.getElementById("productCountText");
       if(countText)countText.textContent=`Shop All Products (${list.length} ${list.length===1?"item":"items"})`;
-      document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card group cursor-pointer" onclick="openProduct('${p.id}')">
-        <div class="product-image">${p.tag?`<span class="absolute left-3 top-3 z-10 bg-paper/90 px-2.5 py-1.5 text-[9px] uppercase tracking-[.14em]">${p.tag}</span>`:""}<img src="${image(p)}" alt="${p.name}" loading="lazy"><button class="heart-button ${isSaved(p.id)?"saved":""} absolute right-3 top-3 z-10" aria-label="${isSaved(p.id)?"Remove from":"Add to"} wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button><button onclick="event.stopPropagation();openProduct('${p.id}')" class="absolute bottom-3 left-3 right-3 translate-y-2 bg-paper/95 py-3 text-[10px] uppercase tracking-[.16em] opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 max-sm:hidden">View piece</button></div>
-        <div class="flex items-start justify-between gap-2 pt-4"><div><h3 class="text-[12px] md:text-[13px]">${p.name}</h3><p class="mt-1 text-[10px] text-stone-500">${p.category==="Shirts"?"The shirt edit":"The dress edit"}</p></div><p class="whitespace-nowrap text-xs">${money(p.price)}</p></div>
-      </article>`).join(""):`<div class="col-span-full py-16 text-center"><p class="text-sm text-stone-500">No pieces found. Try another search or adjust your filters.</p><button type="button" class="outline-button mt-4 px-5 py-2.5 text-[10px] uppercase tracking-[.16em]" onclick="resetFilters()">Clear All</button></div>`;
-      const activeLabels=filterGroups.flatMap(g=>filters[g.key].map(val=>g.options.find(o=>o.value===val)?.label||val));
+      document.getElementById("productGrid").innerHTML=list.length?list.map(renderProductCard).join(""):`<div class="col-span-full py-16 text-center"><p class="text-sm text-stone-500">No pieces found. Try another search or adjust your filters.</p><button type="button" class="outline-button mt-4 px-5 py-2.5 text-[10px] uppercase tracking-[.16em]" onclick="resetFilters()">Clear All</button></div>`;
+      const activeLabels=[...(catalogFilter?[catalogFilterLabels[catalogFilter]]:[]),...filterGroups.flatMap(g=>filters[g.key].map(val=>g.options.find(o=>o.value===val)?.label||val))];
+      document.querySelectorAll("[data-catalog-filter]").forEach(link=>{
+        if(link.dataset.catalogFilter===catalogFilter)link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+      });
       const summary=document.getElementById("filterSummary");
       summary.classList.toggle("hidden",activeLabels.length===0);
       summary.innerHTML=activeLabels.length?`${list.length} ${list.length===1?"piece":"pieces"} · ${activeLabels.join(" · ")} <button type="button" class="underline underline-offset-4" onclick="resetFilters()">Clear All</button>`:"";
       const mobileCount=document.getElementById("mobileFilterCount");
       if(mobileCount)mobileCount.textContent=activeLabels.length?`(${activeLabels.length})`:"";
+      restoreRowSizes();
+      renderRowPayments();
       document.querySelectorAll('#filterSidebar input[type="checkbox"]').forEach(input=>{
         input.checked=filters[input.dataset.filterGroup]?.includes(input.value)||false;
       });
     }
+    function setProductView(view){
+      const next=view==="row"?"row":"grid";
+      document.getElementById("productGrid").classList.toggle("view-row",next==="row");
+      document.querySelectorAll(".view-toggle [data-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===next)));
+      if(next==="grid")document.querySelectorAll("#productGrid .row-thumbs .thumb:first-child").forEach(thumb=>thumb.click());
+      productPaymentGroup="";selectedProductBank=null;
+      renderRowPayments();
+      try{localStorage.setItem("atelier-vera-view",next)}catch(error){console.warn("Could not save the layout choice.",error)}
+    }
+    function savedProductView(){try{return localStorage.getItem("atelier-vera-view")}catch(error){return null}}
+    function selectRowThumb(button,id,index){
+      const product=products.find(item=>item.id===id);
+      if(!product)return;
+      button.closest(".product-card").querySelector(".product-image img").src=image(product,index);
+      button.parentElement.querySelectorAll(".thumb").forEach(thumb=>{
+        thumb.classList.toggle("selected",thumb===button);
+        thumb.setAttribute("aria-pressed",String(thumb===button));
+      });
+    }
+    const rowSizes={};
+    function isRowMode(){return document.getElementById("productGrid").classList.contains("view-row")&&!document.getElementById("shopView").classList.contains("hidden")}
+    function openProductFromCard(id){if(!isRowMode())openProduct(id)}
+    function clearRowPayments(){document.querySelectorAll(".row-payment").forEach(box=>box.innerHTML="")}
+    function renderRowPayments(){
+      if(!isRowMode()){clearRowPayments();return}
+      document.querySelectorAll(".row-payment").forEach(box=>{
+        const product=products.find(item=>item.id===box.dataset.id);
+        const saved=[productPaymentGroup,selectedProductBank,quantity,selectedSize];
+        if(currentProduct?.id!==product.id){productPaymentGroup="";selectedProductBank=null;quantity=1;selectedSize=rowSizes[product.id]||""}
+        box.innerHTML=renderProductPaymentSelector(product);
+        [productPaymentGroup,selectedProductBank,quantity,selectedSize]=saved;
+      });
+    }
+    function restoreRowSizes(){
+      document.querySelectorAll("#productGrid .product-card").forEach(card=>{
+        const size=rowSizes[card.dataset.productId];
+        if(!size)return;
+        card.querySelector(".quick-add-panel").dataset.selectedSize=size;
+        card.querySelectorAll(".card-size-option").forEach(option=>{
+          option.classList.toggle("selected",option.dataset.size===size);
+          option.setAttribute("aria-pressed",String(option.dataset.size===size));
+        });
+      });
+    }
+    // Runs before a payment button's own action, so it knows which row was used
+    document.getElementById("productGrid").addEventListener("click",event=>{
+      const box=event.target.closest(".row-payment");
+      if(!box)return;
+      if(currentProduct?.id!==box.dataset.id){productPaymentGroup="";selectedProductBank=null}
+      currentProduct=products.find(item=>item.id===box.dataset.id);
+      selectedSize=rowSizes[currentProduct.id]||"";
+      quantity=1;
+    },true);
+    function refreshPayment(){if(isRowMode())renderRowPayments();else renderDetail()}
     function toggleFilter(group,value,checked){
       const current=filters[group]||[];
       const shouldAdd=checked!==undefined?checked:!current.includes(value);
@@ -521,6 +759,7 @@
     }
     function resetFilters(){
       filters=emptyFilters();
+      catalogFilter="";
       syncUrlState();
       renderProducts();
     }
@@ -539,6 +778,7 @@
     function openProduct(id){
       const p=products.find(item=>item.id===id);if(!p)return;
       clearProductGalleryTimers();galleryPaused=false;galleryDirection=1;
+      clearRowPayments();
       currentProduct=p;selectedImage=0;selectedSize="";quantity=1;
       productPaymentGroup="";selectedProductBank=null;checkoutPaymentIntent=null;
       document.getElementById("shopView").classList.add("hidden");
@@ -672,26 +912,28 @@
             <div class="detail-main-image" onclick="handleGalleryTap(event)" onpointerdown="startGalleryPointer(event)" onpointerup="endGalleryPointer(event)" onpointercancel="resumeProductGallery()" ontouchstart="startGallerySwipe(event)" ontouchend="endGallerySwipe(event)">
               <div id="detailImageTrack" class="detail-image-track"><img src="${image(p,selectedImage,1200)}" alt="${p.name}, view ${galleryImageIndexes(p).indexOf(selectedImage)+1}" draggable="false"><img src="${image(p,selectedImage,1200)}" alt="" aria-hidden="true" draggable="false"></div>
             </div>
-            <div class="mx-auto mt-3 grid max-w-[432px] grid-cols-4 gap-2">${galleryImageIndexes(p).map((imageIndex,thumbnailIndex)=>`<button type="button" class="thumb ${imageIndex===selectedImage?"selected":""}" data-image-index="${imageIndex}" aria-label="View ${thumbnailIndex+1} of ${p.name}" aria-pressed="${imageIndex===selectedImage}" onclick="selectProductGalleryImage(${imageIndex})"><img src="${photo(p.images[imageIndex],180)}" alt=""></button>`).join("")}</div>
+            <div class="mx-auto mt-3 grid max-w-[432px] grid-cols-5 gap-2">${galleryImageIndexes(p).map((imageIndex,thumbnailIndex)=>`<button type="button" class="thumb ${imageIndex===selectedImage?"selected":""}" data-image-index="${imageIndex}" aria-label="View ${thumbnailIndex+1} of ${p.name}" aria-pressed="${imageIndex===selectedImage}" onclick="selectProductGalleryImage(${imageIndex})"><img src="${photo(p.images[imageIndex],180)}" alt=""></button>`).join("")}</div>
           </div>
           <div class="lg:pt-8"><p class="eyebrow text-olive">${p.category} · VULOMECOCOMO FASHION</p><h1 class="serif mt-3 text-4xl leading-tight tracking-tight md:text-5xl">${p.name}</h1>
-            <div class="mt-4 flex items-center gap-3"><span class="text-sm">${money(p.price)}</span><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
-            <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p>
-            <div class="mt-8"><div class="flex items-center justify-between"><p class="eyebrow">Select size ${selectedSize?`<span class="normal-case tracking-normal text-stone-500">· ${selectedSize}</span>`:""}</p><button class="eyebrow underline underline-offset-4" onclick="openSizeGuide()">Size guide</button></div><div class="mt-4 flex gap-2">${["XS","S","M","L","XL"].map(s=>`<button class="size-chip ${selectedSize===s?"selected":""}" ${s==="L"?"disabled aria-label='Size L out of stock' title='Out of stock'":""} onclick="selectedSize='${s}';renderDetail()">${s}</button>`).join("")}</div><p class="mt-2 text-[10px] text-stone-500">Size L is currently out of stock.</p></div>
-            <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')">Add to bag — ${money(p.price*quantity)}</button></div>
+            ${renderProductPricing(p)}
+            <div class="mt-3 flex items-center gap-3"><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
+            <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p><p class="mt-2 text-[10px] uppercase tracking-[.12em] text-ink">${productReference(p)}</p>
+            <div class="mt-8"><div class="flex items-center justify-between"><p class="eyebrow">Select size ${selectedSize?`<span class="normal-case tracking-normal text-stone-500">· ${selectedSize}</span>`:""}</p><button class="eyebrow underline underline-offset-4" onclick="openSizeGuide()">Size guide</button></div><div class="mt-4 flex gap-2">${["XS","S","M","L","XL"].map(s=>`<button class="size-chip ${selectedSize===s?"selected":""}" onclick="selectedSize='${s}';renderDetail()">${s}</button>`).join("")}</div></div>
+            <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')">Add to bag — ${money(getProductSalePrice(p)*quantity)}</button></div>
             <button onclick="toggleWishlist('${p.id}');renderDetail()" class="outline-button mt-3 flex h-[50px] w-full items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em]">${isSaved(p.id)?"♥ Saved to wishlist":"♡ Save to wishlist"}</button>
             ${renderProductPaymentSelector(p)}
-            <div class="mt-7 divide-y divide-black/10 border-y border-black/10">${[["Fabric","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
+            <div class="mt-7 divide-y divide-black/10 border-y border-black/10">${[["Fabric","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Garment & Trim","Garment and trim details vary by style; contact our atelier team for information on this piece."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
           </div>
         </div>
-        <section class="mt-20 border-t border-black/10 pt-12"><div class="flex items-end justify-between"><div><p class="eyebrow text-olive">A considered pairing</p><h2 class="serif mt-2 text-3xl md:text-4xl">You may also like</h2></div><button onclick="showShop()" class="eyebrow underline underline-offset-4">View all</button></div><div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-7">${recommendations.map(r=>`<article onclick="openProduct('${r.id}')" class="product-card cursor-pointer"><div class="product-image"><img src="${image(r)}" alt="${r.name}" loading="lazy"></div><div class="flex justify-between gap-2 pt-3"><h3 class="text-xs">${r.name}</h3><span class="whitespace-nowrap text-xs">${money(r.price)}</span></div></article>`).join("")}</div></section>
+        <section class="mt-20 border-t border-black/10 pt-12"><div class="flex items-end justify-between"><div><p class="eyebrow text-olive">A considered pairing</p><h2 class="serif mt-2 text-3xl md:text-4xl">You may also like</h2></div><button onclick="showShop()" class="eyebrow underline underline-offset-4">View all</button></div><div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-7">${recommendations.map(r=>`<article onclick="openProduct('${r.id}')" class="product-card cursor-pointer"><div class="product-image"><img src="${image(r)}" alt="${r.name}" loading="lazy"></div><div class="flex justify-between gap-2 pt-3"><h3 class="text-xs">${r.name}</h3>${renderLineItemPrice(r,1)}</div></article>`).join("")}</div></section>
       </div>`;
       const gallery=document.getElementById("productDetailGallery");
       galleryPaused=Boolean(gallery&&(gallery.matches(":hover")||gallery.contains(document.activeElement)));
       scheduleProductGalleryAdvance();
     }
     function productOrderTotal(p){
-      const subtotal=cartTotal()+p.price*quantity;
+      const inBag=isRowMode()&&cart.some(item=>item.id===p.id&&item.size===selectedSize);
+      const subtotal=cartTotal()+(inBag?0:getProductSalePrice(p)*quantity);
       return subtotal+(subtotal>=250?0:12);
     }
     function renderCardBrandMarks(){
@@ -706,7 +948,7 @@
         <p class="eyebrow text-[9px] text-stone-500">PAYMENT OPTIONS</p>
         <div class="mt-3">
           <p class="eyebrow text-[8px] text-stone-500">LOCAL BANK</p>
-          <div class="mt-2 grid grid-cols-3 gap-2">
+          <div class="bank-frame mt-2">
             ${localPaymentBanks.map(item=>{const selected=productPaymentGroup==="bank"&&selectedProductBank===item.id;return `<button type="button" aria-label="${item.name}, show QR payment" aria-pressed="${selected}" aria-expanded="${selected}" onclick="selectProductBank('${item.id}')" class="flex min-h-[64px] min-w-0 items-center justify-center border px-3 py-3 transition-all ${selected?"scale-105 border-ink bg-ink/5":"border-black/15 opacity-75 hover:border-ink hover:opacity-100"}"><img src="${item.logoPath}" alt="" aria-hidden="true" onerror="this.hidden=true" class="h-8 w-auto max-w-full object-contain"></button>`}).join("")}
           </div>
           <div class="mt-2 grid grid-cols-2 gap-2">
@@ -757,13 +999,13 @@
     }
     function toggleProductPaymentGroup(group){
       productPaymentGroup=productPaymentGroup===group?"":group;
-      renderDetail();
+      refreshPayment();
     }
     function selectProductBank(bankId){
       if(!localPaymentBanks.some(bank=>bank.id===bankId)){showToast("That bank is not available.");return}
       selectedProductBank=bankId;
       productPaymentGroup="bank";
-      renderDetail();
+      refreshPayment();
     }
     function submitProductCard(){
       const number=document.getElementById("productPaymentCardNumber").value;
@@ -782,7 +1024,7 @@
       const bank=localPaymentBanks.find(item=>item.id===bankId);
       if(!["bank","card","cod"].includes(method)||(method==="bank"&&!bank)){showToast("Please choose a payment method.");return}
       const product=currentProduct,key=`${product.id}-${selectedSize}`,existing=cart.find(item=>item.id===product.id&&item.size===selectedSize);
-      if(existing)existing.quantity+=quantity;else cart.push({key,id:product.id,size:selectedSize,quantity});
+      if(!existing)cart.push({key,id:product.id,size:selectedSize,quantity});else if(!isRowMode())existing.quantity+=quantity;
       const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12;
       checkoutPaymentIntent={
         method,
@@ -810,15 +1052,42 @@
       if(existing)existing.quantity+=quantity;else cart.push({key,id,size:selectedSize,quantity});
       persist();renderBag();openDrawer("bag");showToast(`${p.name} added to your bag.`);
     }
+    function selectCardSize(button){
+      const panel=button.closest(".quick-add-panel");
+      if(!panel||button.disabled)return;
+      const card=button.closest(".product-card"),size=button.dataset.size,productId=card?.dataset.productId;
+      if(!productId||!size){showToast("Please choose an available size.");return}
+      panel.dataset.selectedSize=size;
+      rowSizes[productId]=size;
+      if(currentProduct?.id===productId)selectedSize=size;
+      panel.querySelectorAll(".card-size-option").forEach(option=>{
+        const selected=option===button;
+        option.classList.toggle("selected",selected);
+        option.setAttribute("aria-pressed",String(selected));
+      });
+      if(!document.getElementById("productGrid").classList.contains("view-row"))addCardToBag(productId,size);
+      else renderRowPayments();
+    }
+    function addCardToBag(id,size){
+      if(!size){showToast("Please choose a size first.");return}
+      if(!["XS","S","M","L","XL"].includes(size)){showToast("Please choose an available size.");return}
+      const product=products.find(item=>item.id===id);
+      if(!product){showToast("That piece is no longer available.");return}
+      checkoutPaymentIntent=null;
+      const key=`${id}-${size}`,existing=cart.find(item=>item.id===id&&item.size===size);
+      if(existing)existing.quantity+=1;else cart.push({key,id,size,quantity:1});
+      persist();renderBag();openDrawer("bag");showToast(`${product.name} added to your bag.`);
+    }
     function openDrawer(which){closeDrawers();document.getElementById("backdrop").classList.add("open");document.getElementById(which==="bag"?"bagDrawer":"wishlistDrawer").classList.add("open");document.body.style.overflow="hidden";if(which==="bag")renderBag();else renderWishlist()}
     function closeDrawers(){document.getElementById("backdrop").classList.remove("open");document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));document.getElementById("filterSidebar")?.classList.remove("open");if(!document.getElementById("modalBackdrop").classList.contains("open"))document.body.style.overflow=""}
     function changeCart(key,amount){const item=cart.find(x=>x.key===key);if(!item)return;checkoutPaymentIntent=null;item.quantity+=amount;if(item.quantity<1)cart=cart.filter(x=>x.key!==key);persist();renderBag()}
     function removeCart(key){checkoutPaymentIntent=null;cart=cart.filter(x=>x.key!==key);persist();renderBag()}
-    function cartTotal(){return cart.reduce((sum,item)=>sum+(products.find(p=>p.id===item.id)?.price||0)*item.quantity,0)}
+    function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product?getProductSalePrice(product):0)*item.quantity},0)}
     function renderBag(){
       const count=cart.reduce((sum,item)=>sum+item.quantity,0),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
-      document.getElementById("bagContents").innerHTML=cart.length?`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div><span class="text-xs">${money(p.price*item.quantity)}</span></div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
+      document.getElementById("bagContents").innerHTML=cart.length?`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
+      renderRowPayments();
       document.getElementById("bagFooter").innerHTML=cart.length?`<div class="space-y-2.5 text-xs"><div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`:"";
     }
     function checkout(){
@@ -878,7 +1147,7 @@
           <aside class="h-fit border border-black/10 bg-[#f2efe8] p-6 md:p-8" aria-label="Order summary">
             <p class="eyebrow text-olive">Order summary</p>
             <div class="mt-5 divide-y divide-black/10">
-              ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4 first:pt-0"><img class="h-20 w-16 shrink-0 object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex flex-1 justify-between gap-2 text-xs"><div><p class="text-sm text-ink">${p.name}</p><p class="mt-1 text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div><span class="whitespace-nowrap">${money(p.price*item.quantity)}</span></div></div>`}).join("")}
+              ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4 first:pt-0"><img class="h-20 w-16 shrink-0 object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex flex-1 justify-between gap-2 text-xs"><div><p class="text-sm text-ink">${p.name}</p><p class="mt-1 text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div>${renderLineItemPrice(p,item.quantity)}</div></div>`}).join("")}
             </div>
             <div class="mt-4 space-y-2.5 border-t border-black/10 pt-4 text-xs">
               <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
@@ -924,7 +1193,7 @@
         }
       }
       const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
-      const orderItems=cart.map(item=>{const p=products.find(x=>x.id===item.id);return {name:p.name,size:item.size,quantity:item.quantity,price:p.price,image:image(p,0,200)}});
+      const orderItems=cart.map(item=>{const p=products.find(x=>x.id===item.id);return {name:p.name,size:item.size,quantity:item.quantity,price:getProductSalePrice(p),image:image(p,0,200)}});
       lastOrder={
         orderNumber:`VC-${Math.floor(100000+Math.random()*900000)}`,
         items:orderItems,
@@ -969,7 +1238,7 @@
     }
     function renderWishlist(){
       const saved=products.filter(p=>wishlist.includes(p.id));
-      document.getElementById("wishlistContents").innerHTML=saved.length?saved.map(p=>`<article class="flex gap-4 border-b border-black/10 py-5"><button onclick="closeDrawers();openProduct('${p.id}')" class="shrink-0"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"></button><div class="flex flex-1 flex-col"><div class="flex justify-between gap-2"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">${p.category}</p></div><span class="text-xs">${money(p.price)}</span></div><div class="mt-auto flex flex-wrap items-center gap-2 pt-4"><label class="eyebrow text-stone-500">Size <select id="wish-size-${p.id}" class="ml-1 border border-black/15 bg-transparent p-2 text-[10px] text-ink"><option>XS</option><option>S</option><option selected>M</option><option disabled>L — out</option><option>XL</option></select></label><button class="primary-button px-3 py-2 text-[9px] uppercase tracking-widest" onclick="moveWishlistToBag('${p.id}')">Add to bag</button><button onclick="toggleWishlist('${p.id}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`).join(""):`<div class="py-20 text-center"><p class="serif text-2xl">A little room for what you love.</p><p class="mt-2 text-sm text-stone-500">Save a piece to find it here later.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Explore the collection</button></div>`;
+      document.getElementById("wishlistContents").innerHTML=saved.length?saved.map(p=>`<article class="flex gap-4 border-b border-black/10 py-5"><button onclick="closeDrawers();openProduct('${p.id}')" class="shrink-0"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"></button><div class="flex flex-1 flex-col"><div class="flex justify-between gap-2"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">${p.category}</p></div>${renderLineItemPrice(p,1)}</div><div class="mt-auto flex flex-wrap items-center gap-2 pt-4"><label class="eyebrow text-stone-500">Size <select id="wish-size-${p.id}" class="ml-1 border border-black/15 bg-transparent p-2 text-[10px] text-ink"><option>XS</option><option>S</option><option selected>M</option><option disabled>L — out</option><option>XL</option></select></label><button class="primary-button px-3 py-2 text-[9px] uppercase tracking-widest" onclick="moveWishlistToBag('${p.id}')">Add to bag</button><button onclick="toggleWishlist('${p.id}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`).join(""):`<div class="py-20 text-center"><p class="serif text-2xl">A little room for what you love.</p><p class="mt-2 text-sm text-stone-500">Save a piece to find it here later.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Explore the collection</button></div>`;
     }
     function moveWishlistToBag(id){
       const p=products.find(item=>item.id===id),size=document.getElementById(`wish-size-${id}`).value,key=`${id}-${size}`,existing=cart.find(item=>item.id===id&&item.size===size);
@@ -979,8 +1248,17 @@
     }
     function toggleSearch(force){const panel=document.getElementById("searchPanel");const opening=force===undefined?!panel.classList.contains("open"):force;panel.classList.toggle("open",opening);if(opening){document.getElementById("searchInput").focus()}else{document.getElementById("searchInput").value="";renderProducts()}}
     function selectDivisionFilter(value){
+      catalogFilter="";
       filters=emptyFilters();
       filters.division=[value];
+      syncUrlState();
+      showShop(false);
+      document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});
+    }
+    function selectCatalogFilter(value){
+      if(!Object.prototype.hasOwnProperty.call(catalogFilterLabels,value))return;
+      catalogFilter=value;
+      filters=emptyFilters();
       syncUrlState();
       showShop(false);
       document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});
@@ -1003,9 +1281,10 @@
       else if(typeof galleryMotionPreference.addListener==="function")galleryMotionPreference.addListener(handleGalleryMotionPreferenceChange);
     }
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
-    if(window.location.pathname.endsWith("/index.html")){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
-    readStateFromUrl();renderFilterSidebar();renderProducts();renderBag();updateAccountIndicator();
-    if(!window.location.hash){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"}))}
+    const isHomeReload=window.location.pathname.endsWith("/index.html");
+    if(isHomeReload){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
+    setProductView(savedProductView());readStateFromUrl();renderFilterSidebar();renderProducts();renderBag();updateAccountIndicator();
+    if(!isHomeReload&&!window.location.hash){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"}))}
   </script>
 </body>
 </html>
