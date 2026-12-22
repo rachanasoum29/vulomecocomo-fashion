@@ -200,7 +200,7 @@
                   <span>Filters</span>
                   <span id="mobileFilterCount" class="text-[10px] text-stone-500"></span>
                 </button>
-                <p id="productCountText" class="text-sm text-stone-700" aria-live="polite">Shop All Products (10 items)</p>
+                <p id="productCountText" class="text-sm text-stone-700" aria-live="polite">Loading products...</p>
               </div>
             </div>
             <div id="filterSummary" class="filter-summary mb-6 hidden text-xs text-stone-500" aria-live="polite"></div>
@@ -295,18 +295,7 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
-    const products = [
-      {id:"01",name:"The Everyday Shirt",category:"Shirts",divisions:["Missy"],fabric:["Cotton"],price:20,colors:[["Chalk","#e7e2d7"],["Sky","#aebfca"],["Olive","#777b62"]],images:["images/1-1.webp","images/1-2.webp","images/1-3.webp","images/1-4.webp"],tag:"Bestseller",newness:9,description:"A softly structured shirt with an easy, generous drape. Cut from breathable organic cotton for mornings that turn into evenings."},
-      {id:"02",name:"Sculpted Poplin Shirt",category:"Shirts",divisions:["Missy","Petite"],fabric:["Cotton"],price:10,colors:[["Ivory","#e7e2d7"],["Ink","#33353a"]],images:["images/2-1.webp","images/2-2.webp","images/2-3.webp","images/2-4.webp"],tag:"New",newness:12,description:"Crisp cotton poplin and a sculpted, gently curved silhouette bring a little intention to your everyday layers."},
-      {id:"03",name:"The Sunday Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Linen"],price:20,colors:[["Sand","#c8b9a2"],["Black","#363331"]],images:["images/3-1.webp","images/3-2.webp","images/3-3.webp","images/3-4.webp"],tag:"",newness:8,description:"An effortless midi dress in tactile, washed linen. A softly gathered waist and quietly considered details make it an easy favourite."},
-      {id:"04",name:"Linen Column Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Linen"],price:10,colors:[["Oat","#d4c7b5"],["Moss","#747967"],["Ink","#33353a"]],images:["images/4-1.webp","images/4-2.webp","images/4-3.webp","images/4-4.webp"],tag:"",newness:11,description:"A clean column silhouette in airy European linen. Made to be worn barefoot at home or dressed up for somewhere lovely."},
-      {id:"05",name:"Soft Form Blouse",category:"Shirts",divisions:["Missy","Petite"],fabric:["Silk"],price:20,colors:[["Petal","#c8aaa4"],["Chalk","#e7e2d7"]],images:["images/5-1.webp","images/5-2.webp","images/5-3.webp","images/5-4.webp"],tag:"",newness:6,description:"A fluid blouse with softly dropped shoulders and a rounded hem. The kind of piece that makes getting dressed feel simple."},
-      {id:"06",name:"The Gathered Midi",category:"Dresses",divisions:["Plus"],fabric:["Cotton"],price:10,colors:[["Terracotta","#aa7766"],["Ivory","#e7e2d7"]],images:["images/6-1.webp","images/6-2.webp","images/6-3.webp","images/6-4.webp"],tag:"",newness:7,description:"Lightweight cotton falls into an easy gathered skirt, balanced with a simple neckline. Designed for long, unhurried days."},
-      {id:"07",name:"Relaxed Linen Shirt",category:"Shirts",divisions:["Missy","Plus"],fabric:["Linen"],price:20,colors:[["Natural","#d4c7b5"],["Blue stripe","#94a8b1"]],images:["images/7-1.webp","images/7-2.webp","images/7-3.webp","images/7-4.webp"],tag:"",newness:5,description:"A relaxed linen layer with a lived-in softness from the very first wear. Leave it loose, or tuck it in and make it your own."},
-      {id:"08",name:"Daylight Slip Dress",category:"Dresses",divisions:["Missy","Petite"],fabric:["Silk"],price:10,colors:[["Fig","#7a5d62"],["Black","#363331"]],images:["images/8-1.webp","images/8-2.webp","images/8-3.webp","images/8-4.webp"],tag:"",newness:10,description:"A simple slip dress that moves with you. Cut on the bias in a softly lustrous fabric with an adjustable, delicate strap."},
-      {id:"09",name:"The Weekend Tunic",category:"Shirts",divisions:["Missy","Plus"],fabric:["Cotton"],price:20,colors:[["Cream","#e7e2d7"],["Sage","#abb19c"]],images:["images/9-1.webp","images/9-2.webp","images/9-3.webp","images/9-4.webp"],tag:"",newness:4,description:"A longer, easy tunic in soft cotton voile. A little extra room, a little extra ease, and a hundred ways to wear it."},
-      {id:"10",name:"Longline Shirt Dress",category:"Dresses",divisions:["Missy","Plus"],fabric:["Cotton"],price:10,colors:[["Stone","#b8b0a3"],["White","#e7e2d7"]],images:["images/10-1.webp","images/10-2.webp","images/10-3.webp","images/10-4.webp"],tag:"",newness:3,description:"The ease of a shirt, the quiet confidence of a dress. A longline shape with a detachable belt in washed, breathable cotton."}
-    ];
+    let products = [];
     const staticPromotions=[
       {productId:"01",discountPercent:30},
       {productId:"02",discountPercent:10},
@@ -324,10 +313,11 @@
       {id:"wing",name:"Wing Bank",appName:"Wing",logoPath:"/images/wing.png",qrPath:"/images/payments/qr-wing.png"},
       {id:"ac",name:"AC Bank (ACLEDA)",appName:"ACLEDA",logoPath:"/images/ac.webp",qrPath:"/images/payments/qr-ac.png"}
     ];
-    const emptyFilters=()=>({division:[],category:[],price:[],fabric:[]});
+    const emptyFilters=()=>({division:[],category:[],price:[],fabric:[],print:[]});
+    const divisionByCutnoPrefix={"3":"Missy","6":"Plus","9":"Petite"};
     const catalogFilterLabels={"bestseller":"Best Seller","in-stock":"In Stock","out-of-stock":"Out of Stock"};
     let catalogFilter="";
-    const photo=(id,width=900)=>id.startsWith("images/")?id:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
+    const photo=(id,width=900)=>{if(typeof id!=="string"||!id)return "/favicon.svg";if(id.startsWith("http://")||id.startsWith("https://")||id.startsWith("/"))return id;if(id.startsWith("images/"))return id;return `images/${id}`};
     const image=(product,index=0,width=900)=>photo(product.images[index%product.images.length],width);
     const stored=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
     const storedObject=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"&&!Array.isArray(value)?value:fallback}catch(error){console.warn(`Could not read ${key} from localStorage.`,error);return fallback}};
@@ -509,6 +499,7 @@
     }
     function matchesPriceFilter(price,selectedPrices){
       if(!selectedPrices.length)return true;
+      if(!Number.isFinite(price))return false;
       return selectedPrices.some(range=>(range==="under50"&&price<50)||(range==="50to100"&&price>=50&&price<100)||(range==="100to200"&&price>=100&&price<200)||(range==="200plus"&&price>=200));
     }
     function persist(){try{localStorage.setItem("atelier-vera-cart",JSON.stringify(cart));localStorage.setItem("atelier-vera-wishlist",JSON.stringify(wishlist))}catch(error){console.warn("Could not save your bag or wishlist.",error);showToast("Your browser could not save this change.")}}
@@ -517,6 +508,7 @@
     function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
     function getProductPromotion(product){return staticPromotions.find(promotion=>promotion.productId===product.id)||null}
     function getProductSalePrice(product){
+      if(!Number.isFinite(product.price))return null;
       const promotion=getProductPromotion(product);
       if(!promotion)return product.price;
       return Math.round((product.price*(100-promotion.discountPercent)+Number.EPSILON))/100;
@@ -535,6 +527,7 @@
       return "";
     }
     function renderProductPricing(product){
+      if(!Number.isFinite(product.price))return `<p class="mt-4 text-sm">${product.photoPriceStatus==="pending"?"Reading price from product photo…":"Price unavailable"}</p>`;
       const promotion=getProductPromotion(product);
       if(!promotion)return `<p class="mt-4 text-sm">${money(product.price)}</p>`;
       const conditions=Array.isArray(promotion.conditions)?promotion.conditions.join(" · "):typeof promotion.conditions==="string"?promotion.conditions:"";
@@ -551,17 +544,18 @@
       </div>`;
     }
     function renderLineItemPrice(product,quantity){
+      if(!Number.isFinite(product.price))return `<span class="text-xs">${product.photoPriceStatus==="pending"?"Reading photo price…":"Price unavailable"}</span>`;
       const salePrice=getProductSalePrice(product)*quantity;
       if(!getProductPromotion(product))return `<span class="text-xs">${money(salePrice)}</span>`;
       return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s></span>`;
     }
     function isSaved(id){return wishlist.includes(id)}
-    function productReference(){return "ID: 3HC86J983940B12346-9"}
+    function productReference(product){const division=product?.division,color=product?.colors?.[0]?.[0],style=escapeHtml(product?.styleCode||"—"),cutno=escapeHtml(product?.cutNo||"—");return `Style: ${style} · CutNo: ${cutno}${division?` · ${division}`:""}${color?` · ${escapeHtml(color)}`:""}` }
     function renderProductCard(p){
       const promotion=getProductPromotion(p);
       const salesPrice=getProductSalePrice(p);
       const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
-      const priceMarkup=promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
+      const priceMarkup=!Number.isFinite(p.price)?`<p class="mt-1 whitespace-nowrap text-xs">${p.photoPriceStatus==="pending"?"Reading photo price…":"Price unavailable"}</p>`:promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
         <div class="flex items-center justify-between gap-2"><span class="text-stone-500">Discount</span><span class="font-medium">${promotion.discountPercent}%</span></div>
         <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-sm text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
       </div>`:`<p class="mt-1 whitespace-nowrap text-xs">${money(p.price)}</p>`;
@@ -573,12 +567,12 @@
     function renderProducts(){
       const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
       let list=products.filter(p=>
-        (!catalogFilter||(catalogFilter==="bestseller"&&p.tag.toLowerCase()==="bestseller")||(catalogFilter==="in-stock"))&&
+        (!catalogFilter||(catalogFilter==="bestseller"&&(p.tag||"").toLowerCase()==="bestseller")||(catalogFilter==="in-stock"&&Number(p.total_balance)>0)||(catalogFilter==="out-of-stock"&&Number(p.total_balance)<=0))&&
         (!query||`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query))&&
         (!filters.division.length||filters.division.some(d=>p.divisions.includes(d)))&&
         (!filters.category.length||filters.category.includes(p.category))&&
         (!filters.price.length||matchesPriceFilter(p.price,filters.price))&&
-        (!filters.fabric.length||filters.fabric.some(fabric=>p.fabric.includes(fabric)))
+        (!filters.fabric.length||!p.fabric.length||filters.fabric.some(fabric=>p.fabric.includes(fabric)))
       );
       const countText=document.getElementById("productCountText");
       if(countText)countText.textContent=`Shop All Products (${list.length} ${list.length===1?"item":"items"})`;
@@ -765,9 +759,9 @@
             <div class="mt-3 flex items-center gap-3"><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
             <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p><p class="mt-2 text-[10px] uppercase tracking-[.12em] text-ink">${productReference(p)}</p>
             <div class="mt-8"><div class="flex items-center justify-between"><p class="eyebrow">Select size ${selectedSize?`<span class="normal-case tracking-normal text-stone-500">· ${selectedSize}</span>`:""}</p><button class="eyebrow underline underline-offset-4" onclick="openSizeGuide()">Size guide</button></div><div class="mt-4 flex gap-2">${["XS","S","M","L","XL"].map(s=>`<button class="size-chip ${selectedSize===s?"selected":""}" onclick="selectedSize='${s}';renderDetail()">${s}</button>`).join("")}</div></div>
-            <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')">Add to bag — ${money(getProductSalePrice(p)*quantity)}</button></div>
+            <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')" ${Number.isFinite(p.price)?"": "disabled"}>${Number.isFinite(p.price)?`Add to bag — ${money(getProductSalePrice(p)*quantity)}`:"Price unavailable"}</button></div>
             <button onclick="toggleWishlist('${p.id}');renderDetail()" class="outline-button mt-3 flex h-[50px] w-full items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em]">${isSaved(p.id)?"♥ Saved to wishlist":"♡ Save to wishlist"}</button>
-            ${renderProductPaymentSelector(p)}
+            ${Number.isFinite(p.price)&&!cartHasUnpricedItems()?renderProductPaymentSelector(p):""}
             <div class="mt-7 divide-y divide-black/10 border-y border-black/10">${[["Fabric","Made with care in natural fibres. Wash gently at 30°C with similar colours. Line dry and cool iron on reverse. A little texture is part of its character."],["Garment & Trim","Garment and trim details vary by style; contact our atelier team for information on this piece."],["Shipping & Returns","Complimentary shipping on orders over $250. Your order ships in 1–2 business days. If it is not quite right, return it within 30 days."]].map((item,i)=>`<details class="group py-4" ${i===0?"":""}><summary class="flex cursor-pointer list-none items-center justify-between text-[11px] uppercase tracking-[.13em]">${item[0]}<span class="text-lg transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 max-w-lg text-xs leading-6 text-stone-600">${item[1]}</p></details>`).join("")}</div>
           </div>
         </div>
@@ -865,6 +859,7 @@
     }
     function beginProductCheckout(method,bankId="",cardLastFour=""){
       if(!currentProduct)return;
+      if(!Number.isFinite(currentProduct.price)||cartHasUnpricedItems()){showToast("Please wait until all product photo prices are available.");return}
       if(!selectedSize){showToast("Please choose a size first.");return}
       const bank=localPaymentBanks.find(item=>item.id===bankId);
       if(!["bank","card","cod"].includes(method)||(method==="bank"&&!bank)){showToast("Please choose a payment method.");return}
@@ -893,6 +888,7 @@
       if(!selectedSize){showToast("Please choose a size first.");return}
       checkoutPaymentIntent=null;
       const p=products.find(item=>item.id===id),key=`${id}-${selectedSize}`;
+      if(!p||!Number.isFinite(p.price)){showToast("This piece has no available price.");return}
       const existing=cart.find(item=>item.id===id&&item.size===selectedSize);
       if(existing)existing.quantity+=quantity;else cart.push({key,id,size:selectedSize,quantity});
       persist();renderBag();openDrawer("bag");showToast(`${p.name} added to your bag.`);
@@ -915,6 +911,7 @@
       if(!["XS","S","M","L","XL"].includes(size)){showToast("Please choose an available size.");return}
       const product=products.find(item=>item.id===id);
       if(!product){showToast("That piece is no longer available.");return}
+      if(!Number.isFinite(product.price)){showToast("This piece has no available price.");return}
       checkoutPaymentIntent=null;
       const key=`${id}-${size}`,existing=cart.find(item=>item.id===id&&item.size===size);
       if(existing)existing.quantity+=1;else cart.push({key,id,size,quantity:1});
@@ -924,19 +921,22 @@
     function closeDrawers(){document.getElementById("backdrop").classList.remove("open");document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));document.getElementById("filterSidebar")?.classList.remove("open");if(!document.getElementById("modalBackdrop").classList.contains("open"))document.body.style.overflow=""}
     function changeCart(key,amount){const item=cart.find(x=>x.key===key);if(!item)return;checkoutPaymentIntent=null;item.quantity+=amount;if(item.quantity<1)cart=cart.filter(x=>x.key!==key);persist();renderBag()}
     function removeCart(key){checkoutPaymentIntent=null;cart=cart.filter(x=>x.key!==key);persist();renderBag()}
-    function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product?getProductSalePrice(product):0)*item.quantity},0)}
+    function cartHasUnpricedItems(){return cart.some(item=>{const product=products.find(p=>p.id===item.id);return !product||!Number.isFinite(product.price)})}
+    function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product&&Number.isFinite(product.price)?getProductSalePrice(product):0)*item.quantity},0)}
     function renderBag(){
-      const count=cart.reduce((sum,item)=>sum+item.quantity,0),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
-      document.getElementById("bagContents").innerHTML=cart.length?`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
-      document.getElementById("bagFooter").innerHTML=cart.length?`<div class="space-y-2.5 text-xs"><div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`:"";
+      document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for product photo prices before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
+      document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every photo price has been read.</p>`:`<div class="space-y-2.5 text-xs"><div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
     }
     function checkout(){
       if(!cart.length)return;
+      if(cartHasUnpricedItems()){showToast("Please wait until product photo prices are available.");return}
       openCheckoutView();
     }
     function openCheckoutView(){
       if(!cart.length){showShop();return}
+      if(cartHasUnpricedItems()){showToast("Please wait until product photo prices are available.");return}
       clearProductGalleryTimers();
       lastOrder=null;
       closeDrawers();
@@ -1124,7 +1124,70 @@
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
     const isHomeReload=window.location.pathname.endsWith("/index.html");
     if(isHomeReload){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
-    readStateFromUrl();renderFilterSidebar();renderProducts();renderBag();updateAccountIndicator();
+    async function loadDatabaseProducts(){
+      const grid=document.getElementById("productGrid");
+      grid.innerHTML='<div class="col-span-full py-16 text-center text-sm text-stone-500">Loading products...</div>';
+      try{
+        const response=await fetch("/api/wf10",{cache:"no-store"});
+        const payload=await response.json();
+        if(!response.ok)throw new Error(payload.error||`Product request failed (${response.status}).`);
+        products=(Array.isArray(payload.data)?payload.data:[]).map((row,index)=>{
+          const cutno=String(row.cutno??"").trim().replace(/[^a-zA-Z0-9._-]/g,"_");
+          const styleCode=String(row.style??"").trim();
+          const style=escapeHtml(styleCode||cutno||`Product ${index+1}`);
+          const color=escapeHtml(row.color??"");
+          const stock=Number(row.total_balance??0);
+          const photoPrice=Number(row.photo_price);
+          const photoPriceStatus=String(row.photo_price_status||"unavailable");
+          const price=photoPriceStatus==="ready"&&row.photo_price!==null&&Number.isFinite(photoPrice)&&photoPrice>0?photoPrice:null;
+          if(photoPriceStatus==="ready"&&price===null)console.error(`Invalid printed price returned for product image ${row.photo_price_key}.`);
+          const imagePath=escapeHtml(String(row.img??"").trim());
+          const lowerStyle=style.toLowerCase();
+          const category=["Dresses","Shirts","Skirts"].find(value=>lowerStyle.includes(value.slice(0,-1).toLowerCase()))||"Products";
+          const division=divisionByCutnoPrefix[styleCode.charAt(0)]||"";
+          return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,name:style,category,division,divisions:division?[division]:[],fabric:[],price,photoPriceKey:String(row.photo_price_key||""),photoPriceStatus,colors:color?[[color,"#99958a"]]:[],images:[imagePath],tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
+        });
+        cart=cart.filter(item=>products.some(product=>product.id===item.id));
+        wishlist=wishlist.filter(id=>products.some(product=>product.id===id));
+        renderProducts();renderBag();renderWishlist();
+        if(products.some(product=>product.photoPriceStatus==="pending"))refreshPhotoPrices();
+      }catch(error){
+        console.error("Could not load database products.",error);
+        grid.innerHTML=`<div class="col-span-full py-16 text-center"><p class="text-sm text-stone-500">Products could not be loaded from the database.</p><p class="mt-2 text-xs text-stone-400">${String(error?.message||"Check the database connection.")}</p></div>`;
+        const countText=document.getElementById("productCountText");if(countText)countText.textContent="Shop All Products (unavailable)";
+      }
+    }
+    async function refreshPhotoPrices(){
+      try{
+        while(products.some(product=>product.photoPriceStatus==="pending")){
+          await new Promise(resolve=>setTimeout(resolve,1500));
+          const response=await fetch("/api/photo-prices",{cache:"no-store"});
+          const payload=await response.json();
+          if(!response.ok)throw new Error(payload.error||`Photo-price request failed (${response.status}).`);
+          let changed=false;
+          products.forEach(product=>{
+            const status=payload.statuses?.[product.photoPriceKey];
+            if(!status||status===product.photoPriceStatus)return;
+            product.photoPriceStatus=status;
+            product.price=status==="ready"&&Number.isFinite(payload.prices?.[product.photoPriceKey])?payload.prices[product.photoPriceKey]:null;
+            changed=true;
+          });
+          if(changed){
+            renderProducts();renderBag();renderWishlist();
+            if(currentProduct){
+              const refreshed=products.find(product=>product.id===currentProduct.id);
+              if(refreshed){currentProduct=refreshed;if(!document.getElementById("detailView").classList.contains("hidden"))renderDetail()}
+            }
+          }
+        }
+      }catch(error){
+        console.error("Could not load printed product prices.",error);
+        products.forEach(product=>{if(product.photoPriceStatus==="pending")product.photoPriceStatus="unavailable"});
+        renderProducts();renderBag();renderWishlist();
+        showToast("Product photo prices could not be loaded.");
+      }
+    }
+    readStateFromUrl();renderFilterSidebar();updateAccountIndicator();loadDatabaseProducts();
     if(!isHomeReload&&!window.location.hash){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"}))}
   </script>
 </body>

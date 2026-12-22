@@ -6,30 +6,27 @@ import mimetypes
 import os
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
 
 import pyodbc
+from dotenv import load_dotenv
+
+if __package__:
+    from .photo_prices import get_photo_price_status, schedule_photo_prices
+else:
+    from photo_prices import get_photo_price_status, schedule_photo_prices
 
 BACKEND_DIR = Path(__file__).resolve().parent
-IMAGE_ROOT = Path(r"\\filedisk\egs\ACTUALP")
+ROOT_DIR = BACKEND_DIR.parent
+for env_file in (BACKEND_DIR / ".env", ROOT_DIR / ".env.local", ROOT_DIR / ".env"):
+    load_dotenv(env_file, override=False)
+
+IMAGE_ROOT = Path(os.environ.get("IMAGE_ROOT", r"\\filedisk\egs\ACTUALP"))
 HOST = os.environ.get("API_HOST", "127.0.0.1")
 PORT = int(os.environ.get("API_PORT", "8000"))
-
-
-def load_env_file() -> None:
-    env_path = BACKEND_DIR / ".env"
-    for line in env_path.read_text(encoding="utf-8-sig").splitlines():
-        entry = line.strip()
-        if not entry or entry.startswith("#") or "=" not in entry:
-            continue
-        key, value = entry.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip())
-
-
-load_env_file()
-
-SQL = r"""
+PUBLIC_API_URL = os.environ.get("API_PUBLIC_URL", f"http://127.0.0.1:{PORT}")
+PRODUCT_QUERY = r"""
 SELECT
     cutno,
     style,
@@ -42,34 +39,80 @@ GROUP BY cutno, style, color
 """
 
 
-def connection_string() -> str:
-    required = ("DB_SERVER", "DB_PORT", "DB_DATABASE", "DB_USER", "DB_PASSWORD")
-    missing = [name for name in required if not os.environ.get(name)]
-    if missing:
-        raise RuntimeError("Backend database configuration is incomplete.")
+def _odbc_value(value: str) -> str:
+    return "{" + value.replace("}", "}}") + "}"
 
-    driver = os.environ.get("DB_ODBC_DRIVER", "SQL Server Native Client 10.0")
-    return (
-        f"DRIVER={{{driver}}};"
-        f"SERVER={os.environ['DB_SERVER']},{os.environ['DB_PORT']};"
-        f"DATABASE={os.environ['DB_DATABASE']};"
-        f"UID={os.environ['DB_USER']};PWD={os.environ['DB_PASSWORD']};"
-        "Encrypt=no;TrustServerCertificate=yes;"
+
+def connection_string() -> str:
+    server = os.environ.get("DB_SERVER")
+    database = os.environ.get("DB_DATABASE")
+    user = os.environ.get("DB_USERNAME") or os.environ.get("DB_USER")
+    password = os.environ.get("DB_PASSWORD")
+    port = os.environ.get("DB_PORT")
+    driver = os.environ.get(
+        "DB_DRIVER",
+        os.environ.get("DB_ODBC_DRIVER", "SQL Server Native Client 10.0"),
     )
+    trusted = os.environ.get("DB_TRUSTED_CONNECTION", "no").lower() in {"yes", "true", "1"}
+
+    missing = [
+        name
+        for name, value in (("DB_SERVER", server), ("DB_DATABASE", database))
+        if not value
+    ]
+    if not trusted:
+        missing.extend(
+            name
+            for name, value in (("DB_USERNAME/DB_USER", user), ("DB_PASSWORD", password))
+            if not value
+        )
+    if missing:
+        raise RuntimeError(f"Backend database configuration is missing: {', '.join(missing)}.")
+
+    server_name = f"{server},{port}" if port else server
+    parts = [
+        f"DRIVER={_odbc_value(driver)}",
+        f"SERVER={_odbc_value(server_name)}",
+        f"DATABASE={_odbc_value(database)}",
+        "Encrypt=no",
+        "TrustServerCertificate=yes",
+    ]
+    if trusted:
+        parts.append("Trusted_Connection=yes")
+    else:
+        parts.extend((f"UID={_odbc_value(user or '')}", f"PWD={_odbc_value(password or '')}"))
+    return ";".join(parts) + ";"
 
 
 def fetch_products() -> list[dict[str, object]]:
     with pyodbc.connect(connection_string(), timeout=15) as connection:
         connection.timeout = 60
         cursor = connection.cursor()
-        rows = cursor.execute(SQL).fetchall()
+        rows = cursor.execute(PRODUCT_QUERY).fetchall()
         names = [column[0] for column in cursor.description]
+
+        image_paths: list[tuple[str, Path]] = []
+        for row in rows:
+            values = dict(zip(names, row))
+            raw_image = str(values.get("img") or "").replace("\\", "/").strip()
+            filename = PurePosixPath(raw_image).name
+            if filename:
+                image_paths.append((filename, IMAGE_ROOT / filename))
+        photo_prices = schedule_photo_prices(image_paths)
+
         products: list[dict[str, object]] = []
         for row in rows:
             product = dict(zip(names, row))
-            raw_image = str(product.get("img") or "").replace("\\", "/")
-            filename = Path(raw_image).name
-            product["img"] = f"http://127.0.0.1:{PORT}/images/{quote(filename)}" if filename else ""
+            raw_image = str(product.get("img") or "").replace("\\", "/").strip()
+            filename = PurePosixPath(raw_image).name
+            photo_key = filename.casefold()
+            photo_price = photo_prices.get(photo_key, {"price": None, "status": "unavailable"})
+            product["img"] = (
+                f"{PUBLIC_API_URL}/images/{quote(filename)}" if filename else ""
+            )
+            product["photo_price_key"] = photo_key
+            product["photo_price"] = photo_price["price"]
+            product["photo_price_status"] = photo_price["status"]
             for key, value in tuple(product.items()):
                 if isinstance(value, Decimal):
                     product[key] = float(value)
@@ -86,8 +129,12 @@ class ApiHandler(BaseHTTPRequestHandler):
             try:
                 self.send_json(200, {"data": fetch_products()})
             except Exception as error:
-                logging.error("Product query failed (%s).", type(error).__name__)
+                logging.error("Product query failed (%s): %s", type(error).__name__, error)
                 self.send_json(500, {"error": "Unable to fetch product data from SQL Server."})
+            return
+
+        if path == "/api/photo-prices":
+            self.send_json(200, get_photo_price_status())
             return
 
         if path.startswith("/images/"):
@@ -106,13 +153,12 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def send_product_image(self, encoded_name: str) -> None:
-        filename = Path(unquote(encoded_name)).name
+        filename = PurePosixPath(unquote(encoded_name).replace("\\", "/")).name
         if not filename or filename in {".", ".."}:
             self.send_json(404, {"error": "Image not found."})
             return
-        image_path = IMAGE_ROOT / filename
         try:
-            image_bytes = image_path.read_bytes()
+            image_bytes = (IMAGE_ROOT / filename).read_bytes()
         except OSError:
             self.send_json(404, {"error": "Image not found."})
             return
@@ -124,8 +170,8 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(image_bytes)
 
-    def log_message(self, format: str, *args: object) -> None:
-        logging.info("%s - %s", self.address_string(), format % args)
+    def log_message(self, message: str, *args: object) -> None:
+        logging.info("%s - %s", self.address_string(), message % args)
 
 
 def main() -> None:

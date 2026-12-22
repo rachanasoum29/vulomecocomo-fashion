@@ -20,6 +20,27 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## SQL product data
+
+The product API runs in Python and reads from the SQL Server view
+`v_actual_garment` (`cutno`, `style`, `color`, `total_balance`, and
+`total_balance_amt`). Product prices are read from the printed price on each
+product image using Windows OCR; the SQL totals are not treated as sale prices.
+Configure `DB_SERVER`, `DB_DATABASE`, `DB_USERNAME` (or `DB_USER`),
+`DB_PASSWORD`, and optionally `DB_PORT` in `backend/.env` or the project
+`.env.local`. For Windows authentication, set `DB_TRUSTED_CONNECTION=yes`.
+
+Install the Python dependencies and start the API in a separate terminal:
+
+```powershell
+py -3.12 -m pip install -r backend/requirements.txt
+py -3.12 backend/api.py
+```
+
+The Next.js app proxies `/api/wf10` and `/api/photo-prices` to this Python
+service on port `8000`. Photo prices are OCR'd in the background and cached by
+image file version, so new or changed product photos are read again.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
