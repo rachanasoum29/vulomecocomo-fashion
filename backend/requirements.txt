@@ -1,6 +1,12 @@
-pyodbc>=5.5,<6
+# pyodbc>=5.5,<6
+# python-dotenv>=1.0,<2
+# winrt-Windows.Graphics.Imaging>=4!10.0.28000.3231; sys_platform == "win32"
+# winrt-Windows.Media.Ocr>=4!10.0.28000.3231; sys_platform == "win32"
+# winrt-Windows.Storage>=4!10.0.28000.3231; sys_platform == "win32"
+# winrt-Windows.Storage.Streams>=4!10.0.28000.3231; sys_platform == "win32"
+
+
+flask==3.0.3
+flask-cors==5.0.0
 python-dotenv>=1.0,<2
-winrt-Windows.Graphics.Imaging>=4!10.0.28000.3231; sys_platform == "win32"
-winrt-Windows.Media.Ocr>=4!10.0.28000.3231; sys_platform == "win32"
-winrt-Windows.Storage>=4!10.0.28000.3231; sys_platform == "win32"
-winrt-Windows.Storage.Streams>=4!10.0.28000.3231; sys_platform == "win32"
+pyodbc==5.2.0
