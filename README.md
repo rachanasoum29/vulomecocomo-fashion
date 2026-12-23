@@ -23,12 +23,16 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 ## SQL product data
 
 The product API runs in Python and reads from the SQL Server view
-`v_actual_garment` (`cutno`, `style`, `color`, `total_balance`, and
-`total_balance_amt`). Product prices are read from the printed price on each
-product image using Windows OCR; the SQL totals are not treated as sale prices.
+`v_actual_garment`, grouping by cut number, customer, buyer, contractor, style,
+and color. The API hides customer, buyer, and contractor, and returns the
+fabric print number (or `Solid` when no four-character print number is found),
+stock balance, and product images. Prices use the amount recognized on the
+first product photo when available, with `total_balance_amt / total_balance`
+as a two-decimal fallback.
 Configure `DB_SERVER`, `DB_DATABASE`, `DB_USERNAME` (or `DB_USER`),
-`DB_PASSWORD`, and optionally `DB_PORT` in `backend/.env` or the project
-`.env.local`. For Windows authentication, set `DB_TRUSTED_CONNECTION=yes`.
+`DB_PASSWORD`, and `DB_PORT` in `backend/.env`. The Python service reads its
+database settings from that file; it does not use the Next.js `.env.local`.
+For Windows authentication, set `DB_TRUSTED_CONNECTION=yes`.
 
 Install the Python dependencies and start the API in a separate terminal:
 
@@ -39,7 +43,13 @@ py -3.12 backend/api.py
 
 The Next.js app proxies `/api/wf10` and `/api/photo-prices` to this Python
 service on port `8000`. Photo prices are OCR'd in the background and cached by
-image file version, so new or changed product photos are read again.
+image file version, so new or changed product photos are read again. All
+matching `C:\Img\<cutno>-N.webp` photos are shown in numeric order, with
+`-1.webp` as the main photo. SQL-view JPGs are always converted to WebP below
+50,000 bytes and cached locally when product rows load. Matching cutno photos
+remain the displayed gallery; the converted SQL image is the fallback when no
+cutno photos match. Original JPGs are not changed. Set `CUTNO_IMAGE_ROOT` in
+`backend/.env` to choose the local image/cache folder.
 
 ## Learn More
 

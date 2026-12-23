@@ -1,4 +1,7 @@
+import { connection } from "next/server";
+
 export async function GET() {
+  await connection();
   try {
     const response = await fetch("http://127.0.0.1:8000/api/photo-prices", { cache: "no-store" });
     const body = await response.json();
