@@ -200,6 +200,38 @@
       .product-image img,.product-image img.alt-photo{transition:none}
       .product-card:hover .product-image img{transform:none}
     }
+    /* Size guide: rounded box */
+    #modalBackdrop{backdrop-filter:blur(4px);background:rgba(24,23,20,.45)}
+    #modalBackdrop .modal{background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);transform:translateY(16px) scale(.98);transition:transform .25s ease}
+    #modalBackdrop.open .modal{transform:none}
+    #modalBackdrop .modal>button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#f1eee7}
+    #modalBackdrop .modal .eyebrow{text-transform:none;letter-spacing:.01em;font-size:12px}
+    #modalBackdrop h2{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;font-size:24px}
+    #modalBackdrop table{border-collapse:separate;border-spacing:0;font-size:13px}
+    #modalBackdrop th{background:#f1eee7;padding:10px 8px;text-transform:none;letter-spacing:0;font-size:12px}
+    #modalBackdrop th:first-child{border-radius:10px 0 0 10px}
+    #modalBackdrop th:last-child{border-radius:0 10px 10px 0}
+    #modalBackdrop th:first-child,#modalBackdrop td:first-child{padding-left:14px}
+    #modalBackdrop td{padding:11px 8px;border:0}
+    #modalBackdrop tbody tr{border:0}
+    #modalBackdrop td:first-child{font-weight:700;border-radius:10px 0 0 10px}
+    #modalBackdrop td:last-child{border-radius:0 10px 10px 0}
+    #modalBackdrop tbody tr:nth-child(even) td{background:#f8f7f3}
+    #modalBackdrop tbody tr:hover td{background:#e9e5dc}
+    @media(prefers-reduced-motion:reduce){#modalBackdrop .modal{transition:none;transform:none}}
+    /* Pagination */
+    .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
+    .pagination button{min-width:40px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+    .pagination button:hover:not(:disabled){border-color:var(--ink)}
+    .pagination button[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .pagination button:disabled{opacity:.35;cursor:default}
+    /* 4 products per row (2 on phones) */
+    @media(min-width:768px){#productGrid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}}
+    @media(min-width:768px){
+      .product-card .quick-add-panel{margin-left:4px;margin-right:4px}
+      .product-card .quick-add-panel .size-options{gap:2px}
+      .product-card .card-size-option{min-width:0;flex:1;padding:0;font-size:11px;border-radius:8px}
+    }
   </style>
 </head>
 <body>
@@ -271,7 +303,8 @@
               </div>
             </div>
             <div id="filterSummary" class="filter-summary mb-6 hidden text-xs text-stone-500" aria-live="polite"></div>
-            <div id="productGrid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14 2xl:grid-cols-4"></div>
+            <div id="productGrid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14"></div>
+            <nav id="pagination" class="pagination" aria-label="Product pages"></nav>
           </div>
         </div>
       </section>
@@ -651,6 +684,24 @@
         observer.observe(card);
       });
     }
+    const productsPerPage=8;
+    let currentPage=1,listKey="";
+    function renderPagination(total){
+      const nav=document.getElementById("pagination");
+      if(total<2){nav.innerHTML="";return}
+      const button=(label,page,extra="")=>`<button type="button" onclick="goToPage(${page})" ${extra}>${label}</button>`;
+      const numbers=[];
+      for(let page=1;page<=total;page++){
+        if(page===1||page===total||Math.abs(page-currentPage)<=1)numbers.push(button(page,page,`aria-label="Page ${page}"${page===currentPage?' aria-current="page"':""}`));
+        else if(numbers[numbers.length-1]!=="<span>…</span>")numbers.push("<span>…</span>");
+      }
+      nav.innerHTML=button("‹",currentPage-1,`aria-label="Previous page" ${currentPage===1?"disabled":""}`)+numbers.join("")+button("›",currentPage+1,`aria-label="Next page" ${currentPage===total?"disabled":""}`);
+    }
+    function goToPage(page){
+      currentPage=page;
+      renderProducts();
+      document.getElementById("collection").scrollIntoView({behavior:"smooth"});
+    }
     function renderProducts(){
       const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
       let list=products.filter(p=>
@@ -663,7 +714,12 @@
       );
       const countText=document.getElementById("productCountText");
       if(countText)countText.textContent=`Shop All Products (${list.length} ${list.length===1?"item":"items"})`;
-      document.getElementById("productGrid").innerHTML=list.length?list.map(renderProductCard).join(""):`<div class="col-span-full py-16 text-center"><p class="text-sm text-stone-500">No pieces found. Try another search or adjust your filters.</p><button type="button" class="outline-button mt-4 px-5 py-2.5 text-[10px] uppercase tracking-[.16em]" onclick="resetFilters()">Clear All</button></div>`;
+      const key=list.map(p=>p.id).join();
+      if(key!==listKey){listKey=key;currentPage=1}
+      const totalPages=Math.ceil(list.length/productsPerPage);
+      renderPagination(totalPages);
+      const pageItems=list.slice((currentPage-1)*productsPerPage,currentPage*productsPerPage);
+      document.getElementById("productGrid").innerHTML=list.length?pageItems.map(renderProductCard).join(""):`<div class="col-span-full py-16 text-center"><p class="text-sm text-stone-500">No pieces found. Try another search or adjust your filters.</p><button type="button" class="outline-button mt-4 px-5 py-2.5 text-[10px] uppercase tracking-[.16em]" onclick="resetFilters()">Clear All</button></div>`;
       revealCards();
       const activeLabels=[...(catalogFilter?[catalogFilterLabels[catalogFilter]]:[]),...filterGroups.flatMap(g=>filters[g.key].map(val=>g.options.find(o=>o.value===val)?.label||val))];
       document.querySelectorAll("[data-catalog-filter]").forEach(link=>{
