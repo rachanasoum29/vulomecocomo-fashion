@@ -200,6 +200,25 @@
       .product-image img,.product-image img.alt-photo{transition:none}
       .product-card:hover .product-image img{transform:none}
     }
+    /* Size guide: rounded box */
+    #modalBackdrop{backdrop-filter:blur(4px);background:rgba(24,23,20,.45)}
+    #modalBackdrop .modal{background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);transform:translateY(16px) scale(.98);transition:transform .25s ease}
+    #modalBackdrop.open .modal{transform:none}
+    #modalBackdrop .modal>button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#f1eee7}
+    #modalBackdrop .modal .eyebrow{text-transform:none;letter-spacing:.01em;font-size:12px}
+    #modalBackdrop h2{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;font-size:24px}
+    #modalBackdrop table{border-collapse:separate;border-spacing:0;font-size:13px}
+    #modalBackdrop th{background:#f1eee7;padding:10px 8px;text-transform:none;letter-spacing:0;font-size:12px}
+    #modalBackdrop th:first-child{border-radius:10px 0 0 10px}
+    #modalBackdrop th:last-child{border-radius:0 10px 10px 0}
+    #modalBackdrop th:first-child,#modalBackdrop td:first-child{padding-left:14px}
+    #modalBackdrop td{padding:11px 8px;border:0}
+    #modalBackdrop tbody tr{border:0}
+    #modalBackdrop td:first-child{font-weight:700;border-radius:10px 0 0 10px}
+    #modalBackdrop td:last-child{border-radius:0 10px 10px 0}
+    #modalBackdrop tbody tr:nth-child(even) td{background:#f8f7f3}
+    #modalBackdrop tbody tr:hover td{background:#e9e5dc}
+    @media(prefers-reduced-motion:reduce){#modalBackdrop .modal{transition:none;transform:none}}
   </style>
 </head>
 <body>
