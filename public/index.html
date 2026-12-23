@@ -170,6 +170,23 @@
     /* Size buttons sit on the bottom of the product photo */
     .product-card .quick-add-panel{position:relative;z-index:10;height:48px;margin:-56px 8px 8px;padding:4px;border-radius:12px;background:rgba(255,255,255,.92)}
     .product-card .quick-add-panel .size-options{width:100%;max-width:260px}
+    /* Footer */
+    .site-footer{background:#f1eee7;color:#24231f;padding:40px 20px 28px;font-family:"Segoe UI",system-ui,Arial,sans-serif}
+    .footer-inner{max-width:1440px;margin:0 auto}
+    .footer-columns{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:20px}
+    .site-footer button{cursor:pointer;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit}
+    .footer-social svg{width:17px;height:17px}
+    .footer-brand{display:flex;align-items:center;gap:8px}
+    .footer-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:#111;color:#fff;font-weight:700;font-size:15px}
+    .footer-brand strong{display:block;font-size:15px;line-height:1.2}
+    .footer-brand small{display:block;font-size:10px;color:#666}
+    .site-footer p{margin:14px 0 0;max-width:230px;font-size:12px;line-height:1.5;color:#55524c}
+    .footer-social{display:flex;gap:12px;margin-top:10px}
+    .site-footer h3{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;color:#77736b}
+    .site-footer ul{display:flex;flex-direction:column;gap:12px;margin:16px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.5}
+    .site-footer li button:hover{text-decoration:underline}
+    .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid #d8d4cb;font-size:11px;color:#55524c}
+    @media(max-width:700px){.footer-columns>div:first-child{grid-column:1 / -1}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.site-footer ul{gap:14px}}
   </style>
 </head>
 <body>
@@ -250,65 +267,43 @@
     <div id="authView" class="hidden"></div>
     <div id="checkoutView" class="hidden"></div>
   </main>
-  <footer class="border-t border-black/10 bg-[#f2efe8] px-5 py-14 text-ink md:px-10 md:py-16">
-    <div class="mx-auto max-w-[1440px]">
-      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr] lg:gap-12">
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-columns">
         <div>
-          <a href="/" class="wordmark inline-flex items-center gap-2 sm:gap-2.5" aria-label="VULOMECOCOMO FASHION home" onclick="showShop();return false">
-            <img class="brand-mark" src="Volumecocomo.svg" alt="">
-            <span class="flex flex-col leading-none">
-              <span>VULOMECOCOMO</span>
-              <span class="mt-1 font-sans text-[8px] uppercase tracking-[0.25em] text-stone-600 sm:text-[9px]">FASHION</span>
-            </span>
-          </a>
-          <p class="mt-4 max-w-xs text-xs leading-6 text-stone-600">Timeless silhouettes designed for everyday versatility.</p>
-          <div class="mt-5 flex items-center gap-4 text-stone-600">
-            <a href="#instagram" onclick="event.preventDefault();showToast('Follow @vulomecocomo on Instagram')" class="transition-colors hover:text-ink" aria-label="Instagram">
-              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-            </a>
-            <a href="#pinterest" onclick="event.preventDefault();showToast('Follow @vulomecocomo on Pinterest')" class="transition-colors hover:text-ink" aria-label="Pinterest">
-              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 19.5 11 13m0 0c-.4-.7-.5-1.6-.2-2.5.4-1.3 1.7-2 2.9-1.7 1.3.3 2 1.6 1.6 3-.4 1.4-1.5 2.2-2.7 2-.6-.1-1.2-.5-1.6-.8Z"/></svg>
-            </a>
-            <a href="#tiktok" onclick="event.preventDefault();showToast('Follow @vulomecocomo on TikTok')" class="transition-colors hover:text-ink" aria-label="TikTok">
-              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.8 2.4 2.6 4 5 4.3"/></svg>
-            </a>
-          </div>
+          <button type="button" class="footer-brand" onclick="showShop()" aria-label="VULOMECOCOMO FASHION home">
+            <span class="footer-mark" aria-hidden="true">VC</span>
+            <span><strong>VULOMECOCOMO</strong><small>FASHION</small></span>
+          </button>
+          <p>Timeless silhouettes designed for everyday versatility.</p>
         </div>
         <div>
-          <h3 class="eyebrow text-stone-500">Shop</h3>
-          <ul class="mt-4 space-y-2.5 text-xs text-stone-700">
-            <li><a href="#collection" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">All Products</a></li>
-            <li><a href="#collection" onclick="selectDivisionFilter('Plus');return false" class="transition-colors hover:text-ink">Plus</a></li>
-            <li><a href="#collection" onclick="selectDivisionFilter('Petite');return false" class="transition-colors hover:text-ink">Petite</a></li>
-            <li><a href="#collection" onclick="selectDivisionFilter('Missy');return false" class="transition-colors hover:text-ink">Missy</a></li>
-            <li><a href="#collection" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'});return false" class="transition-colors hover:text-ink">New Arrivals</a></li>
+          <h3>Shop</h3>
+          <ul>
+            <li><button type="button" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'})">All Products</button></li>
+            <li><button type="button" onclick="selectDivisionFilter('Plus')">Plus</button></li>
+            <li><button type="button" onclick="selectDivisionFilter('Petite')">Petite</button></li>
+            <li><button type="button" onclick="selectDivisionFilter('Missy')">Missy</button></li>
           </ul>
         </div>
         <div>
-          <h3 class="eyebrow text-stone-500">Help</h3>
-          <ul class="mt-4 space-y-2.5 text-xs text-stone-700">
-            <li><button type="button" onclick="openSizeGuide()" class="transition-colors hover:text-ink">Size Guide</button></li>
-            <li><button type="button" onclick="showToast('Complimentary shipping over $250. Returns within 30 days.')" class="transition-colors hover:text-ink">Shipping &amp; Returns</button></li>
-            <li><button type="button" onclick="openAuthView()" class="transition-colors hover:text-ink">Track Order</button></li>
-            <li><button type="button" onclick="showToast('Atelier support: hello@vulomecocomo.com')" class="transition-colors hover:text-ink">Contact Us</button></li>
+          <h3>Customer Care</h3>
+          <ul>
+            <li><button type="button" onclick="openSizeGuide()">Size Guide</button></li>
+            <li><button type="button" onclick="showToast('Complimentary shipping over $250. Returns within 30 days.')">Shipping &amp; Returns</button></li>
+            <li><button type="button" onclick="openAuthView()">Track Order</button></li
           </ul>
         </div>
         <div>
-          <h3 class="eyebrow text-stone-500">Join the List</h3>
-          <p class="mt-4 text-xs leading-6 text-stone-600">Receive seasonal edits and private previews.</p>
-          <form class="mt-4 flex items-center border-b border-black/25 pb-2 transition-colors focus-within:border-ink" onsubmit="handleNewsletterSubmit(event)">
-            <input id="newsletterEmail" type="email" required placeholder="Email address" aria-label="Email address" class="w-full bg-transparent text-xs text-ink placeholder:text-stone-400 outline-none">
-            <button type="submit" class="ml-2 text-sm text-ink transition-transform hover:translate-x-0.5" aria-label="Subscribe to newsletter">→</button>
-          </form>
+          <h3>About Us</h3>
+          <ul>
+            <li><button type="button" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Our Collections</button></li>
+            <li><button type="button" onclick="showToast('Privacy Policy: coming soon.')">Privacy Policy</button></li>
+            <li><button type="button" onclick="showToast('Terms and Conditions: coming soon.')">Terms &amp; Conditions</button></li>
+          </ul>
         </div>
       </div>
-      <div class="mt-12 flex flex-col justify-between gap-4 border-t border-black/10 pt-6 text-[11px] text-stone-500 sm:flex-row sm:items-center">
-        <p>© 2026 Vulomecocomo Fashion. All rights reserved.</p>
-        <div class="flex items-center gap-6">
-          <a href="#privacy" onclick="event.preventDefault();showToast('Privacy Policy — coming soon.')" class="transition-colors hover:text-ink">Privacy Policy</a>
-          <a href="#terms" onclick="event.preventDefault();showToast('Terms of Service — coming soon.')" class="transition-colors hover:text-ink">Terms</a>
-        </div>
-      </div>
+      <div class="footer-bottom"><span>© 2026 Vulomecocomo Fashion. All rights reserved.</span><span>Cambodia</span></div>
     </div>
   </footer>
   <div id="backdrop" class="drawer-backdrop" onclick="closeDrawers()"></div>
@@ -1155,12 +1150,6 @@
       syncUrlState();
       showShop(false);
       document.getElementById("collection")?.scrollIntoView({behavior:"smooth"});
-    }
-    function handleNewsletterSubmit(event){
-      event.preventDefault();
-      const input=document.getElementById("newsletterEmail");
-      if(input)input.value="";
-      showToast("Thank you — you're on the list.");
     }
     if(galleryMotionPreference){
       const handleGalleryMotionPreferenceChange=()=>{
