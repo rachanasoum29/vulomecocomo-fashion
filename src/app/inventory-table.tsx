@@ -12,9 +12,6 @@ type Product = {
   image: string;
   images: string[];
   unitPrice: number | null;
-  photoPriceKey: string;
-  photoPrice: number | null;
-  photoPriceStatus: string;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -54,9 +51,6 @@ function toProduct(value: unknown): Product | null {
     image,
     images: imageUrls.length ? imageUrls : image ? [image] : [],
     unitPrice: numberValue(value.unit_price),
-    photoPriceKey: textValue(value.photo_price_key).toLowerCase(),
-    photoPrice: numberValue(value.photo_price),
-    photoPriceStatus: textValue(value.photo_price_status),
   };
 }
 
@@ -71,14 +65,12 @@ function formatStock(value: number | null): string {
 }
 
 function formatPrice(product: Product): string {
-  const price = product.photoPrice ?? product.unitPrice;
-  if (price === null) {
-    return product.photoPriceStatus === "pending" ? "Reading photo..." : "-";
-  }
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: "USD",
-  }).format(price);
+  const price = product.unitPrice;
+  if (price === null) return "-";
+  return `${new Intl.NumberFormat(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(price)}$`;
 }
 
 function ProductCard({ product }: { product: Product }) {
@@ -111,7 +103,7 @@ function ProductCard({ product }: { product: Product }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-slate-400">
-            {product.photoPriceStatus === "loading" ? "Loading photos..." : "Photo unavailable"}
+            Photo unavailable
           </div>
         )}
         {image && (
@@ -191,20 +183,19 @@ function ProductCard({ product }: { product: Product }) {
       )}
 
       <div className="space-y-2 p-4">
-        <p className="font-semibold">( ID : {product.printno} )</p>
+        <p className="font-semibold">ID : {product.printno}</p>
         <p className="break-words text-sm text-slate-700">
           <span className="font-medium">Style:</span>{" "}
-          {product.style || "-"}
-          {product.cutno && ` / ${product.cutno}`}
+          {product.style || "-"} / {product.cutno || "-"},
         </p>
         <p className="break-words text-sm text-slate-700">
-          <span className="font-medium">Color:</span> {product.color || "-"}
+          <span className="font-medium">COLOR:</span> {product.color || "-"}
         </p>
         <p className="text-sm text-slate-600">
           {product.stock === null ? "Stock unavailable" : `${formatStock(product.stock)} PCS`}
         </p>
         <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-          <span className="text-sm font-medium text-slate-600">Price</span>
+          <span className="text-sm font-medium text-slate-600">Unit Price</span>
           <span className="text-xl font-semibold tabular-nums">{formatPrice(product)}</span>
         </div>
       </div>
@@ -216,7 +207,6 @@ export default function InventoryTable() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [priceError, setPriceError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
@@ -227,7 +217,6 @@ export default function InventoryTable() {
         if (active) {
           setProducts(rows.map(toProduct).filter((product): product is Product => product !== null));
           setLoadError(null);
-          setPriceError(null);
         }
       } catch (error) {
         if (active) setLoadError(errorMessage(error));
@@ -241,52 +230,6 @@ export default function InventoryTable() {
       active = false;
     };
   }, [reloadToken]);
-
-  const hasPendingPrices = products.some((product) => product.photoPriceStatus === "pending");
-
-  useEffect(() => {
-    if (!hasPendingPrices) return;
-
-    let active = true;
-    const updatePrices = async () => {
-      try {
-        const response = await fetch("/api/photo-prices", { cache: "no-store" });
-        const payload: unknown = await response.json();
-        if (!response.ok) {
-          throw new Error(
-            isRecord(payload) && typeof payload.error === "string"
-              ? payload.error
-              : `Request failed with status ${response.status}.`,
-          );
-        }
-        if (!isRecord(payload)) throw new Error("The photo-price response was invalid.");
-
-        const prices = isRecord(payload.prices) ? payload.prices : {};
-        const statuses = isRecord(payload.statuses) ? payload.statuses : {};
-        if (active) {
-          setProducts((current) =>
-            current.map((product) => {
-              const status = statuses[product.photoPriceKey];
-              return {
-                ...product,
-                photoPrice: numberValue(prices[product.photoPriceKey]) ?? product.photoPrice,
-                photoPriceStatus: typeof status === "string" ? status : product.photoPriceStatus,
-              };
-            }),
-          );
-          setPriceError(null);
-        }
-      } catch (error) {
-        if (active) setPriceError(errorMessage(error));
-      }
-    };
-
-    const interval = window.setInterval(() => void updatePrices(), 2500);
-    return () => {
-      active = false;
-      window.clearInterval(interval);
-    };
-  }, [hasPendingPrices]);
 
   return (
     <main className="min-h-full bg-slate-50 text-slate-950">
@@ -311,7 +254,7 @@ export default function InventoryTable() {
               Stock inventory
             </h1>
             <p className="mt-2 text-sm text-slate-600">
-              Style, print, stock, and prices read from product photos.
+              Style, print, stock, and prices from SQL inventory totals.
             </p>
           </div>
           <button
@@ -332,12 +275,6 @@ export default function InventoryTable() {
             Could not load inventory: {loadError}
           </div>
         )}
-        {priceError && (
-          <div role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Photo prices could not be refreshed: {priceError}
-          </div>
-        )}
-
         <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
             <div>
@@ -346,9 +283,6 @@ export default function InventoryTable() {
                 {loading ? "Fetching the latest rows..." : `${products.length} items`}
               </p>
             </div>
-            {hasPendingPrices && (
-              <span className="text-xs font-medium text-slate-500">Reading photo prices...</span>
-            )}
           </div>
 
           <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3 xl:grid-cols-4">

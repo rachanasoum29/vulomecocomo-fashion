@@ -26,9 +26,8 @@ The product API runs in Python and reads from the SQL Server view
 `v_actual_garment`, grouping by cut number, customer, buyer, contractor, style,
 and color. The API hides customer, buyer, and contractor, and returns the
 fabric print number (or `Solid` when no four-character print number is found),
-stock balance, and product images. Prices use the amount recognized on the
-first product photo when available, with `total_balance_amt / total_balance`
-as a two-decimal fallback.
+stock balance, and product images. Unit prices come from the SQL aggregate
+`SUM(total_balance_amt) / NULLIF(SUM(total_balance), 0)`.
 Configure `DB_SERVER`, `DB_DATABASE`, `DB_USERNAME` (or `DB_USER`),
 `DB_PASSWORD`, and `DB_PORT` in `backend/.env`. The Python service reads its
 database settings from that file; it does not use the Next.js `.env.local`.
