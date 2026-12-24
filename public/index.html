@@ -232,6 +232,61 @@
       .product-card .quick-add-panel .size-options{gap:2px}
       .product-card .card-size-option{min-width:0;flex:1;padding:0;font-size:11px;border-radius:8px}
     }
+    /* Compact search box */
+    .search-panel{left:auto;right:max(16px,calc((100vw - 1200px)/2));width:min(380px,calc(100% - 32px));padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+    .search-panel.open{transform:none;opacity:1;visibility:visible}
+    .search-panel>div{gap:10px}
+    .search-panel svg{width:16px;height:16px}
+    .search-panel .search-input{flex:1;min-width:0;width:100%;height:36px;margin:0;padding:0;border:0;outline:0;background:transparent;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px}
+    .search-panel button{text-transform:none;letter-spacing:0;font-size:12px;color:#77736b}
+    @media(max-width:640px){.search-panel .search-input{font-size:16px}}
+    /* Compact shopping bag box */
+    #bagDrawer{top:88px;right:16px;width:min(360px,calc(100% - 32px));height:auto;max-height:calc(100dvh - 104px);overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.18);transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+    #bagDrawer.open{transform:none;opacity:1;visibility:visible}
+    #bagDrawer>div:first-child{padding:12px 16px}
+    #bagDrawer .eyebrow{display:none}
+    #bagDrawer h2{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:16px;font-weight:700}
+    #bagDrawer h2 span{font-size:13px}
+    #bagContents{min-height:0;padding:0 16px}
+    #bagContents>div.h-full{height:auto;min-height:0;padding:24px 0}
+    #bagContents .serif{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:15px;font-weight:600}
+    #bagContents p{font-size:12px}
+    #bagContents article{gap:12px;padding:12px 0}
+    #bagContents article img{width:64px;height:84px;object-fit:cover;border-radius:8px}
+    #bagFooter{padding:12px 16px}
+    #bagFooter:empty{display:none}
+    #checkoutView .co-back{font-size:14px;color:#6b6a63}
+    #checkoutView .co-back:hover{color:#24231f}
+    #checkoutView .co-title{margin-top:12px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:#24231f}
+    #checkoutView .co-error{margin-top:16px;border-radius:12px;background:#f6e7e3;color:#8a3b2e;padding:12px 16px;font-size:14px}
+    #checkoutView .co-card{background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(36,35,31,.08);padding:20px}
+    #checkoutView h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#24231f}
+    #checkoutView h2 i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#24231f;color:#fff;font-style:normal;font-size:13px}
+    #checkoutView label{display:block;font-size:13px;font-weight:500;color:#55544d}
+    #checkoutView .co-card input:not([type=checkbox]){margin-top:6px;width:100%;border:1px solid #dcd8ce;border-radius:10px;background:#fff;padding:11px 13px;font-size:16px;outline:none}
+    #checkoutView .co-card input:not([type=checkbox]):focus{border-color:#24231f;box-shadow:0 0 0 3px rgba(36,35,31,.1)}
+    #checkoutView .co-options{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    #checkoutView .co-option{display:flex;flex:1 1 90px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;border:1.5px solid #e3dfd5;border-radius:12px;padding:10px 6px;font-size:13px;font-weight:500;text-align:center}
+    #checkoutView .co-option img{width:40px;height:40px;border-radius:9px;object-fit:contain}
+    #checkoutView .co-option b{font-size:28px;line-height:40px}
+    #checkoutView .co-option.selected{border-color:#24231f;background:#f7f5f0;box-shadow:0 0 0 1px #24231f}
+    #checkoutView .co-panel{margin-top:14px;border-radius:12px;background:#f7f5f0;padding:16px;font-size:14px}
+    #checkoutView .co-panel-title{font-weight:600}
+    #checkoutView .co-qr{display:block;width:200px;max-width:100%;min-height:120px;margin:12px auto;border-radius:12px;background:#fff;object-fit:contain}
+    #checkoutView .co-check{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#24231f}
+    #checkoutView .co-check input{width:18px;height:18px;accent-color:#24231f}
+    #checkoutView .co-note{margin-top:12px;font-size:12px;color:#77756c}
+    #checkoutView .co-chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;border:1.5px solid #24231f;border-radius:12px;padding:14px 16px;font-size:13px;color:#6b6a63}
+    #checkoutView .co-chosen-title{font-size:15px;font-weight:600;color:#24231f}
+    #checkoutView .co-chosen button{text-decoration:underline;color:#24231f}
+    #checkoutView .co-place{margin-top:18px;width:100%;border-radius:999px;background:#24231f;color:#fff;padding:15px;font-size:15px;font-weight:600;transition:opacity .2s}
+    #checkoutView .co-place:hover{opacity:.85}
+    @media(min-width:768px){#checkoutView .co-card{padding:28px}}
+    @media(min-width:1024px){#checkoutView .co-summary{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto}}
+    #checkoutView .co-tick{display:grid;place-items:center;width:56px;height:56px;margin:0 auto;border-radius:50%;background:#e6efe2;color:#3f6b35;font-size:28px;font-weight:700}
+    #checkoutView .co-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin:22px 0 8px;border-radius:12px;background:#f7f5f0;padding:16px}
+    #checkoutView .co-meta dt{font-size:12px;color:#77756c}
+    #checkoutView .co-meta dd{margin-top:2px;font-size:15px;font-weight:600;color:#24231f}
   </style>
 </head>
 <body>
@@ -1097,53 +1152,96 @@
         cardName:document.getElementById("cardName")?.value??""
       };
     }
+    let checkoutMethod="",checkoutBankPaid=false;
+    function selectCheckoutMethod(method){
+      if(method!==checkoutMethod)checkoutBankPaid=false;
+      checkoutMethod=method;
+      document.querySelectorAll("#checkoutView [data-pay-panel]").forEach(panel=>panel.classList.toggle("hidden",panel.dataset.payPanel!==method));
+      document.querySelectorAll("#checkoutView [data-pay-option]").forEach(option=>{const on=option.dataset.payOption===method;option.classList.toggle("selected",on);option.setAttribute("aria-pressed",on)});
+      document.querySelectorAll("#checkoutView .co-bank-paid").forEach(box=>box.checked=checkoutBankPaid);
+      const button=document.getElementById("placeOrderButton");
+      if(button)button.textContent=method==="cod"?"Place order (pay on delivery)":"Place order";
+    }
+    function changeCheckoutPayment(){
+      const draft=captureCheckoutDraft();
+      checkoutPaymentIntent=null;checkoutMethod="";checkoutBankPaid=false;
+      renderCheckoutView("",draft);
+    }
+    function renderCheckoutPayment(values,total){
+      if(checkoutPaymentIntent)return `<div class="co-chosen"><div><p class="co-chosen-title">${checkoutPaymentIntent.paymentLabel}</p><p>${checkoutPaymentIntent.paymentComplete?"Payment noted":"You will pay when your order arrives"}</p></div><button type="button" onclick="changeCheckoutPayment()">Change</button></div>`;
+      const option=(id,label,icon)=>`<button type="button" class="co-option" data-pay-option="${id}" aria-pressed="false" onclick="selectCheckoutMethod('${id}')">${icon}<span>${label}</span></button>`;
+      return `<div class="co-options">
+          ${localPaymentBanks.map(bank=>option(bank.id,bank.appName,`<img src="${bank.logoPath}" alt="" onerror="this.style.visibility='hidden'">`)).join("")}
+          ${option("card","Card",`<b aria-hidden="true">💳</b>`)}
+          ${option("cod","Cash on delivery",`<b aria-hidden="true">💵</b>`)}
+        </div>
+        ${localPaymentBanks.map(bank=>`<div class="co-panel hidden text-center" data-pay-panel="${bank.id}">
+          <p class="co-panel-title">Scan with ${bank.appName}</p>
+          <img class="co-qr" src="${bank.qrPath}" alt="${bank.name} payment QR code" loading="lazy">
+          <p>Amount to pay: <strong>${money(total)}</strong></p>
+          <label class="co-check"><input type="checkbox" class="co-bank-paid" onchange="checkoutBankPaid=this.checked"> I have completed the payment</label>
+        </div>`).join("")}
+        <div class="co-panel hidden" data-pay-panel="card">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label for="cardNumber">Card number</label><input id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" value="${escapeHtml(values.cardNumber)}"></div>
+            <div><label for="cardExpiry">Expiry date</label><input id="cardExpiry" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" value="${escapeHtml(values.cardExpiry)}"></div>
+            <div><label for="cardCvv">CVV</label><input id="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" value="${escapeHtml(values.cardCvv)}"></div>
+            <div class="sm:col-span-2"><label for="cardName">Name on card</label><input id="cardName" autocomplete="cc-name" value="${escapeHtml(values.cardName)}"></div>
+          </div>
+          <p class="co-note">Demo only. No real money is charged.</p>
+        </div>
+        <div class="co-panel hidden" data-pay-panel="cod"><p>Pay <strong>${money(total)}</strong> in cash when your order arrives.</p></div>`;
+    }
     function renderCheckoutView(errorMsg="",draft=null){
       const container=document.getElementById("checkoutView");
       if(!container)return;
       if(lastOrder){renderOrderConfirmation();return}
       const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
       const values=draft||{name:currentUser?.name||"",phone:"",email:currentUser?.email||"",address:"",cardNumber:"",cardExpiry:"",cardCvv:"",cardName:""};
-      container.innerHTML=`<div class="mx-auto max-w-[1200px] px-5 py-8 md:px-10 md:py-12">
-        <button type="button" onclick="showShop();openDrawer('bag')" class="eyebrow text-stone-500 hover:text-ink">← &nbsp; Back to bag</button>
-        <div class="mt-6">
-          <p class="eyebrow text-olive">VULOMECOCOMO FASHION</p>
-          <h1 class="serif mt-2 text-3xl md:text-4xl">Checkout</h1>
-        </div>
-        ${errorMsg?`<p class="mt-6 border border-[#8c625b]/40 bg-[#8c625b]/10 px-4 py-3 text-xs text-[#6f443d]" role="alert">${errorMsg}</p>`:""}
-        <div class="mt-8 grid gap-10 lg:grid-cols-[1.25fr_.75fr] lg:gap-14">
-          <div class="space-y-10">
-            <section class="border border-black/10 bg-paper p-6 md:p-8" aria-labelledby="shippingHeading">
-              <p class="eyebrow text-olive">Step 01</p>
-              <h2 id="shippingHeading" class="serif mt-1 text-2xl">Shipping &amp; contact information</h2>
-              <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div class="sm:col-span-2"><label class="eyebrow block text-stone-600" for="checkoutName">Full name</label><input id="checkoutName" type="text" required autocomplete="name" value="${escapeHtml(values.name)}" placeholder="Your full name" class="mt-2 w-full border border-black/15 bg-transparent px-3.5 py-3 text-sm outline-none focus:border-ink"></div>
-                <div><label class="eyebrow block text-stone-600" for="checkoutPhone">Phone number</label><input id="checkoutPhone" type="tel" required autocomplete="tel" value="${escapeHtml(values.phone)}" placeholder="+855 12 345 678" class="mt-2 w-full border border-black/15 bg-transparent px-3.5 py-3 text-sm outline-none focus:border-ink"></div>
-                <div><label class="eyebrow block text-stone-600" for="checkoutEmail">Email</label><input id="checkoutEmail" type="email" required autocomplete="email" value="${escapeHtml(values.email)}" placeholder="you@example.com" class="mt-2 w-full border border-black/15 bg-transparent px-3.5 py-3 text-sm outline-none focus:border-ink"></div>
-                <div class="sm:col-span-2"><label class="eyebrow block text-stone-600" for="checkoutAddress">Delivery address</label><input id="checkoutAddress" type="text" required autocomplete="street-address" value="${escapeHtml(values.address)}" placeholder="Street, district, city" class="mt-2 w-full border border-black/15 bg-transparent px-3.5 py-3 text-sm outline-none focus:border-ink"></div>
+      const field=(id,label,type,auto,value,placeholder,wide)=>`<div class="${wide?"sm:col-span-2":""}"><label for="${id}">${label}</label><input id="${id}" type="${type}" required autocomplete="${auto}" value="${escapeHtml(value)}" placeholder="${placeholder}"></div>`;
+      container.innerHTML=`<div class="mx-auto max-w-[1100px] px-4 py-8 md:px-10 md:py-12">
+        <button type="button" onclick="showShop();openDrawer('bag')" class="co-back">← Back to bag</button>
+        <h1 class="co-title">Checkout</h1>
+        ${errorMsg?`<p class="co-error" role="alert">${errorMsg}</p>`:""}
+        <div class="mt-6 grid items-start gap-6 lg:grid-cols-[1.3fr_.7fr]">
+          <div class="min-w-0 space-y-6">
+            <section class="co-card" aria-labelledby="shippingHeading">
+              <h2 id="shippingHeading"><i>1</i>Delivery</h2>
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                ${field("checkoutName","Full name","text","name",values.name,"Your full name",true)}
+                ${field("checkoutPhone","Phone number","tel","tel",values.phone,"+855 12 345 678")}
+                ${field("checkoutEmail","Email","email","email",values.email,"you@example.com")}
+                ${field("checkoutAddress","Delivery address","text","street-address",values.address,"Street, district, city",true)}
               </div>
             </section>
+            <section class="co-card" aria-labelledby="paymentHeading">
+              <h2 id="paymentHeading"><i>2</i>Payment</h2>
+              ${renderCheckoutPayment(values,total)}
+            </section>
           </div>
-          <aside class="h-fit border border-black/10 bg-[#f2efe8] p-6 md:p-8" aria-label="Order summary">
-            <p class="eyebrow text-olive">Order summary</p>
-            <div class="mt-5 divide-y divide-black/10">
-              ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4 first:pt-0"><img class="h-20 w-16 shrink-0 object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex flex-1 justify-between gap-2 text-xs"><div><p class="text-sm text-ink">${p.name}</p><p class="mt-1 text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div>${renderLineItemPrice(p,item.quantity)}</div></div>`}).join("")}
+          <aside class="co-card co-summary" aria-label="Order summary">
+            <h2>Order summary</h2>
+            <div class="co-items divide-y divide-black/10">
+              ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex min-w-0 flex-1 justify-between gap-2 text-sm"><div><p class="text-ink">${p.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div>${renderLineItemPrice(p,item.quantity)}</div></div>`}).join("")}
             </div>
-            <div class="mt-4 space-y-2.5 border-t border-black/10 pt-4 text-xs">
+            <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
               <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
-              <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div>
-              ${checkoutPaymentIntent?`<div class="flex justify-between gap-3 text-stone-600"><span>Payment method</span><span class="text-right text-ink">${checkoutPaymentIntent.paymentLabel}</span></div>`:""}
-              <div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium text-ink"><span>Total</span><span>${money(total)}</span></div>
+              <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${shippingFee===0?"Free":money(shippingFee)}</span></div>
+              <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>Total</span><span>${money(total)}</span></div>
             </div>
-            ${checkoutPaymentIntent?`<button type="button" onclick="confirmOrder('intent')" class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]">${checkoutPaymentIntent.method==="cod"?"Place order (COD)":"Place order"}</button>`:""}
+            <button type="button" id="placeOrderButton" onclick="confirmOrder(checkoutPaymentIntent?'intent':checkoutMethod)" class="co-place">${(checkoutPaymentIntent?.method||checkoutMethod)==="cod"?"Place order (pay on delivery)":"Place order"}</button>
           </aside>
         </div>
       </div>`;
+      if(!checkoutPaymentIntent&&checkoutMethod)selectCheckoutMethod(checkoutMethod);
+      if(errorMsg)container.querySelector(".co-error").scrollIntoView({block:"center"});
     }
     function confirmOrder(method){
       const draft=captureCheckoutDraft();
       if(lastOrder||!cart.length)return;
       const intent=checkoutPaymentIntent,isIntentCompletion=method==="intent"&&Boolean(intent);
-      if(!isIntentCompletion&&method!=="khqr"&&method!=="card"){showToast("Please choose a payment method.");return}
+      const bank=localPaymentBanks.find(item=>item.id===method);
+      if(!isIntentCompletion&&!bank&&method!=="card"&&method!=="cod"){showToast("Please choose a payment method.");return}
       draft.name=draft.name.trim();
       draft.phone=draft.phone.trim();
       draft.email=draft.email.trim();
@@ -1157,6 +1255,10 @@
           :"Please enter a valid email address.";
         renderCheckoutView(error,draft);
         if(!missingContact)document.getElementById("checkoutEmail")?.focus();
+        return;
+      }
+      if(bank&&!checkoutBankPaid){
+        renderCheckoutView(`Please scan the ${bank.appName} QR code and tick "I have completed the payment".`,draft);
         return;
       }
       if(method==="card"){
@@ -1179,11 +1281,11 @@
         subtotal,
         shippingFee,
         total,
-        paymentLabel:isIntentCompletion?intent.paymentLabel:method==="khqr"?"ABA Pay / KHQR":`Credit / Debit Card (•••• ${draft.cardNumber.replace(/\D/g,"").slice(-4)||"Card"})`,
-        paymentDueAtDelivery:isIntentCompletion&&!intent.paymentComplete,
+        paymentLabel:isIntentCompletion?intent.paymentLabel:bank?`${bank.name} (KHQR)`:method==="cod"?"Cash on Delivery (COD)":`Credit / Debit Card (•••• ${draft.cardNumber.replace(/\D/g,"").slice(-4)||"Card"})`,
+        paymentDueAtDelivery:isIntentCompletion?!intent.paymentComplete:method==="cod",
         shipping:{name:draft.name,phone:draft.phone,email:draft.email,address:draft.address}
       };
-      checkoutPaymentIntent=null;
+      checkoutPaymentIntent=null;checkoutMethod="";checkoutBankPaid=false;
       cart=[];
       persist();
       renderBag();
@@ -1194,24 +1296,26 @@
     function renderOrderConfirmation(){
       const container=document.getElementById("checkoutView");
       if(!container||!lastOrder)return;
-      container.innerHTML=`<div class="mx-auto max-w-[720px] px-5 py-12 md:py-20">
-        <div class="border border-black/10 bg-paper p-8 md:p-12">
-          <p class="eyebrow text-olive">Order Confirmed</p>
-          <h1 class="serif mt-2 text-3xl md:text-4xl">Thank you for your order, ${escapeHtml(lastOrder.shipping.name)}.</h1>
-          <p class="mt-3 text-xs leading-6 text-stone-600">We have received your order and will prepare it for dispatch to ${escapeHtml(lastOrder.shipping.address)}.</p>
-          <div class="mt-6 grid gap-4 border-y border-black/10 py-5 text-xs sm:grid-cols-2">
-            <div><p class="eyebrow text-stone-500">Order number</p><p class="mt-1.5 text-sm font-medium text-ink">${lastOrder.orderNumber}</p></div>
-            <div><p class="eyebrow text-stone-500">Payment method</p><p class="mt-1.5 text-sm font-medium text-ink">${lastOrder.paymentLabel}</p></div>
+      container.innerHTML=`<div class="mx-auto max-w-[640px] px-4 py-8 md:py-14">
+        <div class="co-card">
+          <div class="text-center">
+            <div class="co-tick" aria-hidden="true">✓</div>
+            <h1 class="co-title">Thank you, ${escapeHtml(lastOrder.shipping.name)}!</h1>
+            <p class="mt-2 text-sm text-stone-600">Your order is confirmed. We will send it to ${escapeHtml(lastOrder.shipping.address)}.</p>
           </div>
-          <div class="mt-6 divide-y divide-black/10">
-            ${lastOrder.items.map(item=>`<div class="flex items-center gap-4 py-3.5"><img class="h-16 w-14 shrink-0 object-cover" src="${item.image}" alt="${item.name}"><div class="flex flex-1 justify-between text-xs"><div><p class="text-sm text-ink">${item.name}</p><p class="mt-1 text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div><span class="whitespace-nowrap">${money(item.price*item.quantity)}</span></div></div>`).join("")}
+          <dl class="co-meta">
+            <div><dt>Order number</dt><dd>${lastOrder.orderNumber}</dd></div>
+            <div><dt>Payment method</dt><dd>${lastOrder.paymentLabel}</dd></div>
+          </dl>
+          <div class="divide-y divide-black/10">
+            ${lastOrder.items.map(item=>`<div class="flex items-center gap-4 py-3.5"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${item.image}" alt="${item.name}"><div class="flex min-w-0 flex-1 justify-between gap-3 text-sm"><div><p class="text-ink">${item.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div><span class="whitespace-nowrap">${money(item.price*item.quantity)}</span></div></div>`).join("")}
           </div>
-          <div class="mt-4 space-y-2 border-t border-black/10 pt-4 text-xs">
+          <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
             <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(lastOrder.subtotal)}</span></div>
-            <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${lastOrder.shippingFee===0?"Complimentary":money(lastOrder.shippingFee)}</span></div>
-            <div class="flex justify-between pt-2 text-sm font-medium text-ink"><span>${lastOrder.paymentDueAtDelivery?"Total due at delivery":"Total paid"}</span><span>${money(lastOrder.total)}</span></div>
+            <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${lastOrder.shippingFee===0?"Free":money(lastOrder.shippingFee)}</span></div>
+            <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>${lastOrder.paymentDueAtDelivery?"Pay on delivery":"Total paid"}</span><span>${money(lastOrder.total)}</span></div>
           </div>
-          <button type="button" onclick="lastOrder=null;showShop()" class="primary-button mt-8 w-full py-4 text-[10px] uppercase tracking-[.18em]">Continue Shopping</button>
+          <button type="button" onclick="lastOrder=null;showShop()" class="co-place">Continue shopping</button>
         </div>
       </div>`;
     }
