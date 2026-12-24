@@ -550,6 +550,7 @@
       return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s></span>`;
     }
     function isSaved(id){return wishlist.includes(id)}
+    function productEndpointHref(product){const cutno=String(product?.cutNo||"").trim(),idPrint=String(product?.idPrint||product?.styleCode||"").trim();if(!cutno)return "";return idPrint?`/${encodeURIComponent(cutno)}/${encodeURIComponent(idPrint)}`:`/${encodeURIComponent(cutno)}`}
     function productReference(product){const division=product?.division,color=product?.colors?.[0]?.[0],style=escapeHtml(product?.styleCode||"—"),cutno=escapeHtml(product?.cutNo||"—");return `Style: ${style} · CutNo: ${cutno}${division?` · ${division}`:""}${color?` · ${escapeHtml(color)}`:""}` }
     function renderProductCard(p){
       const promotion=getProductPromotion(p);
@@ -757,7 +758,7 @@
           <div class="lg:pt-8"><p class="eyebrow text-olive">${p.category} · VULOMECOCOMO FASHION</p><h1 class="serif mt-3 text-4xl leading-tight tracking-tight md:text-5xl">${p.name}</h1>
             ${renderProductPricing(p)}
             <div class="mt-3 flex items-center gap-3"><span class="text-xs tracking-widest text-[#9b7a56]">★★★★★</span><span class="text-xs text-stone-500">(24 reviews)</span></div>
-            <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p><p class="mt-2 text-[10px] uppercase tracking-[.12em] text-ink">${productReference(p)}</p>
+            <p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">${p.description}</p><p class="mt-2 text-[10px] uppercase tracking-[.12em] text-ink">${productReference(p)}${productEndpointHref(p)?` · <a href="${productEndpointHref(p)}" class="underline underline-offset-4 hover:text-olive">Direct Link</a>`:""}</p>
             <div class="mt-8"><div class="flex items-center justify-between"><p class="eyebrow">Select size ${selectedSize?`<span class="normal-case tracking-normal text-stone-500">· ${selectedSize}</span>`:""}</p><button class="eyebrow underline underline-offset-4" onclick="openSizeGuide()">Size guide</button></div><div class="mt-4 flex gap-2">${["XS","S","M","L","XL"].map(s=>`<button class="size-chip ${selectedSize===s?"selected":""}" onclick="selectedSize='${s}';renderDetail()">${s}</button>`).join("")}</div></div>
             <div class="mt-8 flex gap-3"><div class="flex h-[52px] items-center border border-black/15"><button class="h-full w-10" aria-label="Decrease quantity" onclick="quantity=Math.max(1,quantity-1);renderDetail()">−</button><span class="w-7 text-center text-xs">${quantity}</span><button class="h-full w-10" aria-label="Increase quantity" onclick="quantity++;renderDetail()">+</button></div><button class="primary-button h-[52px] flex-1 text-[10px] uppercase tracking-[.17em]" onclick="addToBag('${p.id}')" ${Number.isFinite(p.price)?"": "disabled"}>${Number.isFinite(p.price)?`Add to bag — ${money(getProductSalePrice(p)*quantity)}`:"Price unavailable"}</button></div>
             <button onclick="toggleWishlist('${p.id}');renderDetail()" class="outline-button mt-3 flex h-[50px] w-full items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em]">${isSaved(p.id)?"♥ Saved to wishlist":"♡ Save to wishlist"}</button>
@@ -1134,6 +1135,7 @@
         products=(Array.isArray(payload.data)?payload.data:[]).map((row,index)=>{
           const cutno=String(row.cutno??"").trim().replace(/[^a-zA-Z0-9._-]/g,"_");
           const styleCode=String(row.style??"").trim();
+          const idPrint=String(row.id_print??row.print_id??styleCode).trim();
           const style=escapeHtml(styleCode||cutno||`Product ${index+1}`);
           const color=escapeHtml(row.color??"");
           const stock=Number(row.total_balance??0);
@@ -1145,7 +1147,7 @@
           const lowerStyle=style.toLowerCase();
           const category=["Dresses","Shirts","Skirts"].find(value=>lowerStyle.includes(value.slice(0,-1).toLowerCase()))||"Products";
           const division=divisionByCutnoPrefix[styleCode.charAt(0)]||"";
-          return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,name:style,category,division,divisions:division?[division]:[],fabric:[],price,photoPriceKey:String(row.photo_price_key||""),photoPriceStatus,colors:color?[[color,"#99958a"]]:[],images:[imagePath],tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
+          return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,idPrint,name:style,category,division,divisions:division?[division]:[],fabric:[],price,photoPriceKey:String(row.photo_price_key||""),photoPriceStatus,colors:color?[[color,"#99958a"]]:[],images:[imagePath],tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
         });
         cart=cart.filter(item=>products.some(product=>product.id===item.id));
         wishlist=wishlist.filter(id=>products.some(product=>product.id===id));

@@ -193,6 +193,7 @@
 
 
 import os
+from decimal import Decimal
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -203,7 +204,7 @@ import pyodbc
 load_dotenv(Path(__file__).with_name(".env"), override=False)
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": ["http://localhost:3000", "http://127.0.0.1:3000"]}})
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 PRICE_RANGES = {
     "under-50": (0, 50),
@@ -212,20 +213,31 @@ PRICE_RANGES = {
     "200-plus": (200, None),
 }
 
-def get_connection():
-    driver = os.getenv("SQL_DRIVER", "ODBC Driver 17 for SQL Server")
-    server = os.getenv("SQL_SERVER", "localhost")
-    port = os.getenv("SQL_PORT", "1433")
-    database = os.getenv("SQL_DATABASE", "wf10")
-    user = os.getenv("SQL_USER", "")
-    password = os.getenv("SQL_PASSWORD", "")
-    trusted = os.getenv("SQL_TRUSTED_CONNECTION", "no").lower() == "yes"
-    trust_cert = os.getenv("SQL_TRUST_CERT", "yes").lower() == "yes"
 
+def _env(*names: str, default: str = "") -> str:
+    for name in names:
+        value = os.getenv(name)
+        if value is not None and value.strip() != "":
+            return value.strip()
+    return default
+
+
+def get_connection():
+    driver = _env("DB_DRIVER", "DB_ODBC_DRIVER", "SQL_DRIVER", default="ODBC Driver 17 for SQL Server")
+    server = _env("DB_SERVER", "SQL_SERVER", default="localhost")
+    port = _env("DB_PORT", "SQL_PORT", default="")
+    database = _env("DB_DATABASE", "SQL_DATABASE", default="wf10")
+    user = _env("DB_USERNAME", "DB_USER", "SQL_USER", default="")
+    password = _env("DB_PASSWORD", "SQL_PASSWORD", default="")
+    trusted = _env("DB_TRUSTED_CONNECTION", "SQL_TRUSTED_CONNECTION", default="no").lower() in {"yes", "true", "1"}
+    trust_cert = _env("DB_TRUST_CERT", "SQL_TRUST_CERT", default="yes").lower() in {"yes", "true", "1"}
+
+    server_name = f"{server},{port}" if port and "," not in server else server
     parts = [
         f"DRIVER={{{driver}}}",
-        f"SERVER={server},{port}",
+        f"SERVER={server_name}",
         f"DATABASE={database}",
+        "Encrypt=no",
         f"TrustServerCertificate={'yes' if trust_cert else 'no'}",
     ]
     if trusted:
@@ -236,9 +248,52 @@ def get_connection():
 
     return pyodbc.connect(";".join(parts) + ";", timeout=5)
 
+
+def _serialize_row(columns: list[str], row) -> dict:
+    item = {}
+    for col, val in zip(columns, row):
+        if isinstance(val, Decimal):
+            item[col] = float(val)
+        elif isinstance(val, str):
+            item[col] = val.strip()
+        else:
+            item[col] = val
+    return item
+
+
+def _get_table_columns(cursor, table_name: str) -> list[str]:
+    clean_name = table_name.replace("[", "").replace("]", "")
+    if "." in clean_name:
+        schema_name, object_name = clean_name.split(".", 1)
+    else:
+        schema_name, object_name = "dbo", clean_name
+
+    cursor.execute(
+        """
+        SELECT COLUMN_NAME
+        FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?
+        ORDER BY ORDINAL_POSITION
+        """,
+        [schema_name, object_name],
+    )
+    return [row[0] for row in cursor.fetchall()]
+
+
+def _quote_ident(name: str) -> str:
+    return "[" + name.replace("]", "]]") + "]"
+
+
+def _resolve_target_table() -> str:
+    raw = _env("DB_TABLE", "SQL_TABLE", default="dbo.v_actual_garment")
+    parts = [p.strip() for p in raw.split(".") if p.strip()]
+    return ".".join(_quote_ident(p.replace("[", "").replace("]", "")) for p in parts)
+
+
 @app.get("/health")
 def health():
     return jsonify({"ok": True})
+
 
 @app.get("/api/products")
 def get_products():
@@ -300,7 +355,7 @@ def get_products():
             cursor = conn.cursor()
             cursor.execute(sql, params)
             columns = [col[0] for col in cursor.description]
-            products = [dict(zip(columns, row)) for row in cursor.fetchall()]
+            products = [_serialize_row(columns, row) for row in cursor.fetchall()]
 
         return jsonify({"products": products, "count": len(products)})
     except pyodbc.Error as exc:
@@ -316,5 +371,141 @@ def get_products():
             "detail": str(exc),
         }), 500
 
+
+@app.get("/api/products/<cutno>")
+@app.get("/api/garments/<cutno>")
+def get_products_by_cutno(cutno: str):
+    return _query_cutno_and_print(cutno=cutno, id_print=None)
+
+
+@app.get("/api/products/<cutno>/<id_print>")
+@app.get("/api/garments/<cutno>/<id_print>")
+@app.get("/<cutno>/<id_print>")
+def get_product_by_cutno_and_print(cutno: str, id_print: str):
+    return _query_cutno_and_print(cutno=cutno, id_print=id_print)
+
+
+def _query_cutno_and_print(cutno: str, id_print: str | None):
+    clean_cutno = cutno.strip()
+    clean_id_print = id_print.strip() if id_print else None
+    table_sql = _resolve_target_table()
+    raw_table = _env("DB_TABLE", "SQL_TABLE", default="dbo.v_actual_garment")
+
+    try:
+        with get_connection() as conn:
+            cursor = conn.cursor()
+            columns_in_table = _get_table_columns(cursor, raw_table)
+            lower_map = {col.lower(): col for col in columns_in_table}
+
+            configured_cutno = _env("DB_CUTNO_COL", "SQL_CUTNO_COL", default="")
+            cutno_col = lower_map.get(configured_cutno.lower()) if configured_cutno else None
+            if not cutno_col:
+                for candidate in ("cutno", "cut_no", "cut"):
+                    if candidate in lower_map:
+                        cutno_col = lower_map[candidate]
+                        break
+
+            if not cutno_col:
+                return jsonify({
+                    "ok": False,
+                    "connected": True,
+                    "status": "schema_mismatch",
+                    "cutno": clean_cutno,
+                    "id_print": clean_id_print,
+                    "data": None,
+                    "items": [],
+                    "error": f"No cutno column found in {raw_table}.",
+                }), 500
+
+            where_clauses = [f"LTRIM(RTRIM(CAST({_quote_ident(cutno_col)} AS NVARCHAR(100)))) = ?"]
+            params: list[str] = [clean_cutno]
+
+            if clean_id_print is not None:
+                configured_print = _env("DB_ID_PRINT_COL", "SQL_ID_PRINT_COL", default="")
+                print_cols: list[str] = []
+                if configured_print and configured_print.lower() in lower_map:
+                    print_cols.append(lower_map[configured_print.lower()])
+                else:
+                    for candidate in ("id_print", "print_id", "style", "style_code", "print_type", "color"):
+                        if candidate in lower_map:
+                            print_cols.append(lower_map[candidate])
+
+                if not print_cols:
+                    return jsonify({
+                        "ok": False,
+                        "connected": True,
+                        "status": "schema_mismatch",
+                        "cutno": clean_cutno,
+                        "id_print": clean_id_print,
+                        "data": None,
+                        "items": [],
+                        "error": f"No id_print/style column found in {raw_table}.",
+                    }), 500
+
+                or_parts = [
+                    f"LOWER(LTRIM(RTRIM(CAST({_quote_ident(col)} AS NVARCHAR(100))))) = LOWER(?)"
+                    for col in print_cols
+                ]
+                where_clauses.append("(" + " OR ".join(or_parts) + ")")
+                params.extend([clean_id_print] * len(print_cols))
+
+            sql = f"SELECT TOP 100 * FROM {table_sql} WHERE {' AND '.join(where_clauses)}"
+            cursor.execute(sql, params)
+            columns = [col[0] for col in cursor.description]
+            items = [_serialize_row(columns, row) for row in cursor.fetchall()]
+
+        if not items:
+            return jsonify({
+                "ok": True,
+                "connected": True,
+                "status": "not_found",
+                "cutno": clean_cutno,
+                "id_print": clean_id_print,
+                "count": 0,
+                "data": None,
+                "items": [],
+                "message": "No matching records found in SQL Server.",
+            }), 404
+
+        return jsonify({
+            "ok": True,
+            "connected": True,
+            "status": "ok",
+            "cutno": clean_cutno,
+            "id_print": clean_id_print,
+            "count": len(items),
+            "data": items[0],
+            "items": items,
+        })
+    except pyodbc.Error as exc:
+        code = exc.args[0] if exc.args else "ODBC_ERROR"
+        return jsonify({
+            "ok": True,
+            "connected": False,
+            "status": "local_network_unavailable",
+            "cutno": clean_cutno,
+            "id_print": clean_id_print,
+            "count": 0,
+            "data": None,
+            "items": [],
+            "code": str(code),
+            "detail": str(exc),
+            "message": "Local network SQL Server is not reachable yet.",
+        }), 503
+    except Exception as exc:
+        return jsonify({
+            "ok": False,
+            "connected": False,
+            "status": "error",
+            "cutno": clean_cutno,
+            "id_print": clean_id_print,
+            "count": 0,
+            "data": None,
+            "items": [],
+            "detail": str(exc),
+            "message": "Unable to fetch product data from SQL Server.",
+        }), 500
+
+
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=True)
+    app.run(host=_env("API_HOST", default="127.0.0.1"), port=int(_env("API_PORT", "PORT", default="5000")), debug=True)
