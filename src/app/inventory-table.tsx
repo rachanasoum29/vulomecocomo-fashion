@@ -83,9 +83,18 @@ function formatPrice(product: Product): string {
 
 function ProductCard({ product }: { product: Product }) {
   const [selectedImage, setSelectedImage] = useState(product.image);
-  const image = product.images.includes(selectedImage)
+  const selectedImageIndex = product.images.indexOf(selectedImage);
+  const image = selectedImageIndex >= 0
     ? selectedImage
     : product.images[0] || product.image;
+
+  function showAdjacentImage(direction: -1 | 1) {
+    if (product.images.length < 2) return;
+    const currentIndex = selectedImageIndex >= 0 ? selectedImageIndex : 0;
+    const nextIndex =
+      (currentIndex + direction + product.images.length) % product.images.length;
+    setSelectedImage(product.images[nextIndex]);
+  }
 
   return (
     <article
@@ -97,17 +106,38 @@ function ProductCard({ product }: { product: Product }) {
           <img
             src={image}
             alt={`${product.style} ${product.color}`.trim()}
+            loading="lazy"
             className="h-full w-full object-contain"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-slate-400">
-            Photo unavailable
+            {product.photoPriceStatus === "loading" ? "Loading photos..." : "Photo unavailable"}
           </div>
         )}
         {image && (
           <span className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-800 shadow-sm">
-            Cover
+            {selectedImageIndex <= 0 ? "Cover" : `Photo ${selectedImageIndex + 1}`}
           </span>
+        )}
+        {product.images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => showAdjacentImage(-1)}
+              aria-label="Previous product photo"
+              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-sm transition-colors hover:bg-white"
+            >
+              <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => showAdjacentImage(1)}
+              aria-label="Next product photo"
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-sm transition-colors hover:bg-white"
+            >
+              <span aria-hidden="true" className="text-2xl leading-none">›</span>
+            </button>
+          </>
         )}
         <span
           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white ${
@@ -125,41 +155,39 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       {product.images.length > 1 && (
-        <details open className="border-t border-slate-100">
-          <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-slate-700">
-            Photos ({product.images.length})
-          </summary>
-          <div role="group" aria-label="Additional product photos" className="flex gap-2 overflow-x-auto px-3 pb-3">
-            {product.images.map((imageUrl, imageIndex) => {
-              const filename = imageUrl.split("/").pop()?.split(".")[0] ?? `Photo ${imageIndex + 1}`;
-              const label = imageIndex === 0 ? "Cover" : `Photo ${imageIndex + 1}`;
-              return (
-                <button
-                  key={imageUrl}
-                  type="button"
-                  onClick={() => setSelectedImage(imageUrl)}
-                  onMouseEnter={() => setSelectedImage(imageUrl)}
-                  onFocus={() => setSelectedImage(imageUrl)}
-                  aria-label={`Show ${label.toLowerCase()} ${filename}`}
-                  aria-pressed={image === imageUrl}
-                  className={`w-20 shrink-0 overflow-hidden rounded-md border bg-slate-50 ${
-                    image === imageUrl ? "border-slate-900" : "border-slate-200"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={imageUrl}
-                    alt=""
-                    className="h-16 w-full object-contain"
-                  />
-                  <span className="block truncate px-1 pb-1 text-[10px] text-slate-600">
-                    {filename}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </details>
+        <div
+          role="group"
+          aria-label="Product photos"
+          className="flex gap-2 overflow-x-auto border-t border-slate-100 px-3 py-3"
+        >
+          {product.images.map((imageUrl, imageIndex) => {
+            const filename = imageUrl.split("/").pop()?.split(".")[0] ?? `Photo ${imageIndex + 1}`;
+            const label = imageIndex === 0 ? "Cover" : `Photo ${imageIndex + 1}`;
+            return (
+              <button
+                key={imageUrl}
+                type="button"
+                onClick={() => setSelectedImage(imageUrl)}
+                aria-label={`Show ${label.toLowerCase()} ${filename}`}
+                aria-pressed={image === imageUrl}
+                className={`w-20 shrink-0 overflow-hidden rounded-md border bg-slate-50 ${
+                  image === imageUrl ? "border-slate-900" : "border-slate-200"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imageUrl}
+                  alt=""
+                  loading="lazy"
+                  className="h-16 w-full object-contain"
+                />
+                <span className="block truncate px-1 pb-1 text-[10px] text-slate-600">
+                  {filename}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       )}
 
       <div className="space-y-2 p-4">
