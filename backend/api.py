@@ -8,7 +8,7 @@ import os
 import re
 import threading
 import time
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 from functools import lru_cache
 from io import BytesIO
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -49,6 +49,7 @@ SELECT
     ) AS printno,
     SUM(total_balance) AS total_balance,
     SUM(total_balance_amt) AS total_balance_amt,
+    SUM(total_balance_amt) / NULLIF(SUM(total_balance), 0) AS unit_price,
     '\\filedisk\egs\ACTUALP\' + RTRIM(style) + '_' + RTRIM(color) + '.jpg' AS img
 FROM v_actual_garment WITH (NOLOCK)
 GROUP BY
@@ -240,17 +241,6 @@ def _get_product_image_bytes(token: str) -> bytes | None:
     return None
 
 
-def _derive_unit_price(total_amount: object, total_balance: object) -> Decimal | None:
-    if total_amount is None or total_balance is None:
-        return None
-
-    amount = Decimal(str(total_amount))
-    balance = Decimal(str(total_balance))
-    if balance == 0:
-        return None
-    return (amount / balance).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-
-
 def fetch_products() -> tuple[list[dict[str, object]], list[tuple[object, object]]]:
     connection_started = time.perf_counter()
     with pyodbc.connect(connection_string(), timeout=15) as connection:
@@ -279,10 +269,6 @@ def fetch_products() -> tuple[list[dict[str, object]], list[tuple[object, object
             photo_key = product_images[0][0].casefold() if product_images else ""
             product["img"] = image_urls[0] if image_urls else ""
             product["images"] = image_urls
-            product["unit_price"] = _derive_unit_price(
-                product.get("total_balance_amt"),
-                product.get("total_balance"),
-            )
             product["photo_price_key"] = photo_key
             product["photo_price"] = None
             product["photo_price_status"] = "pending" if product_images else "unavailable"
