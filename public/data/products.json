@@ -1,0 +1,161 @@
+{
+  "data": [
+    {
+      "Image": "",
+      "ID": "00-0000-1571808",
+      "Style": "3DY5B7593094C / 105168",
+      "color": "NAVY-DENMIVO",
+      "Price": 5.3
+    },
+    {
+      "Image": "/images/105185-1.webp",
+      "images": [
+        "/images/105185-1.webp",
+        "/images/105185-2.webp",
+        "/images/105185-3.webp",
+        "/images/105185-4.webp",
+        "/images/7A02.webp"
+      ],
+      "ID": "00-0000-1553312",
+      "Style": "6DY7A0293094C / 105185",
+      "color": "WHTASP-COFEB",
+      "Price": 5.75
+    },
+    {
+      "Image": "/images/105196-1.webp",
+      "images": [
+        "/images/105196-1.webp",
+        "/images/105196-2.webp",
+        "/images/105196-3.webp",
+        "/images/105196-4.webp",
+        "/images/00Y6.webp"
+      ],
+      "ID": "00-0000-1515889",
+      "Style": "3DY00Y693094C / 105196",
+      "color": "BLACK-BONE",
+      "Price": 5.3
+    },
+    {
+      "Image": "/images/105242-1.webp",
+      "images": [
+        "/images/105242-1.webp",
+        "/images/105242-2.webp",
+        "/images/105242-3.webp",
+        "/images/105242-4.webp"
+      ],
+      "ID": "00-0000-1553501",
+      "Style": "3DY7A0593094C / 105242",
+      "color": "BLACK-TNGRED",
+      "Price": 5.3
+    },
+    {
+      "Image": "/images/105304-1.webp",
+      "images": [
+        "/images/105304-1.webp",
+        "/images/105304-2.webp",
+        "/images/105304-3.webp",
+        "/images/105304-4.webp",
+        "/images/0B22.webp"
+      ],
+      "ID": "00-0000-1565466",
+      "Style": "6DY0B2293094C / 105304",
+      "color": "BLACK-BRNIVO",
+      "Price": 5.75
+    },
+    {
+      "Image": "\\\\filedisk\\egs\\ACTUALP\\3DY37Z693032S_BLACK-TANBRN.jpg",
+      "ID": "00-0000-1537596",
+      "Style": "3DY37Z693032S / 105401",
+      "color": "BLACK-TANBRN",
+      "Price": 5.2
+    },
+    {
+      "Image": "/images/105883-1.webp",
+      "images": [
+        "/images/105883-1.webp",
+        "/images/105883-2.webp",
+        "/images/105883-3.webp",
+        "/images/105883-4.webp"
+      ],
+      "ID": "00-0000-1571819",
+      "Style": "3AJC9B3193893B / 105883",
+      "color": "BLK-PCHBIVOR",
+      "Price": 8.6
+    },
+    {
+      "Image": "\\\\filedisk\\egs\\ACTUALP\\6AJC9B3193893B_BLK-PCHBIVOR.jpg",
+      "ID": "00-0000-1571819",
+      "Style": "6AJC9B3193893B / 105894",
+      "color": "BLK-PCHBIVOR",
+      "Price": 9.1
+    },
+    {
+      "Image": "\\\\filedisk\\egs\\ACTUALP\\9AJC9B3193893B_BLK-PCHBIVOR.jpg",
+      "ID": "00-0000-1571819",
+      "Style": "9AJC9B3193893B / 105905",
+      "color": "BLK-PCHBIVOR",
+      "Price": 8.5
+    },
+    {
+      "Image": "/images/105970-1.webp",
+      "images": [
+        "/images/105970-1.webp",
+        "/images/105970-2.webp",
+        "/images/105970-3.webp",
+        "/images/105970-4.webp",
+        "/images/5B80.webp"
+      ],
+      "ID": "00-0000-1571808",
+      "Style": "9DY5B8093094C / 105970",
+      "color": "CREAM-MNKALM",
+      "Price": 5.35
+    },
+    {
+      "Image": "/images/106648-1.webp",
+      "images": [
+        "/images/106648-1.webp",
+        "/images/106648-2.webp",
+        "/images/106648-3.webp",
+        "/images/106648-4.webp"
+      ],
+      "ID": "00-0000-1548388",
+      "Style": "6D0P5A1091111E / 106648",
+      "color": "HERTIABLU-WH",
+      "Price": 6.95
+    },
+    {
+      "Image": "/images/107331-1.webp",
+      "images": [
+        "/images/107331-1.webp",
+        "/images/107331-2.webp",
+        "/images/107331-3.webp",
+        "/images/107331-4.webp"
+      ],
+      "ID": "00-0000-1553312",
+      "Style": "6DY7A0294656 / 107331",
+      "color": "WHTASP-COFEB",
+      "Price": 5.3
+    },
+    {
+      "Image": "\\\\filedisk\\egs\\ACTUALP\\6MES63Y495106G_NAVY-PLMRUS.jpg",
+      "ID": "00-0000-1559529",
+      "Style": "6MES63Y495106G / 107572",
+      "color": "NAVY-PLMRUS",
+      "Price": 5.6
+    },
+    {
+      "Image": "/images/107819-1.webp",
+      "images": [
+        "/images/107819-1.webp",
+        "/images/107819-2.webp",
+        "/images/107819-3.webp",
+        "/images/107819-4.webp",
+        "/images/107819-5.webp"
+      ],
+      "ID": "00-0000-1565466",
+      "Style": "3DY0B2093457A / 107819",
+      "color": "BLK-SIERALMN",
+      "Price": 5.4
+    }
+  ]
+}
