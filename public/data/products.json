@@ -173,6 +173,15 @@
       "Style": "3DY0B2093457A / 107819",
       "color": "BLK-SIERALMN",
       "Price": 5.4
+    },
+    {
+      "name": "Noir & Espresso Everyday Tunic",
+      "Image": "\\\\filedisk\\egs\\ACTUALP\\6MES009T94993M_BLK-BROWN.jpg",
+      "ID": "00-0000-1528694",
+      "Style": "6MES009T94993M / 107996",
+      "color": "BLK-BROWN",
+      "Price": 7.65,
+      "total_balance": 2
     }
   ]
 }
