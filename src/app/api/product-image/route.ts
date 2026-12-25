@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { getBackendUrl } from "@/lib/backend";
 
 export async function GET(request: Request) {
   await connection();
@@ -10,7 +11,7 @@ export async function GET(request: Request) {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/images/local/${encodeURIComponent(token)}`,
+      getBackendUrl(`/images/local/${encodeURIComponent(token)}`),
       { cache: "no-store" },
     );
     const headers = new Headers();

@@ -30,8 +30,8 @@ load_dotenv(BACKEND_DIR / ".env", override=False)
 IMAGE_ROOT = Path(os.environ.get("IMAGE_ROOT", r"\\filedisk\egs\ACTUALP"))
 CUTNO_SOURCE_IMAGE_ROOT = Path(os.environ.get("CUTNO_SOURCE_IMAGE_ROOT", r"C:\Img"))
 MAX_PRODUCT_IMAGE_BYTES = 50_000
-HOST = os.environ.get("API_HOST", "127.0.0.1")
-PORT = int(os.environ.get("API_PORT", "8000"))
+HOST = os.environ.get("API_HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+PORT = int(os.environ.get("API_PORT") or os.environ.get("PORT") or "8000")
 PRODUCT_QUERY = r"""
 SELECT
     cutno,
@@ -408,6 +408,10 @@ class ApiHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
+        if path in {"/health", "/api/health"}:
+            self.send_json(200, {"status": "ok"})
+            return
+
         if path == "/api/wf10":
             try:
                 self.send_json(200, {"data": get_cached_products()})

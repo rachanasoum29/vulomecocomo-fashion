@@ -9,9 +9,17 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
-from winrt.windows.graphics.imaging import BitmapDecoder
-from winrt.windows.media.ocr import OcrEngine
-from winrt.windows.storage import FileAccessMode, StorageFile
+try:
+    from winrt.windows.graphics.imaging import BitmapDecoder
+    from winrt.windows.media.ocr import OcrEngine
+    from winrt.windows.storage import FileAccessMode, StorageFile
+    _WINRT_OCR_AVAILABLE = True
+except ImportError:
+    BitmapDecoder = None  # type: ignore[assignment]
+    OcrEngine = None  # type: ignore[assignment]
+    FileAccessMode = None  # type: ignore[assignment]
+    StorageFile = None  # type: ignore[assignment]
+    _WINRT_OCR_AVAILABLE = False
 
 CACHE_FILE = Path(__file__).resolve().parent / ".photo-price-cache.json"
 PRICE_PATTERN = re.compile(r"\$\s*(\d{1,4}(?:,\d{3})*(?:\.\d{2})?)")
@@ -150,6 +158,11 @@ def schedule_photo_prices(images: list[tuple[str, Path]]) -> dict[str, dict[str,
                 price = cached.get("price")
                 _statuses[key] = "ready"
                 current[key] = {"price": price, "status": "ready"}
+                continue
+
+            if not _WINRT_OCR_AVAILABLE:
+                _statuses[key] = "unavailable"
+                current[key] = {"price": None, "status": "unavailable"}
                 continue
 
             if key not in _queued:
