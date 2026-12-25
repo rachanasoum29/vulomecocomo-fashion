@@ -2,7 +2,10 @@
   "data": [
     {
       "name": "Denim & Ivory Ikat Tunic",
-      "Image": "",
+      "Image": "/images/5B75.webp",
+      "images": [
+        "/images/5B75.webp"
+      ],
       "ID": "00-0000-1571808",
       "Style": "3DY5B7593094C / 105168",
       "color": "NAVY-DENMIVO",
