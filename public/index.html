@@ -720,7 +720,6 @@
       const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
       const priceMarkup=!Number.isFinite(p.price)?`<p class="mt-1 whitespace-nowrap text-xs">Unit Price unavailable</p>`:promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
         <p class="text-stone-500">Unit Price: ${money(p.price)}</p>
-        <div class="flex items-center justify-between gap-2"><span class="text-stone-500">Discount</span><span class="font-medium">${promotion.discountPercent}%</span></div>
         <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
       </div>`:`<p class="mt-2 flex items-baseline justify-between gap-2 text-[10px]"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>`;
       return `<article class="product-card group cursor-pointer" data-product-id="${p.id}" onclick="openProduct('${p.id}')">
