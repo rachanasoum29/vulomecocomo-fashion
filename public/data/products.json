@@ -1,6 +1,7 @@
 {
   "data": [
     {
+      "name": "Denim & Ivory Ikat Tunic",
       "Image": "",
       "ID": "00-0000-1571808",
       "Style": "3DY5B7593094C / 105168",
@@ -8,6 +9,7 @@
       "Price": 5.3
     },
     {
+      "name": "Espresso & Ivory Floral Tunic",
       "Image": "/images/105185-1.webp",
       "images": [
         "/images/105185-1.webp",
@@ -22,6 +24,7 @@
       "Price": 5.75
     },
     {
+      "name": "Noir & Bone Motif Blouse",
       "Image": "/images/105196-1.webp",
       "images": [
         "/images/105196-1.webp",
@@ -36,6 +39,7 @@
       "Price": 5.3
     },
     {
+      "name": "Crimson & Noir Botanical Top",
       "Image": "/images/105242-1.webp",
       "images": [
         "/images/105242-1.webp",
@@ -49,6 +53,7 @@
       "Price": 5.3
     },
     {
+      "name": "Umber & Ivory Stripe Tunic",
       "Image": "/images/105304-1.webp",
       "images": [
         "/images/105304-1.webp",
@@ -63,6 +68,7 @@
       "Price": 5.75
     },
     {
+      "name": "Warm Tan Everyday Shirt",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\3DY37Z693032S_BLACK-TANBRN.jpg",
       "ID": "00-0000-1537596",
       "Style": "3DY37Z693032S / 105401",
@@ -70,6 +76,7 @@
       "Price": 5.2
     },
     {
+      "name": "Peach & Ivory Woven Blouse",
       "Image": "/images/105883-1.webp",
       "images": [
         "/images/105883-1.webp",
@@ -83,6 +90,7 @@
       "Price": 8.6
     },
     {
+      "name": "Peach & Ivory Relaxed Blouse",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\6AJC9B3193893B_BLK-PCHBIVOR.jpg",
       "ID": "00-0000-1571819",
       "Style": "6AJC9B3193893B / 105894",
@@ -90,6 +98,7 @@
       "Price": 9.1
     },
     {
+      "name": "Petite Peach & Ivory Blouse",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\9AJC9B3193893B_BLK-PCHBIVOR.jpg",
       "ID": "00-0000-1571819",
       "Style": "9AJC9B3193893B / 105905",
@@ -97,6 +106,7 @@
       "Price": 8.5
     },
     {
+      "name": "Petite Cream & Almond Tunic",
       "Image": "/images/105970-1.webp",
       "images": [
         "/images/105970-1.webp",
@@ -111,6 +121,7 @@
       "Price": 5.35
     },
     {
+      "name": "Heritage Blue & White Top",
       "Image": "/images/106648-1.webp",
       "images": [
         "/images/106648-1.webp",
@@ -124,6 +135,7 @@
       "Price": 6.95
     },
     {
+      "name": "Coffee Bean Print Easy-Fit Top",
       "Image": "/images/107331-1.webp",
       "images": [
         "/images/107331-1.webp",
@@ -137,6 +149,7 @@
       "Price": 5.3
     },
     {
+      "name": "Navy & Plum Rust Tunic",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\6MES63Y495106G_NAVY-PLMRUS.jpg",
       "ID": "00-0000-1559529",
       "Style": "6MES63Y495106G / 107572",
@@ -144,6 +157,7 @@
       "Price": 5.6
     },
     {
+      "name": "Sierra & Almond Ikat Tunic",
       "Image": "/images/107819-1.webp",
       "images": [
         "/images/107819-1.webp",
