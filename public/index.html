@@ -984,8 +984,7 @@
       scheduleProductGalleryAdvance();
     }
     function productOrderTotal(p){
-      const subtotal=cartTotal()+getProductSalePrice(p)*quantity;
-      return subtotal+(subtotal>=250?0:12);
+      return calculateCartSummary(p,quantity).total;
     }
     function renderCardBrandMarks(){
       return `<span class="flex items-center gap-2" aria-label="Visa and Mastercard">
@@ -1077,12 +1076,12 @@
       if(!["bank","card","cod"].includes(method)||(method==="bank"&&!bank)){showToast("Please choose a payment method.");return}
       const product=currentProduct,key=`${product.id}-${selectedSize}`,existing=cart.find(item=>item.id===product.id&&item.size===selectedSize);
       if(existing)existing.quantity+=quantity;else cart.push({key,id:product.id,size:selectedSize,quantity});
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12;
+      const summary=calculateCartSummary();
       checkoutPaymentIntent={
         method,
         paymentLabel:method==="cod"?"Cash on Delivery (COD)":method==="card"?`Credit / Debit Card (•••• ${cardLastFour})`:`${bank.name} (KHQR)`,
         paymentComplete:method!=="cod",
-        total:subtotal+shippingFee
+        total:summary.total
       };
       persist();
       renderBag();
@@ -1134,12 +1133,37 @@
     function changeCart(key,amount){const item=cart.find(x=>x.key===key);if(!item)return;checkoutPaymentIntent=null;item.quantity+=amount;if(item.quantity<1)cart=cart.filter(x=>x.key!==key);persist();renderBag()}
     function removeCart(key){checkoutPaymentIntent=null;cart=cart.filter(x=>x.key!==key);persist();renderBag()}
     function cartHasUnpricedItems(){return cart.some(item=>{const product=products.find(p=>p.id===item.id);return !product||!Number.isFinite(product.price)})}
-    function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product&&Number.isFinite(product.price)?getProductSalePrice(product):0)*item.quantity},0)}
+    const TAX_RATE=0.10,FREE_SHIPPING_THRESHOLD=250,STANDARD_SHIPPING_FEE=12;
+    function roundCurrency(value){return Math.round((value+Number.EPSILON)*100)/100}
+    function calculateCartSummary(extraProduct=null,extraQuantity=0){
+      let originalSubtotal=0,netSubtotal=0;
+      cart.forEach(item=>{
+        const product=products.find(p=>p.id===item.id);
+        if(!product||!Number.isFinite(product.price))return;
+        originalSubtotal+=product.price*item.quantity;
+        netSubtotal+=getProductSalePrice(product)*item.quantity;
+      });
+      if(extraProduct&&Number.isFinite(extraProduct.price)&&extraQuantity>0){
+        originalSubtotal+=extraProduct.price*extraQuantity;
+        netSubtotal+=getProductSalePrice(extraProduct)*extraQuantity;
+      }
+      originalSubtotal=roundCurrency(originalSubtotal);
+      netSubtotal=roundCurrency(netSubtotal);
+      const discount=roundCurrency(Math.max(0,originalSubtotal-netSubtotal));
+      const shippingFee=netSubtotal>=FREE_SHIPPING_THRESHOLD?0:STANDARD_SHIPPING_FEE;
+      const tax=roundCurrency(netSubtotal*TAX_RATE);
+      const total=roundCurrency(netSubtotal+shippingFee+tax);
+      return {originalSubtotal,discount,netSubtotal,shippingFee,tax,taxPercent:Math.round(TAX_RATE*100),total};
+    }
+    function renderSummaryBreakdown({originalSubtotal,discount,shippingFee,tax,taxPercent},freeShippingLabel="Free"){
+      return `<div class="flex justify-between"><span>Subtotal</span><span>${money(originalSubtotal)}</span></div><div class="flex justify-between ${discount>0?"text-[#8c625b] font-medium":"text-stone-500"}"><span>VIP</span><span>${discount>0?`-${money(discount)}`:money(0)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?freeShippingLabel:money(shippingFee)}</span></div><div class="flex justify-between text-stone-500"><span>Tax (${taxPercent}%)</span><span>${money(tax)}</span></div>`;
+    }
+    function cartTotal(){return calculateCartSummary().netSubtotal}
     function renderBag(){
-      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),summary=calculateCartSummary(),remaining=Math.max(0,FREE_SHIPPING_THRESHOLD-summary.netSubtotal);
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
-      document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for Unit Price before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
-      document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs"><div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
+      document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for Unit Price before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,summary.netSubtotal/FREE_SHIPPING_THRESHOLD*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
+      document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs">${renderSummaryBreakdown(summary,"Complimentary")}<div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(summary.total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
     }
     function checkout(){
       if(!cart.length)return;
@@ -1215,7 +1239,7 @@
       const container=document.getElementById("checkoutView");
       if(!container)return;
       if(lastOrder){renderOrderConfirmation();return}
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const summary=calculateCartSummary();
       const values=draft||{name:currentUser?.name||"",phone:"",email:currentUser?.email||"",address:"",cardNumber:"",cardExpiry:"",cardCvv:"",cardName:""};
       const field=(id,label,type,auto,value,placeholder,wide)=>`<div class="${wide?"sm:col-span-2":""}"><label for="${id}">${label}</label><input id="${id}" type="${type}" required autocomplete="${auto}" value="${escapeHtml(value)}" placeholder="${placeholder}"></div>`;
       container.innerHTML=`<div class="mx-auto max-w-[1100px] px-4 py-8 md:px-10 md:py-12">
@@ -1235,7 +1259,7 @@
             </section>
             <section class="co-card" aria-labelledby="paymentHeading">
               <h2 id="paymentHeading"><i>2</i>Payment</h2>
-              ${renderCheckoutPayment(values,total)}
+              ${renderCheckoutPayment(values,summary.total)}
             </section>
           </div>
           <aside class="co-card co-summary" aria-label="Order summary">
@@ -1243,10 +1267,9 @@
             <div class="co-items divide-y divide-black/10">
               ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex min-w-0 flex-1 justify-between gap-2 text-sm"><div><p class="text-ink">${p.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div>${renderLineItemPrice(p,item.quantity)}</div></div>`}).join("")}
             </div>
-            <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
-              <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
-              <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${shippingFee===0?"Free":money(shippingFee)}</span></div>
-              <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>Total</span><span>${money(total)}</span></div>
+            <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm text-stone-600">
+              ${renderSummaryBreakdown(summary,"Free")}
+              <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>Total</span><span>${money(summary.total)}</span></div>
             </div>
             <button type="button" id="placeOrderButton" onclick="confirmOrder(checkoutPaymentIntent?'intent':checkoutMethod)" class="co-place">${(checkoutPaymentIntent?.method||checkoutMethod)==="cod"?"Place order (pay on delivery)":"Place order"}</button>
           </aside>
@@ -1292,14 +1315,18 @@
           return;
         }
       }
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const summary=calculateCartSummary();
       const orderItems=cart.map(item=>{const p=products.find(x=>x.id===item.id);return {name:p.name,size:item.size,quantity:item.quantity,price:getProductSalePrice(p),image:image(p,0,200)}});
       lastOrder={
         orderNumber:`VC-${Math.floor(100000+Math.random()*900000)}`,
         items:orderItems,
-        subtotal,
-        shippingFee,
-        total,
+        originalSubtotal:summary.originalSubtotal,
+        discount:summary.discount,
+        subtotal:summary.netSubtotal,
+        shippingFee:summary.shippingFee,
+        tax:summary.tax,
+        taxPercent:summary.taxPercent,
+        total:summary.total,
         paymentLabel:isIntentCompletion?intent.paymentLabel:bank?`${bank.name} (KHQR)`:method==="cod"?"Cash on Delivery (COD)":`Credit / Debit Card (•••• ${draft.cardNumber.replace(/\D/g,"").slice(-4)||"Card"})`,
         paymentDueAtDelivery:isIntentCompletion?!intent.paymentComplete:method==="cod",
         shipping:{name:draft.name,phone:draft.phone,email:draft.email,address:draft.address}
@@ -1329,9 +1356,8 @@
           <div class="divide-y divide-black/10">
             ${lastOrder.items.map(item=>`<div class="flex items-center gap-4 py-3.5"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${item.image}" alt="${item.name}"><div class="flex min-w-0 flex-1 justify-between gap-3 text-sm"><div><p class="text-ink">${item.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div><span class="whitespace-nowrap">${money(item.price*item.quantity)}</span></div></div>`).join("")}
           </div>
-          <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
-            <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(lastOrder.subtotal)}</span></div>
-            <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${lastOrder.shippingFee===0?"Free":money(lastOrder.shippingFee)}</span></div>
+          <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm text-stone-600">
+            ${renderSummaryBreakdown(lastOrder,"Free")}
             <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>${lastOrder.paymentDueAtDelivery?"Pay on delivery":"Total paid"}</span><span>${money(lastOrder.total)}</span></div>
           </div>
           <button type="button" onclick="lastOrder=null;showShop()" class="co-place">Continue shopping</button>
