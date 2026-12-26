@@ -472,7 +472,7 @@
     const filterGroups=[
       {key:"division",label:"DIVISION",options:[{value:"Missy",label:"Missy"},{value:"Plus",label:"Plus"},{value:"Petite",label:"Petite"}]},
       {key:"category",label:"CATEGORY",options:[{value:"Dresses",label:"Dresses"},{value:"Shirts",label:"Shirts"},{value:"Skirts",label:"Skirts"},{value:"Top",label:"Top"}]},
-      {key:"price",label:"PRICE",options:[{value:"under20$",label:"Under 20"},{value:"5to100",label:"$20 - $30"},{value:"200plus",label:"$30+"}]},
+      {key:"price",label:"PRICE",options:[{value:"under$20",label:"Under $20"},{value:"20to30",label:"$20 - $30"},{value:"30plus",label:"$30+"}]},
       {key:"fabric",label:"FABRIC",options:[{value:"Cotton",label:"Cotton"},{value:"Linen",label:"Linen"},{value:"Silk",label:"Silk"},{value:"Knit",label:"Knit"},{value:"Wool",label:"Wool"},{value:"Denim",label:"Denim"}]},
       {key:"print", label:"PRINT", options:[{value:"solid", label:"Solid"},{value:"striped", label:"Striped"},{value:"floral", label:"Floral"}]}
     ];
@@ -671,7 +671,7 @@
     function matchesPriceFilter(price,selectedPrices){
       if(!selectedPrices.length)return true;
       if(!Number.isFinite(price))return false;
-      return selectedPrices.some(range=>(range==="under50"&&price<50)||(range==="50to100"&&price>=50&&price<100)||(range==="100to200"&&price>=100&&price<200)||(range==="200plus"&&price>=200));
+      return selectedPrices.some(range=>(range==="under20"&&price<20)||(range==="20to30"&&price>=20&&price<30)||(range==="30plus"&&price>=30));
     }
     function persist(){try{localStorage.setItem("atelier-vera-cart",JSON.stringify(cart));localStorage.setItem("atelier-vera-wishlist",JSON.stringify(wishlist))}catch(error){console.warn("Could not save your bag or wishlist.",error);showToast("Your browser could not save this change.")}}
     function showToast(message){const node=document.getElementById("toast");node.textContent=message;node.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>node.classList.remove("show"),2600)}
@@ -1412,7 +1412,8 @@
         const safeImagePath=rawImagePath.startsWith("\\\\")?"":escapeHtml(rawImagePath);
         const productImages=imageUrls.length?imageUrls:safeImagePath?[safeImagePath]:[];
         const lowerStyle=style.toLowerCase();
-        const category=["Dresses","Shirts","Skirts"].find(value=>lowerStyle.includes(value.slice(0,-1).toLowerCase()))||"Products";
+        const searchName=`${lowerStyle} ${productName.toLowerCase()}`;
+        const category=/dress/.test(searchName)?"Dresses":/skirt/.test(searchName)?"Skirts":/\bshirt/.test(searchName)?"Shirts":"Top";
         const division=divisionByCutnoPrefix[styleCode.charAt(0)]||"";
         return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,printno,name:productName,category,division,divisions:division?[division]:[],fabric:[],price,colors:color?[[color,"#99958a"]]:[],images:productImages,tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
       }).filter(product=>!HIDDEN_PRODUCTS.includes(product.id));
