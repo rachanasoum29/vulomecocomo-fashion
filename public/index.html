@@ -459,6 +459,12 @@
     discountPercent: 30,
     description: "Find your next favorite look with this special offer on our selected dress.",
     conditions: "Valid for the selected product only."
+  },
+  {
+    productId: "105304",
+    discountPercent: 30,
+    description: "Enjoy a special price on this tunic while the offer is available.",
+    conditions: "Valid for the selected product only."
   }
 ];
 
@@ -706,7 +712,7 @@
       const description=typeof promotion.description==="string"&&promotion.description.trim()?promotion.description:"Enjoy a special price on this piece.";
       return `<div class="mt-4">
         <p class="text-sm">Unit Price: <span class="font-medium text-red-700">${money(product.price)}</span></p>
-        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-3xl font-bold text-[#8c625b]">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-3xl font-bold text-red-700">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
         <p class="mt-1.5 text-xs font-medium text-[#8c625b]">You save ${money(getProductSavings(product))}</p>
         <p class="mt-1 text-[10px] text-stone-500"></p>
         <div class="mt-3 border-l-2 border-[#8c625b]/50 bg-[#f2efe8] px-4 py-3">
@@ -719,8 +725,8 @@
     function renderLineItemPrice(product,quantity){
       if(!Number.isFinite(product.price))return `<span class="text-xs">Unit Price unavailable</span>`;
       const salePrice=getProductSalePrice(product)*quantity;
-      if(!getProductPromotion(product))return `<span class="text-xs">${money(salePrice)}</span>`;
-      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s><span class="text-[10px] font-semibold text-red-700">-${getProductPromotion(product).discountPercent}%</span></span>`;
+      if(!getProductPromotion(product))return `<span class="text-xs text-red-700">${money(salePrice)}</span>`;
+      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-red-700">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s><span class="text-[10px] font-semibold text-red-700">-${getProductPromotion(product).discountPercent}%</span></span>`;
     }
     function isSaved(id){return wishlist.includes(id)}
     function productReference(product){const color=product?.colors?.[0]?.[0],style=escapeHtml(product?.styleCode||"—"),cutno=escapeHtml(product?.cutNo||"—");return `Style: ${style} / ${cutno},<br>COLOR: ${color?escapeHtml(color):"—"}` }
@@ -729,7 +735,7 @@
       const salesPrice=getProductSalePrice(p);
       const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
       const priceMarkup=!Number.isFinite(p.price)?`<p class="mt-1 whitespace-nowrap text-xs">Unit Price unavailable</p>`:promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
-        <p class="text-stone-500">Unit Price: ${money(p.price)}</p>
+        <p class="flex items-baseline justify-between gap-2"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>
         <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
       </div>`:`<p class="mt-2 flex items-baseline justify-between gap-2 text-[10px]"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>`;
       return `<article class="product-card group cursor-pointer" data-product-id="${p.id}" onclick="openProduct('${p.id}')">
