@@ -438,6 +438,7 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
+    const VAT_PERCENT=7;
     let products = [];
     const staticPromotions=[
   {
@@ -666,6 +667,13 @@
     }
     function persist(){try{localStorage.setItem("atelier-vera-cart",JSON.stringify(cart));localStorage.setItem("atelier-vera-wishlist",JSON.stringify(wishlist))}catch(error){console.warn("Could not save your bag or wishlist.",error);showToast("Your browser could not save this change.")}}
     function showToast(message){const node=document.getElementById("toast");node.textContent=message;node.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>node.classList.remove("show"),2600)}
+    function renderVatBreakdown(subtotal,original=subtotal){
+      const beforeVat=value=>Math.round(value*10000/(100+VAT_PERCENT))/100;
+      const price=beforeVat(original),net=beforeVat(subtotal),discount=Math.round((price-net)*100)/100;
+      const row=(label,value,style="text-stone-500")=>`<div class="flex justify-between ${style}"><span>${label}</span><span>${value}</span></div>`;
+      return (discount>0?row("Discount",`-${money(discount)}`,"font-medium text-red-700"):"")+row(`VAT ${VAT_PERCENT}%`,money(subtotal-net));
+    }
+    function cartOriginalTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product&&Number.isFinite(product.price)?product.price:0)*item.quantity},0)}
     function money(value){return `${value.toFixed(2)}$`}
     function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
     function getProductPromotion(product){return staticPromotions.find(promotion=>promotion.productId===product.id)||null}
@@ -691,7 +699,7 @@
     function renderProductPricing(product){
       if(!Number.isFinite(product.price))return `<p class="mt-4 text-sm">Unit Price unavailable</p>`;
       const promotion=getProductPromotion(product);
-      if(!promotion)return `<p class="mt-4 text-sm">Unit Price: <strong class="text-3xl font-bold text-red-700">${money(product.price)}</strong></p>`;
+      if(!promotion)return `<p class="mt-4 text-sm">Unit Price: <strong class="text-3xl font-bold text-red-700">${money(product.price)}</strong></p><p class="mt-1 text-[10px] text-stone-500"></p>`;
       const conditions=Array.isArray(promotion.conditions)?promotion.conditions.join(" · "):typeof promotion.conditions==="string"?promotion.conditions:"";
       const period=formatPromotionPeriod(promotion);
       const description=typeof promotion.description==="string"&&promotion.description.trim()?promotion.description:"Enjoy a special price on this piece.";
@@ -699,6 +707,7 @@
         <p class="text-sm">Unit Price: <span class="font-medium text-red-700">${money(product.price)}</span></p>
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-3xl font-bold text-[#8c625b]">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
         <p class="mt-1.5 text-xs font-medium text-[#8c625b]">You save ${money(getProductSavings(product))}</p>
+        <p class="mt-1 text-[10px] text-stone-500"></p>
         <div class="mt-3 border-l-2 border-[#8c625b]/50 bg-[#f2efe8] px-4 py-3">
           <p class="text-xs leading-5 text-stone-600">${escapeHtml(description)}</p>
           ${period?`<p class="mt-1.5 text-[10px] text-stone-500">Promotion period: ${escapeHtml(period)}</p>`:""}
@@ -710,7 +719,7 @@
       if(!Number.isFinite(product.price))return `<span class="text-xs">Unit Price unavailable</span>`;
       const salePrice=getProductSalePrice(product)*quantity;
       if(!getProductPromotion(product))return `<span class="text-xs">${money(salePrice)}</span>`;
-      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s></span>`;
+      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s><span class="text-[10px] font-semibold text-red-700">-${getProductPromotion(product).discountPercent}%</span></span>`;
     }
     function isSaved(id){return wishlist.includes(id)}
     function productReference(product){const color=product?.colors?.[0]?.[0],style=escapeHtml(product?.styleCode||"—"),cutno=escapeHtml(product?.cutNo||"—");return `Style: ${style} / ${cutno},<br>COLOR: ${color?escapeHtml(color):"—"}` }
@@ -724,7 +733,7 @@
       </div>`:`<p class="mt-2 flex items-baseline justify-between gap-2 text-[10px]"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>`;
       return `<article class="product-card group cursor-pointer" data-product-id="${p.id}" onclick="openProduct('${p.id}')">
         <div class="product-image">${badgeText?`<span class="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#24231f] px-3 py-1.5 text-[9px] font-semibold text-white">${badgeText}</span>`:""}<img src="${image(p)}" alt="${p.name}" loading="lazy"></div><div class="quick-add-panel text-ink" onclick="event.stopPropagation()"><div class="size-options">${["XS","S","M","L","XL"].map(size=>`<button type="button" class="card-size-option" data-size="${size}" aria-label="Select size ${size}" aria-pressed="false" onclick="selectCardSize(this)">${size}</button>`).join("")}</div><button type="button" class="primary-button mt-2 w-full px-3 py-2 text-[9px] uppercase tracking-[.15em]" onclick="addCardToBag('${p.id}',this.closest('.quick-add-panel').dataset.selectedSize)">Add to bag</button></div>
-        <div class="flex items-start justify-between gap-2 pt-4"><div class="min-w-0 flex-1"><h3 class="text-[12px] md:text-[13px] font-medium text-ink">${p.name}</h3><p class="mt-1 text-[10px] leading-4 text-stone-500">${productReference(p)}</p><p class="mt-1 text-[10px] text-stone-500">ID : ${p.printno||"—"}</p>${priceMarkup}</div><button class="heart-button ${isSaved(p.id)?"saved":""} shrink-0" aria-label="${isSaved(p.id)?"Remove from":"Add to"} wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button></div>
+        <div class="flex items-start justify-between gap-2 pt-4"><div class="min-w-0 flex-1"><h3 class="text-[12px] md:text-[13px] font-medium text-ink">${p.name}</h3><p class="mt-1 text-[10px] leading-4 text-stone-500">${productReference(p)}</p><p class="mt-1 text-[10px] text-stone-500">ID : ${p.printno||"—"}</p>${priceMarkup}${Number.isFinite(p.price)?`<p class="mt-1 text-right text-[10px] text-stone-500"></p>`:""}</div><button class="heart-button ${isSaved(p.id)?"saved":""} shrink-0" aria-label="${isSaved(p.id)?"Remove from":"Add to"} wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></button></div>
       </article>`;
     }
     const revealedCards=new Set();
@@ -947,10 +956,7 @@
       showToast("You have signed out.");
     }
     function buildProductDescription(p){
-      const styleText=p.styleCode?`Style ${escapeHtml(p.styleCode)}`:"This piece";
-      const colorText=p.colors?.[0]?.[0]?` in ${escapeHtml(p.colors[0][0])}`:"";
-      const divisionText=p.division?` (${escapeHtml(p.division)} fit)`:"";
-      return `${styleText}${colorText}${divisionText} is crafted for comfortable everyday wear with a clean, easy-to-style silhouette. Thoughtfully finished for effortless pairing from day to evening.`;
+      return "Crafted for comfortable everyday wear with a clean, easy-to-style silhouette. Thoughtfully finished for effortless pairing from day to evening.";
     }
     function renderDetail(){
       clearProductGalleryTimers();
@@ -1139,7 +1145,7 @@
       const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
       document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for Unit Price before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
-      document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs"><div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
+      document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs">${renderVatBreakdown(subtotal,cartOriginalTotal())}<div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
     }
     function checkout(){
       if(!cart.length)return;
@@ -1244,7 +1250,7 @@
               ${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="flex gap-3.5 py-4"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${image(p,0,200)}" alt="${p.name}"><div class="flex min-w-0 flex-1 justify-between gap-2 text-sm"><div><p class="text-ink">${p.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div>${renderLineItemPrice(p,item.quantity)}</div></div>`}).join("")}
             </div>
             <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
-              <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+              ${renderVatBreakdown(subtotal,cartOriginalTotal())}<div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
               <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${shippingFee===0?"Free":money(shippingFee)}</span></div>
               <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>Total</span><span>${money(total)}</span></div>
             </div>
@@ -1330,7 +1336,7 @@
             ${lastOrder.items.map(item=>`<div class="flex items-center gap-4 py-3.5"><img class="h-20 w-16 shrink-0 rounded-lg object-cover" src="${item.image}" alt="${item.name}"><div class="flex min-w-0 flex-1 justify-between gap-3 text-sm"><div><p class="text-ink">${item.name}</p><p class="mt-1 text-xs text-stone-500">Size ${item.size} · Qty ${item.quantity}</p></div><span class="whitespace-nowrap">${money(item.price*item.quantity)}</span></div></div>`).join("")}
           </div>
           <div class="space-y-2.5 border-t border-black/10 pt-4 text-sm">
-            <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(lastOrder.subtotal)}</span></div>
+            ${renderVatBreakdown(lastOrder.subtotal)}<div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${money(lastOrder.subtotal)}</span></div>
             <div class="flex justify-between text-stone-600"><span>Shipping</span><span>${lastOrder.shippingFee===0?"Free":money(lastOrder.shippingFee)}</span></div>
             <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-semibold text-ink"><span>${lastOrder.paymentDueAtDelivery?"Pay on delivery":"Total paid"}</span><span>${money(lastOrder.total)}</span></div>
           </div>
@@ -1392,7 +1398,7 @@
         const stock=row.total_balance==null?1:Number(row.total_balance);
         const printno=escapeHtml(String(row.printno??row.ID??"").trim()||"—");
         const rawPrice=row.unit_price!=null?row.unit_price:row.Price;
-        const price=rawPrice==null?NaN:Number(rawPrice);
+        const price=rawPrice==null?NaN:Math.round(Number(rawPrice)*(100+VAT_PERCENT)+1e-6)/100;
         if(!Number.isFinite(price)&&rawPrice!=null)console.error(`Invalid SQL unit price returned for product ${cutno}.`);
         const imageUrls=Array.isArray(row.images)?row.images.filter(image=>typeof image==="string").map(image=>escapeHtml(image.trim())).filter(Boolean):[];
         const rawImagePath=String(row.img??row.Image??"").trim();
