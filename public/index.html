@@ -439,6 +439,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     const VAT_PERCENT=7;
+    const HIDDEN_PRODUCTS=["105168"];
     let products = [];
     const staticPromotions=[
   {
@@ -1408,7 +1409,7 @@
         const category=["Dresses","Shirts","Skirts"].find(value=>lowerStyle.includes(value.slice(0,-1).toLowerCase()))||"Products";
         const division=divisionByCutnoPrefix[styleCode.charAt(0)]||"";
         return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,printno,name:productName,category,division,divisions:division?[division]:[],fabric:[],price,colors:color?[[color,"#99958a"]]:[],images:productImages,tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
-      });
+      }).filter(product=>!HIDDEN_PRODUCTS.includes(product.id));
     }
     async function loadDatabaseProducts(){
       const grid=document.getElementById("productGrid");
