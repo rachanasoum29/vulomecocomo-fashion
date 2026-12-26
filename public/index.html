@@ -439,6 +439,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     const VAT_PERCENT=10;
+    const BEST_SELLERS=["105304","105185","105196","105242"];
     const HIDDEN_PRODUCTS=["105168"];
     let products = [];
     const staticPromotions=[
@@ -733,7 +734,7 @@
     function renderProductCard(p){
       const promotion=getProductPromotion(p);
       const salesPrice=getProductSalePrice(p);
-      const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
+      const badgeText=promotion?`-${promotion.discountPercent}% OFF`:BEST_SELLERS.includes(p.id)?"Best Seller":p.tag==="New"?"New In":p.tag;
       const priceMarkup=!Number.isFinite(p.price)?`<p class="mt-1 whitespace-nowrap text-xs">Unit Price unavailable</p>`:promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
         <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
       </div>`:`<p class="mt-2 flex items-baseline justify-between gap-2 text-[10px]"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>`;
@@ -780,7 +781,7 @@
     function renderProducts(){
       const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
       let list=products.filter(p=>
-        (!catalogFilter||(catalogFilter==="bestseller"&&(p.tag||"").toLowerCase()==="bestseller")||(catalogFilter==="in-stock"&&Number(p.total_balance)>0)||(catalogFilter==="out-of-stock"&&Number(p.total_balance)<=0))&&
+        (!catalogFilter||(catalogFilter==="bestseller"&&BEST_SELLERS.includes(p.id))||(catalogFilter==="in-stock"&&Number(p.total_balance)>0)||(catalogFilter==="out-of-stock"&&Number(p.total_balance)<=0))&&
         (!query||`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query))&&
         (!filters.division.length||filters.division.some(d=>p.divisions.includes(d)))&&
         (!filters.category.length||filters.category.includes(p.category))&&
