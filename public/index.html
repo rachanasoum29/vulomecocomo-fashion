@@ -438,7 +438,7 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
-    const VAT_PERCENT=7;
+    const VAT_PERCENT=10;
     const HIDDEN_PRODUCTS=["105168"];
     let products = [];
     const staticPromotions=[
@@ -997,7 +997,7 @@
     }
     function productOrderTotal(p){
       const subtotal=cartTotal()+getProductSalePrice(p)*quantity;
-      return subtotal+(subtotal>=250?0:12);
+      return subtotal+(subtotal>=250?0:1.5);
     }
     function renderCardBrandMarks(){
       return `<span class="flex items-center gap-2" aria-label="Visa and Mastercard">
@@ -1089,7 +1089,7 @@
       if(!["bank","card","cod"].includes(method)||(method==="bank"&&!bank)){showToast("Please choose a payment method.");return}
       const product=currentProduct,key=`${product.id}-${selectedSize}`,existing=cart.find(item=>item.id===product.id&&item.size===selectedSize);
       if(existing)existing.quantity+=quantity;else cart.push({key,id:product.id,size:selectedSize,quantity});
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5;
       checkoutPaymentIntent={
         method,
         paymentLabel:method==="cod"?"Cash on Delivery (COD)":method==="card"?`Credit / Debit Card (•••• ${cardLastFour})`:`${bank.name} (KHQR)`,
@@ -1148,7 +1148,7 @@
     function cartHasUnpricedItems(){return cart.some(item=>{const product=products.find(p=>p.id===item.id);return !product||!Number.isFinite(product.price)})}
     function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product&&Number.isFinite(product.price)?getProductSalePrice(product):0)*item.quantity},0)}
     function renderBag(){
-      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:1.5,total=subtotal+shippingFee;
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
       document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for Unit Price before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
       document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs">${renderVatBreakdown(subtotal,cartOriginalTotal())}<div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
@@ -1227,7 +1227,7 @@
       const container=document.getElementById("checkoutView");
       if(!container)return;
       if(lastOrder){renderOrderConfirmation();return}
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5,total=subtotal+shippingFee;
       const values=draft||{name:currentUser?.name||"",phone:"",email:currentUser?.email||"",address:"",cardNumber:"",cardExpiry:"",cardCvv:"",cardName:""};
       const field=(id,label,type,auto,value,placeholder,wide)=>`<div class="${wide?"sm:col-span-2":""}"><label for="${id}">${label}</label><input id="${id}" type="${type}" required autocomplete="${auto}" value="${escapeHtml(value)}" placeholder="${placeholder}"></div>`;
       container.innerHTML=`<div class="mx-auto max-w-[1100px] px-4 py-8 md:px-10 md:py-12">
@@ -1304,7 +1304,7 @@
           return;
         }
       }
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5,total=subtotal+shippingFee;
       const orderItems=cart.map(item=>{const p=products.find(x=>x.id===item.id);return {name:p.name,size:item.size,quantity:item.quantity,price:getProductSalePrice(p),image:image(p,0,200)}});
       lastOrder={
         orderNumber:`VC-${Math.floor(100000+Math.random()*900000)}`,
