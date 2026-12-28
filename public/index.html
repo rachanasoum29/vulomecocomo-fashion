@@ -392,7 +392,6 @@
             <li><button type="button" onclick="selectDivisionFilter('Plus')">Plus</button></li>
             <li><button type="button" onclick="selectDivisionFilter('Petite')">Petite</button></li>
             <li><button type="button" onclick="selectDivisionFilter('Missy')">Missy</button></li>
-            <li><button type="button" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'})">New Arrivals</button></li>
           </ul>
         </div>
         <div>
@@ -401,14 +400,11 @@
             <li><button type="button" onclick="openSizeGuide()">Size Guide</button></li>
             <li><button type="button" onclick="showToast('Complimentary shipping over $250. Returns within 30 days.')">Shipping &amp; Returns</button></li>
             <li><button type="button" onclick="openAuthView()">Track Order</button></li>
-            <li><button type="button" onclick="showToast('Atelier support: hello@vulomecocomo.com')">Contact Us</button></li>
           </ul>
         </div>
         <div>
           <h3>About Us</h3>
-          <ul>
-            <li><button type="button" onclick="showToast('Our Story: coming soon.')">Our Story</button></li>
-            <li><button type="button" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Our Collections</button></li>
+          <ul>            <li><button type="button" onclick="resetFilters();showShop(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Our Collections</button></li>
             <li><button type="button" onclick="showToast('Privacy Policy: coming soon.')">Privacy Policy</button></li>
             <li><button type="button" onclick="showToast('Terms and Conditions: coming soon.')">Terms &amp; Conditions</button></li>
           </ul>
@@ -458,7 +454,7 @@
   {
     productId: "105242",
     discountPercent: 30,
-    description: "Find your next favorite look with this special offer on our selected dress.",
+    description: "Find your next favorite look with this special offer on our selected top.",
     conditions: "Valid for the selected product only."
   },
   {
@@ -472,7 +468,7 @@
     const filterGroups=[
       {key:"division",label:"DIVISION",options:[{value:"Missy",label:"Missy"},{value:"Plus",label:"Plus"},{value:"Petite",label:"Petite"}]},
       {key:"category",label:"CATEGORY",options:[{value:"Dresses",label:"Dresses"},{value:"Shirts",label:"Shirts"},{value:"Skirts",label:"Skirts"},{value:"Top",label:"Top"}]},
-      {key:"price",label:"PRICE",options:[{value:"under$20",label:"Under $20"},{value:"20to30",label:"$20 - $30"},{value:"30plus",label:"$30+"}]},
+      {key:"price",label:"PRICE",options:[{value:"under20",label:"Under $20"},{value:"20to30",label:"$20 - $30"},{value:"30plus",label:"$30+"}]},
       {key:"fabric",label:"FABRIC",options:[{value:"Cotton",label:"Cotton"},{value:"Linen",label:"Linen"},{value:"Silk",label:"Silk"},{value:"Knit",label:"Knit"},{value:"Wool",label:"Wool"},{value:"Denim",label:"Denim"}]},
       {key:"print", label:"PRINT", options:[{value:"solid", label:"Solid"},{value:"striped", label:"Striped"},{value:"floral", label:"Floral"}]}
     ];
@@ -963,7 +959,23 @@
       showToast("You have signed out.");
     }
     function buildProductDescription(p){
-      return "Crafted for comfortable everyday wear with a clean, easy-to-style silhouette. Thoughtfully finished for effortless pairing from day to evening.";
+      const descriptions={
+        "105168":"A tunic with a denim-blue and ivory ikat pattern. Its blurred stripes give an easy, casual look that pairs well with white or navy bottoms.",
+        "105185":"A floral tunic in rich espresso and ivory tones. A warm, elegant print that works well for the office or a weekend out.",
+        "105196":"A blouse with a classic motif in noir black and bone. The simple two-tone palette is easy to dress up or down.",
+        "105242":"A botanical print top in crimson and noir. A bold choice that adds colour to dark trousers or a simple skirt.",
+        "105304":"A stripe tunic in umber and ivory. Its warm, earthy shades pair easily with cream, black or denim.",
+        "105401":"An everyday shirt in warm tan. A versatile neutral that moves easily from workdays to days off.",
+        "105883":"A woven blouse in soft peach and ivory. A light, fresh colour pairing for daytime plans.",
+        "105894":"A relaxed blouse in peach and ivory. Its easygoing style suits casual days and simple outings.",
+        "105905":"A petite blouse in peach and ivory. A soft, cheerful pairing designed for the petite range.",
+        "105970":"A petite tunic in cream and almond. Gentle neutral tones make it easy to match with almost anything.",
+        "106648":"A top in heritage blue and white. A timeless colour combination that looks crisp with jeans or white trousers.",
+        "107331":"An easy-fit top with a coffee bean print. A comfortable, relaxed piece with warm coffee tones.",
+        "107572":"A tunic in navy, plum and rust. Deep, rich colours that suit evenings and cooler days.",
+        "107819":"An ikat tunic in sierra and almond. Its earthy pattern brings texture and warmth to a simple outfit."
+      };
+      return descriptions[p.id]||`${p.name}. An easy-to-style piece for everyday wear.`;
     }
     function renderDetail(){
       clearProductGalleryTimers();
