@@ -762,10 +762,9 @@
       const nav=document.getElementById("pagination");
       if(total<2){nav.innerHTML="";return}
       const button=(label,page,extra="")=>`<button type="button" onclick="goToPage(${page})" ${extra}>${label}</button>`;
-      const numbers=[];
-      for(let page=1;page<=total;page++){
-        if(page===1||page===total||Math.abs(page-currentPage)<=1)numbers.push(button(page,page,`aria-label="Page ${page}"${page===currentPage?' aria-current="page"':""}`));
-        else if(numbers[numbers.length-1]!=="<span>…</span>")numbers.push("<span>…</span>");
+      const first=Math.max(1,Math.min(currentPage-2,total-4)),numbers=[];
+      for(let page=first;page<=Math.min(total,first+4);page++){
+        numbers.push(button(page,page,`aria-label="Page ${page}"${page===currentPage?' aria-current="page"':""}`));
       }
       nav.innerHTML=button("‹",currentPage-1,`aria-label="Previous page" ${currentPage===1?"disabled":""}`)+numbers.join("")+button("›",currentPage+1,`aria-label="Next page" ${currentPage===total?"disabled":""}`);
     }
