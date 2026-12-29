@@ -438,7 +438,9 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
-    const VAT_PERCENT=7;
+    const VAT_PERCENT=10;
+    const BEST_SELLERS=["105304","105185","105196","105242"];
+    const HIDDEN_PRODUCTS=["105168"];
     let products = [];
     const staticPromotions=[
   {
@@ -456,15 +458,21 @@
   {
     productId: "105242",
     discountPercent: 30,
-    description: "Find your next favorite look with this special offer on our selected dress.",
+    description: "Find your next favorite look with this special offer on our selected top.",
+    conditions: "Valid for the selected product only."
+  },
+  {
+    productId: "105304",
+    discountPercent: 30,
+    description: "Enjoy a special price on this tunic while the offer is available.",
     conditions: "Valid for the selected product only."
   }
 ];
 
     const filterGroups=[
       {key:"division",label:"DIVISION",options:[{value:"Missy",label:"Missy"},{value:"Plus",label:"Plus"},{value:"Petite",label:"Petite"}]},
-      {key:"category",label:"CATEGORY",options:[{value:"Dresses",label:"Dresses"},{value:"Shirts",label:"Shirts"},{value:"Skirts",label:"Skirts"}]},
-      {key:"price",label:"PRICE",options:[{value:"under50",label:"Under $50"},{value:"50to100",label:"$50 - $100"},{value:"100to200",label:"$100 - $200"},{value:"200plus",label:"$200+"}]},
+      {key:"category",label:"CATEGORY",options:[{value:"Dresses",label:"Dresses"},{value:"Shirts",label:"Shirts"},{value:"Skirts",label:"Skirts"},{value:"Top",label:"Top"}]},
+      {key:"price",label:"PRICE",options:[{value:"under20",label:"Under $20"},{value:"20to30",label:"$20 - $30"},{value:"30plus",label:"$30+"}]},
       {key:"fabric",label:"FABRIC",options:[{value:"Cotton",label:"Cotton"},{value:"Linen",label:"Linen"},{value:"Silk",label:"Silk"},{value:"Knit",label:"Knit"},{value:"Wool",label:"Wool"},{value:"Denim",label:"Denim"}]},
       {key:"print", label:"PRINT", options:[{value:"solid", label:"Solid"},{value:"striped", label:"Striped"},{value:"floral", label:"Floral"}]}
     ];
@@ -663,7 +671,7 @@
     function matchesPriceFilter(price,selectedPrices){
       if(!selectedPrices.length)return true;
       if(!Number.isFinite(price))return false;
-      return selectedPrices.some(range=>(range==="under50"&&price<50)||(range==="50to100"&&price>=50&&price<100)||(range==="100to200"&&price>=100&&price<200)||(range==="200plus"&&price>=200));
+      return selectedPrices.some(range=>(range==="under20"&&price<20)||(range==="20to30"&&price>=20&&price<30)||(range==="30plus"&&price>=30));
     }
     function persist(){try{localStorage.setItem("atelier-vera-cart",JSON.stringify(cart));localStorage.setItem("atelier-vera-wishlist",JSON.stringify(wishlist))}catch(error){console.warn("Could not save your bag or wishlist.",error);showToast("Your browser could not save this change.")}}
     function showToast(message){const node=document.getElementById("toast");node.textContent=message;node.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>node.classList.remove("show"),2600)}
@@ -705,7 +713,7 @@
       const description=typeof promotion.description==="string"&&promotion.description.trim()?promotion.description:"Enjoy a special price on this piece.";
       return `<div class="mt-4">
         <p class="text-sm">Unit Price: <span class="font-medium text-red-700">${money(product.price)}</span></p>
-        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-3xl font-bold text-[#8c625b]">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><strong class="text-3xl font-bold text-red-700">${money(getProductSalePrice(product))}</strong><s class="text-sm text-stone-500">${money(product.price)}</s><span class="bg-[#8c625b]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#8c625b]">${promotion.discountPercent}% OFF</span></div>
         <p class="mt-1.5 text-xs font-medium text-[#8c625b]">You save ${money(getProductSavings(product))}</p>
         <p class="mt-1 text-[10px] text-stone-500"></p>
         <div class="mt-3 border-l-2 border-[#8c625b]/50 bg-[#f2efe8] px-4 py-3">
@@ -718,17 +726,16 @@
     function renderLineItemPrice(product,quantity){
       if(!Number.isFinite(product.price))return `<span class="text-xs">Unit Price unavailable</span>`;
       const salePrice=getProductSalePrice(product)*quantity;
-      if(!getProductPromotion(product))return `<span class="text-xs">${money(salePrice)}</span>`;
-      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-[#8c625b]">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s><span class="text-[10px] font-semibold text-red-700">-${getProductPromotion(product).discountPercent}%</span></span>`;
+      if(!getProductPromotion(product))return `<span class="text-xs text-red-700">${money(salePrice)}</span>`;
+      return `<span class="inline-flex flex-col items-end"><span class="text-xs font-medium text-red-700">${money(salePrice)}</span><s class="text-[10px] text-stone-500">${money(product.price*quantity)}</s><span class="text-[10px] font-semibold text-red-700">-${getProductPromotion(product).discountPercent}%</span></span>`;
     }
     function isSaved(id){return wishlist.includes(id)}
     function productReference(product){const color=product?.colors?.[0]?.[0],style=escapeHtml(product?.styleCode||"—"),cutno=escapeHtml(product?.cutNo||"—");return `Style: ${style} / ${cutno},<br>COLOR: ${color?escapeHtml(color):"—"}` }
     function renderProductCard(p){
       const promotion=getProductPromotion(p);
       const salesPrice=getProductSalePrice(p);
-      const badgeText=promotion?`-${promotion.discountPercent}% OFF`:p.tag==="New"?"New In":p.tag;
+      const badgeText=promotion?`-${promotion.discountPercent}% OFF`:BEST_SELLERS.includes(p.id)?"Best Seller":p.tag==="New"?"New In":p.tag;
       const priceMarkup=!Number.isFinite(p.price)?`<p class="mt-1 whitespace-nowrap text-xs">Unit Price unavailable</p>`:promotion?`<div class="mt-2 space-y-1.5 text-[10px]">
-        <p class="text-stone-500">Unit Price: ${money(p.price)}</p>
         <div class="flex items-baseline justify-between gap-2"><span class="font-medium">Sell price</span><span class="flex items-baseline gap-2"><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(salesPrice)}</strong><s class="text-stone-500">${money(p.price)}</s></span></div>
       </div>`:`<p class="mt-2 flex items-baseline justify-between gap-2 text-[10px]"><span class="text-stone-500">Unit Price</span><strong class="text-xl sm:text-2xl font-bold leading-none text-red-700">${money(p.price)}</strong></p>`;
       return `<article class="product-card group cursor-pointer" data-product-id="${p.id}" onclick="openProduct('${p.id}')">
@@ -759,10 +766,9 @@
       const nav=document.getElementById("pagination");
       if(total<2){nav.innerHTML="";return}
       const button=(label,page,extra="")=>`<button type="button" onclick="goToPage(${page})" ${extra}>${label}</button>`;
-      const numbers=[];
-      for(let page=1;page<=total;page++){
-        if(page===1||page===total||Math.abs(page-currentPage)<=1)numbers.push(button(page,page,`aria-label="Page ${page}"${page===currentPage?' aria-current="page"':""}`));
-        else if(numbers[numbers.length-1]!=="<span>…</span>")numbers.push("<span>…</span>");
+      const first=Math.max(1,Math.min(currentPage-2,total-4)),numbers=[];
+      for(let page=first;page<=Math.min(total,first+4);page++){
+        numbers.push(button(page,page,`aria-label="Page ${page}"${page===currentPage?' aria-current="page"':""}`));
       }
       nav.innerHTML=button("‹",currentPage-1,`aria-label="Previous page" ${currentPage===1?"disabled":""}`)+numbers.join("")+button("›",currentPage+1,`aria-label="Next page" ${currentPage===total?"disabled":""}`);
     }
@@ -774,7 +780,7 @@
     function renderProducts(){
       const query=(document.getElementById("searchInput").value||"").trim().toLowerCase();
       let list=products.filter(p=>
-        (!catalogFilter||(catalogFilter==="bestseller"&&(p.tag||"").toLowerCase()==="bestseller")||(catalogFilter==="in-stock"&&Number(p.total_balance)>0)||(catalogFilter==="out-of-stock"&&Number(p.total_balance)<=0))&&
+        (!catalogFilter||(catalogFilter==="bestseller"&&BEST_SELLERS.includes(p.id))||(catalogFilter==="in-stock"&&Number(p.total_balance)>0)||(catalogFilter==="out-of-stock"&&Number(p.total_balance)<=0))&&
         (!query||`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query))&&
         (!filters.division.length||filters.division.some(d=>p.divisions.includes(d)))&&
         (!filters.category.length||filters.category.includes(p.category))&&
@@ -956,7 +962,23 @@
       showToast("You have signed out.");
     }
     function buildProductDescription(p){
-      return "Crafted for comfortable everyday wear with a clean, easy-to-style silhouette. Thoughtfully finished for effortless pairing from day to evening.";
+      const descriptions={
+        "105168":"A tunic with a denim-blue and ivory ikat pattern. Its blurred stripes give an easy, casual look that pairs well with white or navy bottoms.",
+        "105185":"A floral tunic in rich espresso and ivory tones. A warm, elegant print that works well for the office or a weekend out.",
+        "105196":"A blouse with a classic motif in noir black and bone. The simple two-tone palette is easy to dress up or down.",
+        "105242":"A botanical print top in crimson and noir. A bold choice that adds colour to dark trousers or a simple skirt.",
+        "105304":"A stripe tunic in umber and ivory. Its warm, earthy shades pair easily with cream, black or denim.",
+        "105401":"An everyday shirt in warm tan. A versatile neutral that moves easily from workdays to days off.",
+        "105883":"A woven blouse in soft peach and ivory. A light, fresh colour pairing for daytime plans.",
+        "105894":"A relaxed blouse in peach and ivory. Its easygoing style suits casual days and simple outings.",
+        "105905":"A petite blouse in peach and ivory. A soft, cheerful pairing designed for the petite range.",
+        "105970":"A petite tunic in cream and almond. Gentle neutral tones make it easy to match with almost anything.",
+        "106648":"A top in heritage blue and white. A timeless colour combination that looks crisp with jeans or white trousers.",
+        "107331":"An easy-fit top with a coffee bean print. A comfortable, relaxed piece with warm coffee tones.",
+        "107572":"A tunic in navy, plum and rust. Deep, rich colours that suit evenings and cooler days.",
+        "107819":"An ikat tunic in sierra and almond. Its earthy pattern brings texture and warmth to a simple outfit."
+      };
+      return descriptions[p.id]||`${p.name}. An easy-to-style piece for everyday wear.`;
     }
     function renderDetail(){
       clearProductGalleryTimers();
@@ -991,7 +1013,7 @@
     }
     function productOrderTotal(p){
       const subtotal=cartTotal()+getProductSalePrice(p)*quantity;
-      return subtotal+(subtotal>=250?0:12);
+      return subtotal+(subtotal>=250?0:1.5);
     }
     function renderCardBrandMarks(){
       return `<span class="flex items-center gap-2" aria-label="Visa and Mastercard">
@@ -1083,7 +1105,7 @@
       if(!["bank","card","cod"].includes(method)||(method==="bank"&&!bank)){showToast("Please choose a payment method.");return}
       const product=currentProduct,key=`${product.id}-${selectedSize}`,existing=cart.find(item=>item.id===product.id&&item.size===selectedSize);
       if(existing)existing.quantity+=quantity;else cart.push({key,id:product.id,size:selectedSize,quantity});
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5;
       checkoutPaymentIntent={
         method,
         paymentLabel:method==="cod"?"Cash on Delivery (COD)":method==="card"?`Credit / Debit Card (•••• ${cardLastFour})`:`${bank.name} (KHQR)`,
@@ -1142,7 +1164,7 @@
     function cartHasUnpricedItems(){return cart.some(item=>{const product=products.find(p=>p.id===item.id);return !product||!Number.isFinite(product.price)})}
     function cartTotal(){return cart.reduce((sum,item)=>{const product=products.find(p=>p.id===item.id);return sum+(product&&Number.isFinite(product.price)?getProductSalePrice(product):0)*item.quantity},0)}
     function renderBag(){
-      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:12,total=subtotal+shippingFee;
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0),hasUnpricedItems=cartHasUnpricedItems(),subtotal=cartTotal(),threshold=250,remaining=Math.max(0,threshold-subtotal),shippingFee=subtotal>=threshold?0:1.5,total=subtotal+shippingFee;
       document.getElementById("bagCount").textContent=count;document.getElementById("bagHeadingCount").textContent=`(${count})`;
       document.getElementById("bagContents").innerHTML=cart.length?`${hasUnpricedItems?`<p class="py-5 text-xs text-stone-600">Waiting for Unit Price before calculating your total.</p>`:`<div class="py-5"><p class="text-xs text-stone-600">${remaining?`You’re ${money(remaining)} away from complimentary shipping.`:"Complimentary shipping is on us."}</p><div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100,subtotal/threshold*100)}%"></div></div></div>`}${cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<article class="flex gap-4 border-t border-black/10 py-5"><img class="h-32 w-24 object-cover" src="${image(p,0,260)}" alt="${p.name}"><div class="flex flex-1 flex-col"><div class="flex justify-between gap-3"><div><h3 class="text-sm">${p.name}</h3><p class="mt-1 text-xs text-stone-500">Size ${item.size}</p></div>${renderLineItemPrice(p,item.quantity)}</div><div class="mt-auto flex items-center justify-between"><div class="cart-qty flex items-center gap-2"><button aria-label="Decrease ${p.name} quantity" onclick="changeCart('${item.key}',-1)">−</button><span class="text-xs">${item.quantity}</span><button aria-label="Increase ${p.name} quantity" onclick="changeCart('${item.key}',1)">+</button></div><button onclick="removeCart('${item.key}')" class="text-[10px] text-stone-500 underline underline-offset-4">Remove</button></div></div></article>`}).join("")}`:`<div class="flex h-full flex-col items-center justify-center py-20 text-center"><p class="serif text-2xl">Your bag is taking a moment.</p><p class="mt-2 text-sm text-stone-500">There is nothing in it just yet.</p><button class="primary-button mt-6 px-6 py-3 text-[10px] uppercase tracking-widest" onclick="closeDrawers();showShop()">Discover the collection</button></div>`;
       document.getElementById("bagFooter").innerHTML=!cart.length?"":hasUnpricedItems?`<p class="text-xs text-stone-600">Checkout will be available once every product has a valid Unit Price.</p>`:`<div class="space-y-2.5 text-xs">${renderVatBreakdown(subtotal,cartOriginalTotal())}<div class="flex justify-between"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-stone-500"><span>Shipping</span><span>${shippingFee===0?"Complimentary":money(shippingFee)}</span></div><div class="flex justify-between border-t border-black/10 pt-3 text-sm font-medium"><span>Total</span><span>${money(total)}</span></div></div><p class="mt-2 text-[10px] text-stone-500">Complimentary shipping on orders of $250 or more.</p><button class="primary-button mt-5 w-full py-4 text-[10px] uppercase tracking-[.18em]" onclick="checkout()">Proceed to checkout <span class="ml-3">→</span></button>`;
@@ -1221,7 +1243,7 @@
       const container=document.getElementById("checkoutView");
       if(!container)return;
       if(lastOrder){renderOrderConfirmation();return}
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5,total=subtotal+shippingFee;
       const values=draft||{name:currentUser?.name||"",phone:"",email:currentUser?.email||"",address:"",cardNumber:"",cardExpiry:"",cardCvv:"",cardName:""};
       const field=(id,label,type,auto,value,placeholder,wide)=>`<div class="${wide?"sm:col-span-2":""}"><label for="${id}">${label}</label><input id="${id}" type="${type}" required autocomplete="${auto}" value="${escapeHtml(value)}" placeholder="${placeholder}"></div>`;
       container.innerHTML=`<div class="mx-auto max-w-[1100px] px-4 py-8 md:px-10 md:py-12">
@@ -1298,7 +1320,7 @@
           return;
         }
       }
-      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:12,total=subtotal+shippingFee;
+      const subtotal=cartTotal(),shippingFee=subtotal>=250?0:1.5,total=subtotal+shippingFee;
       const orderItems=cart.map(item=>{const p=products.find(x=>x.id===item.id);return {name:p.name,size:item.size,quantity:item.quantity,price:getProductSalePrice(p),image:image(p,0,200)}});
       lastOrder={
         orderNumber:`VC-${Math.floor(100000+Math.random()*900000)}`,
@@ -1405,10 +1427,11 @@
         const safeImagePath=rawImagePath.startsWith("\\\\")?"":escapeHtml(rawImagePath);
         const productImages=imageUrls.length?imageUrls:safeImagePath?[safeImagePath]:[];
         const lowerStyle=style.toLowerCase();
-        const category=["Dresses","Shirts","Skirts"].find(value=>lowerStyle.includes(value.slice(0,-1).toLowerCase()))||"Products";
+        const searchName=`${lowerStyle} ${productName.toLowerCase()}`;
+        const category=/dress/.test(searchName)?"Dresses":/skirt/.test(searchName)?"Skirts":/\bshirt/.test(searchName)?"Shirts":"Top";
         const division=divisionByCutnoPrefix[styleCode.charAt(0)]||"";
         return {id:cutno||`product-${index+1}`,cutNo:cutno,styleCode,printno,name:productName,category,division,divisions:division?[division]:[],fabric:[],price,colors:color?[[color,"#99958a"]]:[],images:productImages,tag:stock>0?"In Stock":"Out of Stock",newness:0,description:`Style: ${style}. CutNo: ${cutno}. Division: ${division||"Unspecified"}. Color: ${color||"Not specified"}. Stock: ${stock}.`,total_balance:stock};
-      });
+      }).filter(product=>!HIDDEN_PRODUCTS.includes(product.id));
     }
     async function loadDatabaseProducts(){
       const grid=document.getElementById("productGrid");

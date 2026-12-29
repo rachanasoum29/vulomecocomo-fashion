@@ -27,35 +27,6 @@
       "Price": 5.75
     },
     {
-      "name": "Noir & Bone Motif Blouse",
-      "Image": "/images/105196-1.webp",
-      "images": [
-        "/images/105196-1.webp",
-        "/images/105196-2.webp",
-        "/images/105196-3.webp",
-        "/images/105196-4.webp",
-        "/images/00Y6.webp"
-      ],
-      "ID": "00-0000-1515889",
-      "Style": "3DY00Y693094C / 105196",
-      "color": "BLACK-BONE",
-      "Price": 5.3
-    },
-    {
-      "name": "Crimson & Noir Botanical Top",
-      "Image": "/images/105242-1.webp",
-      "images": [
-        "/images/105242-1.webp",
-        "/images/105242-2.webp",
-        "/images/105242-3.webp",
-        "/images/105242-4.webp"
-      ],
-      "ID": "00-0000-1553501",
-      "Style": "3DY7A0593094C / 105242",
-      "color": "BLACK-TNGRED",
-      "Price": 5.3
-    },
-    {
       "name": "Umber & Ivory Stripe Tunic",
       "Image": "/images/105304-1.webp",
       "images": [
@@ -79,20 +50,6 @@
       "Price": 5.2
     },
     {
-      "name": "Peach & Ivory Woven Blouse",
-      "Image": "/images/105883-1.webp",
-      "images": [
-        "/images/105883-1.webp",
-        "/images/105883-2.webp",
-        "/images/105883-3.webp",
-        "/images/105883-4.webp"
-      ],
-      "ID": "00-0000-1571819",
-      "Style": "3AJC9B3193893B / 105883",
-      "color": "BLK-PCHBIVOR",
-      "Price": 8.6
-    },
-    {
       "name": "Peach & Ivory Relaxed Blouse",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\6AJC9B3193893B_BLK-PCHBIVOR.jpg",
       "ID": "00-0000-1571819",
@@ -107,21 +64,6 @@
       "Style": "9AJC9B3193893B / 105905",
       "color": "BLK-PCHBIVOR",
       "Price": 8.5
-    },
-    {
-      "name": "Petite Cream & Almond Tunic",
-      "Image": "/images/105970-1.webp",
-      "images": [
-        "/images/105970-1.webp",
-        "/images/105970-2.webp",
-        "/images/105970-3.webp",
-        "/images/105970-4.webp",
-        "/images/5B80.webp"
-      ],
-      "ID": "00-0000-1571808",
-      "Style": "9DY5B8093094C / 105970",
-      "color": "CREAM-MNKALM",
-      "Price": 5.35
     },
     {
       "name": "Heritage Blue & White Top",
@@ -159,28 +101,6 @@
       "color": "NAVY-PLMRUS",
       "Price": 5.6
     },
-    {
-      "name": "Sierra & Almond Ikat Tunic",
-      "Image": "/images/107819-1.webp",
-      "images": [
-        "/images/107819-1.webp",
-        "/images/107819-2.webp",
-        "/images/107819-3.webp",
-        "/images/107819-4.webp",
-        "/images/107819-5.webp"
-      ],
-      "ID": "00-0000-1565466",
-      "Style": "3DY0B2093457A / 107819",
-      "color": "BLK-SIERALMN",
-      "Price": 5.4
-    },
-
-
-
-
-    
-
-    
   {
     "name": "BLK-TAUMAOLV Top",
     "Image": "/images/105066-1.webp",
@@ -302,36 +222,6 @@
     "Price": 5.3
   },
   {
-    "name": "WHTASP-COFEB Top",
-    "Image": "/images/105185-1.webp",
-    "images": [
-      "/images/105185-1.webp",
-      "/images/105185-2.webp",
-      "/images/105185-3.webp",
-      "/images/105185-4.webp",
-      "/images/105185-5.webp"
-    ],
-    "ID": "00-0000-1553312",
-    "Style": "6DY7A0293094C / 105185",
-    "color": "WHTASP-COFEB",
-    "Price": 5.75
-  },
-  {
-    "name": "BLACK-BONE Top",
-    "Image": "/images/105196-1.webp",
-    "images": [
-      "/images/105196-1.webp",
-      "/images/105196-2.webp",
-      "/images/105196-3.webp",
-      "/images/105196-4.webp",
-      "/images/105196-5.webp"
-    ],
-    "ID": "00-0000-1515889",
-    "Style": "3DY00Y693094C / 105196",
-    "color": "BLACK-BONE",
-    "Price": 5.3
-  },
-  {
     "name": "TAUPE-BLACK Top",
     "Image": "/images/105198-1.webp",
     "images": [
@@ -435,36 +325,6 @@
     "Style": "3DY623G85786H / 105244",
     "color": "BLACK-REDIVO",
     "Price": 6.0
-  },
-  {
-    "name": "BLACK-BRNIVO Top",
-    "Image": "/images/105304-1.webp",
-    "images": [
-      "/images/105304-1.webp",
-      "/images/105304-2.webp",
-      "/images/105304-3.webp",
-      "/images/105304-4.webp",
-      "/images/105304-5.webp"
-    ],
-    "ID": "00-0000-1565466",
-    "Style": "6DY0B2293094C / 105304",
-    "color": "BLACK-BRNIVO",
-    "Price": 5.75
-  },
-  {
-    "name": "BLACK-BONE Top",
-    "Image": "/images/105307-1.webp",
-    "images": [
-      "/images/105307-1.webp",
-      "/images/105307-2.webp",
-      "/images/105307-3.webp",
-      "/images/105307-4.webp",
-      "/images/105307-5.webp"
-    ],
-    "ID": "00-0000-1497546",
-    "Style": "6DY808W93094C / 105307",
-    "color": "BLACK-BONE",
-    "Price": 5.75
   },
   {
     "name": "BLK-WHITE Top",
@@ -893,8 +753,7 @@
       "/images/106473-1.webp",
       "/images/106473-2.webp",
       "/images/106473-3.webp",
-      "/images/106473-4.webp",
-      "/images/106473-5.webp"
+      "/images/106473-4.webp"
     ],
     "ID": "00-0000-0745906",
     "Style": "3DY117D93886H / 106473",
@@ -1128,13 +987,12 @@
   },
   {
     "name": "HIBIS-APRCOT Top",
-    "Image": "/images/107045-1.webp",
+    "Image":"images/107045-1.webp",
     "images": [
       "/images/107045-1.webp",
       "/images/107045-2.webp",
       "/images/107045-3.webp",
-      "/images/107045-4.webp",
-      "/images/107045-5.webp"
+      "/images/107045-4.webp"
     ],
     "ID": "98-6269-0000000",
     "Style": "3D0252I94099M / 107045",
@@ -1200,21 +1058,6 @@
     "Style": "3DY473H93094C / 107307",
     "color": "WHITE-BLKTAP",
     "Price": 5.4
-  },
-  {
-    "name": "WHTASP-COFEB Top",
-    "Image": "/images/107331-1.webp",
-    "images": [
-      "/images/107331-1.webp",
-      "/images/107331-2.webp",
-      "/images/107331-3.webp",
-      "/images/107331-4.webp",
-      "/images/107331-5.webp"
-    ],
-    "ID": "00-0000-1553312",
-    "Style": "6DY7A0294656 / 107331",
-    "color": "WHTASP-COFEB",
-    "Price": 5.3
   },
   {
     "name": "CHERYTOM-TEA Top",
