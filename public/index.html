@@ -313,7 +313,7 @@
       <button id="accountButton" class="icon-button" aria-label="Sign in or account" onclick="openAuthView()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span id="accountDot" class="hidden absolute right-2 top-2 h-2 w-2 rounded-full bg-olive"></span></button>
       <button class="icon-button" aria-label="Wishlist" onclick="openDrawer('wishlist')"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg><span class="bag-count" id="wishlistCount">0</span></button>
       <button class="icon-button" aria-label="Shopping bag" onclick="openDrawer('bag')"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="bagCount">0</span></button>
-      <a href="https://vulomecocomo-apparel.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link profile-link">Profile</a>
+      <a href="https://volumecocomo-apparelinc.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link profile-link">Profile</a>
     </div>
   </header>
   <section id="searchPanel" class="search-panel" aria-label="Search products">
@@ -1484,5 +1484,34 @@
     readStateFromUrl();renderFilterSidebar();updateAccountIndicator();loadDatabaseProducts();
     if(!isHomeReload&&!window.location.hash&&!new URLSearchParams(window.location.search).has("product")){requestAnimationFrame(()=>document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"}))}
   </script>
+<!-- Jump-to-pagination button -->
+<style>
+  .to-pages{position:fixed;right:18px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+  .to-pages.show{opacity:1;visibility:visible;transform:none}
+  .to-pages svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button type="button" id="toPagesBtn" class="to-pages" aria-label="Scroll down to page numbers">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+</button>
+<script>
+  (()=>{
+    const button=document.getElementById("toPagesBtn");
+    const shop=document.getElementById("shopView");
+    const grid=document.getElementById("productGrid");
+    const pages=document.getElementById("pagination");
+    function update(){
+      const show=!shop.classList.contains("hidden")
+        && pages.children.length>0
+        && grid.getBoundingClientRect().top<window.innerHeight*0.5
+        && pages.getBoundingClientRect().top>window.innerHeight;
+      button.classList.toggle("show",show);
+    }
+    button.addEventListener("click",()=>pages.scrollIntoView({behavior:"smooth",block:"center"}));
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    if("ResizeObserver" in window)new ResizeObserver(update).observe(document.body);
+    update();
+  })();
+</script>
 </body>
 </html>
