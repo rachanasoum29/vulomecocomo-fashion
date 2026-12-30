@@ -479,51 +479,6 @@
     "Price": 9.3
   },
   {
-    "name": "WHITE-BLACK Dress",
-    "Image": "/images/108533-1.jpeg",
-    "images": [
-      "/images/108533-1.jpeg",
-      "/images/108533-2.jpeg",
-      "/images/108533-3.jpeg",
-      "/images/108533-4.jpeg",
-      "/images/108533-5.jpg"
-    ],
-    "ID": "00-0000-1528694",
-    "Style": "3DY35E693420H /108533",
-    "color": "WHITE-BLACK",
-    "Price": 7
-  },
-   {
-    "name": "BLACK-SVILLA Dress",
-    "Image": "/images/108796-1.jpeg",
-    "images": [
-      "/images/108796-1.jpeg",
-      "/images/108796-2.jpeg",
-      "/images/108796-3.jpeg",
-      "/images/108796-4.jpeg",
-      "/images/108796-5.jpg"
-    ],
-    "ID": "00-0000-1559026",
-    "Style": "9AJC11Y29321H /108796",
-    "color": "BLACK-SVILLA",
-    "Price": 8.50
-  },
-  {
-    "name": "BLACK-BLTHCRM Dress",
-    "Image": "/images/106034-1.jpeg",
-    "images": [
-      "/images/106034-1.jpeg",
-      "/images/106034-2.jpeg",
-      "/images/106034-3.jpeg",
-      "/images/106034-4.jpeg",
-      "/images/106034-5.webp"
-    ],
-    "ID": "17-7973-8000000",
-    "Style": "6AJC149M93462Q /106034",
-    "color": "BLACK-BLTHCRM",
-    "Price": 10.40
-  },
-  {
     "name": "BLK-WHTTAUPE Top",
     "Image": "/images/106473-1.webp",
     "images": [
@@ -626,21 +581,6 @@
     "Style": "6DY75X593457E / 106783",
     "color": "BLACK-IVOR",
     "Price": 5.69
-  },
-  {
-    "name": "NAVY-WHITE Top",
-    "Image": "/images/106792-1.webp",
-    "images": [
-      "/images/106792-1.webp",
-      "/images/106792-2.webp",
-      "/images/106792-3.webp",
-      "/images/106792-4.webp",
-      "/images/106792-5.webp"
-    ],
-    "ID": "10-2736-7000000",
-    "Style": "6DY111L94460J / 106792",
-    "color": "NAVY-WHITE",
-    "Price": 7.8
   },
   {
     "name": "IVORY-MULTI Top",
