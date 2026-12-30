@@ -134,21 +134,6 @@
     "Price": 5.25
   },
   {
-    "name": "WHITE-BLKTA Top",
-    "Image": "/images/105149-1.webp",
-    "images": [
-      "/images/105149-1.webp",
-      "/images/105149-2.webp",
-      "/images/105149-3.webp",
-      "/images/105149-4.webp",
-      "/images/105149-5.webp"
-    ],
-    "ID": "00-0000-1007618",
-    "Style": "3DY473H93094C / 105149",
-    "color": "WHITE-BLKTA",
-    "Price": 5.3
-  },
-  {
     "name": "BLACK-IVOTAU Top",
     "Image": "/images/105155-1.webp",
     "images": [
