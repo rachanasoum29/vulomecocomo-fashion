@@ -81,20 +81,6 @@
       "Price": 6.95
     },
     {
-      "name": "Coffee Bean Print Easy-Fit Top",
-      "Image": "/images/107331-1.webp",
-      "images": [
-        "/images/107331-1.webp",
-        "/images/107331-2.webp",
-        "/images/107331-3.webp",
-        "/images/107331-4.webp"
-      ],
-      "ID": "00-0000-1553312",
-      "Style": "6DY7A0294656 / 107331",
-      "color": "WHTASP-COFEB",
-      "Price": 5.3
-    },
-    {
       "name": "Navy & Plum Rust Tunic",
       "Image": "\\\\filedisk\\egs\\ACTUALP\\6MES63Y495106G_NAVY-PLMRUS.jpg",
       "ID": "00-0000-1559529",
