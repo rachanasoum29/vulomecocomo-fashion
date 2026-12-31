@@ -1513,5 +1513,69 @@
     update();
   })();
 </script>
+<!-- Product card animation: paste just above </body> in index.html -->
+<style>
+  .product-image{transition:box-shadow .3s ease}
+  .product-image.fx-wait{opacity:0}
+  .product-image.fx-in{animation:fxRise .8s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes fxRise{from{opacity:0;transform:translateY(48px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes fxFade{from{opacity:0}to{opacity:1}}
+  @media(hover:hover){
+    .product-card:hover .product-image{box-shadow:0 16px 32px rgba(36,35,31,.18)}
+  }
+  /* Visitors who turned motion off get a gentle fade only */
+  @media(prefers-reduced-motion:reduce){
+    .product-image{transition:none}
+    .product-image.fx-in{animation-name:fxFade}
+  }
+</style>
+<script>
+  (()=>{
+    // Replace the old reveal so the two do not clash
+    revealCards=()=>{};
+    const grid=document.getElementById("productGrid");
+    const shown=new Set();
+    let lastKey="";
+    const viewer=new IntersectionObserver(entries=>{
+      entries.filter(e=>e.isIntersecting).forEach((entry,order)=>{
+        const photoBox=entry.target;
+        viewer.unobserve(photoBox);
+        shown.add(photoBox.closest(".product-card").dataset.productId);
+        photoBox.style.animationDelay=`${order*120}ms`;
+        photoBox.classList.replace("fx-wait","fx-in");
+        photoBox.addEventListener("animationend",()=>{
+          photoBox.classList.remove("fx-in");
+          photoBox.style.animationDelay="";
+        },{once:true});
+      });
+    },{threshold:.12});
+
+    function setup(){
+      viewer.disconnect();
+      const cards=[...grid.querySelectorAll(".product-card")];
+      const key=cards.map(c=>c.dataset.productId).join();
+      if(key!==lastKey){lastKey=key;shown.clear()} // new page or filter: animate again
+      cards.forEach(card=>{
+        // Second photo on hover, if the product has one
+        const product=products.find(p=>p.id===card.dataset.productId);
+        if(product&&product.images.length>1){
+          const alt=document.createElement("img");
+          alt.className="alt-photo";
+          alt.src=image(product,1);
+          alt.alt="";
+          alt.loading="lazy";
+          card.querySelector(".product-image").appendChild(alt);
+        }
+        if(!shown.has(card.dataset.productId)){
+          const photoBox=card.querySelector(".product-image");
+          photoBox.classList.add("fx-wait");
+          viewer.observe(photoBox);
+        }
+      });
+    }
+    new MutationObserver(setup).observe(grid,{childList:true});
+    setup();
+  })();
+</script>
 </body>
 </html>
