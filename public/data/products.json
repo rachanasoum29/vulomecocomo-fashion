@@ -449,36 +449,6 @@
     "Price": 8.8
   },
   {
-    "name": "NAVY-LILTE Dress Pitite",
-    "Image": "/images/106421-1.webp",
-    "images": [
-      "/images/106421-1.webp",
-      "/images/106421-2.webp",
-      "/images/106421-3.webp",
-      "/images/106421-4.webp",
-      "/images/106421-5.webp"
-    ],
-    "ID": "00-0000-1497546",
-    "Style": "9AJC813J93421H / 106421",
-    "color": "NAVY-LILTE",
-    "Price": 8.5
-  },
-  {
-    "name": "NAVY-LILTE Dress Plus",
-    "Image": "/images/106427-1.webp",
-    "images": [
-      "/images/106427-1.webp",
-      "/images/106427-2.webp",
-      "/images/106427-3.webp",
-      "/images/106427-4.webp",
-      "/images/106427-5.webp"
-    ],
-    "ID": "00-0000-1497546",
-    "Style": "6AJC813J93421H / 106427",
-    "color": "NAVY-LILTE",
-    "Price": 9.3
-  },
-  {
     "name": "BLK-WHTTAUPE Top",
     "Image": "/images/106473-1.webp",
     "images": [
