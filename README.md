@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Admin dashboard
+
+Open `/admin` to sign in and manage products, payment QR codes, hero slides,
+discounts, best sellers, and product visibility. There is no public sign-up.
+Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` as server
+environment variables. For local development, keep them in `.env.local` (never
+in client-side code or a committed file). Add the same variables to the Vercel
+project's server environment settings for deployment.
+
+Vercel's filesystem is not persistent. Connect Vercel Blob and configure its
+server-only `BLOB_READ_WRITE_TOKEN` to keep dashboard edits and uploaded images
+across deployments. Without that token, local development writes to
+`public/data` and `public/images/uploads`; production writes are rejected
+rather than pretending they were saved. Existing SQL Server data is not
+modified by the dashboard.
+
 ## SQL product data
 
 The product API runs in Python and reads from the SQL Server view

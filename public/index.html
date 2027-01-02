@@ -319,9 +319,9 @@
   </section>
   <main>
     <div id="shopView">
-      <section class="mx-auto max-w-[1440px] px-5 pt-6 md:px-10 md:pt-8" aria-label="New season editorial banner">
+      <section id="heroBannerSection" class="mx-auto max-w-[1440px] px-5 pt-6 md:px-10 md:pt-8" aria-label="New season editorial banner">
         <div class="relative h-[360px] w-full overflow-hidden rounded-xl bg-[#24231f] sm:h-[420px] md:h-[480px] lg:h-[510px]">
-          <img src="images/hero.jpeg" onerror="this.onerror=null;this.src='images/cover.jpg'" alt="Editorial fashion look from the new season" class="hero-banner-img absolute inset-0 h-full w-full object-cover object-center">
+          <img id="heroBannerImage" src="images/hero.jpeg" onerror="this.onerror=null;this.src='images/cover.jpg'" alt="Editorial fashion look from the new season" class="hero-banner-img absolute inset-0 h-full w-full object-cover object-center">
           <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" aria-hidden="true"></div>
           <div class="relative z-10 flex h-full items-center px-7 sm:px-12 md:px-16">
             <div class="max-w-md text-white">
@@ -433,10 +433,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     const VAT_PERCENT=10;
-    const BEST_SELLERS=["105304","105185","105196","105242"];
-    const HIDDEN_PRODUCTS=["105168"];
+    let BEST_SELLERS=["105304","105185","105196","105242"];
+    let HIDDEN_PRODUCTS=["105168"];
     let products = [];
-    const staticPromotions=[
+    let heroCarouselTimer=null;
+    let staticPromotions=[
   {
     productId: "105185",
     discountPercent: 30,
@@ -1406,6 +1407,23 @@
     document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeDrawers();closeSizeGuide();toggleSearch(false)}});
     const isHomeReload=window.location.pathname.endsWith("/index.html");
     if(isHomeReload){window.history.replaceState(null,"","/"+window.location.search+window.location.hash)}
+    function applyHeroImages(images){
+      const section=document.getElementById("heroBannerSection");
+      const image=document.getElementById("heroBannerImage");
+      const validImages=Array.isArray(images)?images.filter(url=>typeof url==="string"&&url.trim()):[];
+      if(heroCarouselTimer)clearInterval(heroCarouselTimer);
+      heroCarouselTimer=null;
+      if(!validImages.length){section.classList.add("hidden");return}
+      section.classList.remove("hidden");
+      let index=0;
+      image.src=validImages[index];
+      if(validImages.length>1){
+        heroCarouselTimer=setInterval(()=>{
+          index=(index+1)%validImages.length;
+          image.src=validImages[index];
+        },5000);
+      }
+    }
     function mapProductRows(rows){
       return (Array.isArray(rows)?rows:[]).map((row,index)=>{
         const styleParts=typeof row.Style==="string"?row.Style.split("/").map(part=>part.trim()):[];
@@ -1438,9 +1456,29 @@
       try{
         let payload=null;
         try{
-          const staticResponse=await fetch("/data/products.json",{cache:"no-store"});
-          if(staticResponse.ok)payload=await staticResponse.json();
+          const storefrontResponse=await fetch("/api/storefront",{cache:"no-store"});
+          if(storefrontResponse.ok){
+            payload=await storefrontResponse.json();
+            if(Array.isArray(payload.bestSellers))BEST_SELLERS=payload.bestSellers;
+            if(Array.isArray(payload.hiddenProducts))HIDDEN_PRODUCTS=payload.hiddenProducts;
+            if(Array.isArray(payload.promotions))staticPromotions=payload.promotions;
+            if(Array.isArray(payload.heroImages))applyHeroImages(payload.heroImages);
+            else if(typeof payload.heroImage==="string")applyHeroImages([payload.heroImage]);
+            if(payload.paymentQrs&&typeof payload.paymentQrs==="object"){
+              localPaymentBanks.forEach(bank=>{
+                if(typeof payload.paymentQrs[bank.id]==="string"&&payload.paymentQrs[bank.id].trim()){
+                  bank.qrPath=payload.paymentQrs[bank.id].trim();
+                }
+              });
+            }
+          }
         }catch{}
+        if(!payload||!Array.isArray(payload.data)||!payload.data.length){
+          try{
+            const staticResponse=await fetch("/data/products.json",{cache:"no-store"});
+            if(staticResponse.ok)payload=await staticResponse.json();
+          }catch{}
+        }
         if(!payload||!Array.isArray(payload.data)||!payload.data.length){
           const response=await fetch("/api/wf10",{cache:"no-store"});
           payload=await response.json();

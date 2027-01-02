@@ -1,0 +1,43 @@
+{
+  "bestSellers": [
+    "105304",
+    "105185",
+    "105196",
+    "105242"
+  ],
+  "hiddenProducts": [],
+  "promotions": [
+    {
+      "productId": "105185",
+      "discountPercent": 30,
+      "description": "Explore this selected style at a special price. Add a fresh piece to your wardrobe while this offer is available.",
+      "conditions": "Valid for the selected product only."
+    },
+    {
+      "productId": "107023",
+      "discountPercent": 30,
+      "description": "Discover this style at a reduced price. Enjoy a little extra value with your purchase.",
+      "conditions": "Valid for the selected product only."
+    },
+    {
+      "productId": "106746",
+      "discountPercent": 30,
+      "description": "Find your next favorite look with this special offer on our selected top.",
+      "conditions": "Valid for the selected product only."
+    },
+    {
+      "productId": "107365",
+      "discountPercent": 30,
+      "description": "Enjoy a special price on this tunic while the offer is available.",
+      "conditions": "Valid for the selected product only."
+    }
+  ],
+  "paymentQrs": {
+    "aba": "/images/payments/qr-aba.png",
+    "wing": "/images/payments/qr-wing.png",
+    "ac": "/images/payments/qr-ac.png"
+  },
+  "heroImages": [
+    "/images/hero.jpeg"
+  ]
+}
