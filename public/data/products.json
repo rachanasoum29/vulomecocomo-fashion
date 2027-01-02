@@ -117,6 +117,36 @@
     "Price": 6.0
   },
     {
+    "name": "PURPLE-PINK Top",
+    "Image": "/images/107365-1.webp",
+    "images": [
+      "/images/107365-1.webp",
+      "/images/107365-2.png",
+      "/images/107365-3.webp",
+      "/images/107365-4.webp",
+      "/images/107365-5.webp"
+    ],
+    "ID": "17-8561-2000000",
+    "Style": "9MES303K95332C / 107365",
+    "color": "PURPLE-PINK",
+    "Price": 6.0
+  },
+  {
+    "name": "TBLU-BERYPNK Top",
+    "Image": "/images/107360-1.jpeg",
+    "images": [
+      "/images/107360-1.jpeg",
+      "/images/107360-2.jpeg",
+      "/images/107360-3.jpeg",
+      "/images/107360-4.jpeg",
+      "/images/107360-5.jpeg"
+    ],
+    "ID": "00-0000-1547227",
+    "Style": "9DY0A2695436 / 107360",
+    "color": "TBLU-BERYPNK",
+    "Price": 5.5
+  },
+    {
       "name": "Umber & Ivory Stripe Tunic",
       "Image": "/images/105304-1.webp",
       "images": [
@@ -642,36 +672,6 @@
     "Style": "9DY117D94327 / 107350",
     "color": "CHERYTOM-TEA",
     "Price": 5.35
-  },
-  {
-    "name": "TBLU-BERYPNK Top",
-    "Image": "/images/107360-1.jpeg",
-    "images": [
-      "/images/107360-1.jpeg",
-      "/images/107360-2.jpeg",
-      "/images/107360-3.jpeg",
-      "/images/107360-4.jpeg",
-      "/images/107360-5.jpeg"
-    ],
-    "ID": "00-0000-1547227",
-    "Style": "9DY0A2695436 / 107360",
-    "color": "TBLU-BERYPNK",
-    "Price": 5.5
-  },
-  {
-    "name": "PURPLE-PINK Top",
-    "Image": "/images/107365-1.png",
-    "images": [
-      "/images/107365-1.png",
-      "/images/107365-2.png",
-      "/images/107365-3.png",
-      "/images/107365-4.png",
-      "/images/107365-5.png"
-    ],
-    "ID": "17-8561-2000000",
-    "Style": "9MES303K95332C / 107365",
-    "color": "PURPLE-PINK",
-    "Price": 6.0
   },
   {
     "name": "Sierra & Almond Ikat Tunic",
