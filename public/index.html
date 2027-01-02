@@ -33,7 +33,7 @@
     #productGrid{scroll-margin-top:112px}
     #collection{scroll-margin-top:100px}
     .shop-layout{display:flex;gap:40px;align-items:flex-start}
-    .filter-sidebar{width:260px;flex-shrink:0;position:sticky;top:120px;max-height:calc(100dvh - 140px);overflow-y:auto;padding:0 8px 0 4px}
+    .filter-sidebar{width:260px;flex-shrink:0;position:sticky;top:120px;align-self:flex-start;max-height:calc(100dvh - 140px);overflow-y:auto;overscroll-behavior:contain;padding:0 8px 0 4px}
     .filter-sidebar-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
     .filter-accordion{border-bottom:1px solid var(--line)}
     .filter-accordion summary{display:flex;align-items:center;justify-content:space-between;padding:14px 0;cursor:pointer;list-style:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
@@ -132,8 +132,6 @@
     }
     @media(min-width:641px) and (max-width:1000px){.wordmark{font-size:14px;letter-spacing:.12em}.desktop-nav{gap:.5rem;margin-right:10px}.nav-link{font-size:8px;letter-spacing:.05em}.icon-button{width:34px}}
     @media(max-width:360px){.site-header{padding-left:8px;padding-right:8px}.wordmark{font-size:11px;letter-spacing:.08em}.nav-link{font-size:7px}.desktop-nav{gap:3px}.icon-button{width:26px}}
-    button[aria-label$="QR payment"]{width:56px;height:56px;min-height:0;flex:none;padding:0;overflow:hidden}
-    button[aria-label$="QR payment"] img{width:100%;height:100%;max-width:none;object-fit:cover}
     .bank-frame{display:flex;width:max-content;justify-content:flex-start;gap:8px;border:1px solid var(--line);padding:10px}
     .bank-frame button{border:0;opacity:1}
     .bank-frame button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
@@ -1023,10 +1021,8 @@
         <p class="eyebrow text-[9px] text-stone-500">PAYMENT OPTIONS</p>
         <div class="mt-3">
           <p class="eyebrow text-[8px] text-stone-500">LOCAL BANK</p>
-          <div class="bank-frame mt-2">
-            ${localPaymentBanks.map(item=>{const selected=productPaymentGroup==="bank"&&selectedProductBank===item.id;return `<button type="button" aria-label="${item.name}, show QR payment" aria-pressed="${selected}" aria-expanded="${selected}" onclick="selectProductBank('${item.id}')" class="flex min-h-[64px] min-w-0 items-center justify-center border px-3 py-3 transition-all ${selected?"scale-105 border-ink bg-ink/5":"border-black/15 opacity-75 hover:border-ink hover:opacity-100"}"><img src="${item.logoPath}" alt="" aria-hidden="true" onerror="this.hidden=true" class="h-8 w-auto max-w-full object-contain"></button>`}).join("")}
-          </div>
           <div class="mt-2 grid grid-cols-2 gap-2">
+            ${localPaymentBanks.map(item=>{const selected=productPaymentGroup==="bank"&&selectedProductBank===item.id;return `<button type="button" aria-label="${item.name}, show QR payment" aria-pressed="${selected}" aria-expanded="${selected}" onclick="selectProductBank('${item.id}')" class="flex min-h-[58px] min-w-0 items-center justify-between gap-2 rounded-[10px] border px-3 py-2 text-left transition-colors ${selected?"border-ink bg-ink/5":"border-black/15 hover:border-ink"}"><span class="text-[13px] font-medium">${item.appName}</span><img src="${item.logoPath}" alt="" aria-hidden="true" onerror="this.hidden=true" class="h-8 w-8 shrink-0 rounded-md object-contain"></button>`}).join("")}
             <button type="button" aria-pressed="${productPaymentGroup==="card"}" aria-expanded="${productPaymentGroup==="card"}" onclick="toggleProductPaymentGroup('card')" class="flex min-h-[58px] items-center justify-between gap-2 border px-3 py-2 text-left transition-colors ${productPaymentGroup==="card"?"border-ink bg-ink/5":"border-black/15 hover:border-ink"}">
               <span class="text-[10px] font-medium uppercase tracking-[.1em]">Card</span>
               ${renderCardBrandMarks()}
@@ -1517,7 +1513,7 @@
 <style>
   .product-image{transition:box-shadow .3s ease}
   .product-image.fx-wait{opacity:0}
-  .product-image.fx-in{animation:fxRise .8s cubic-bezier(.2,.7,.2,1) backwards}
+  .product-image.fx-in{animation:fxRise 1.4s cubic-bezier(.2,.7,.2,1) backwards}
   @keyframes fxRise{from{opacity:0;transform:translateY(48px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes fxFade{from{opacity:0}to{opacity:1}}
   @media(hover:hover){
@@ -1541,7 +1537,7 @@
         const photoBox=entry.target;
         viewer.unobserve(photoBox);
         shown.add(photoBox.closest(".product-card").dataset.productId);
-        photoBox.style.animationDelay=`${order*120}ms`;
+        photoBox.style.animationDelay=`${order*180}ms`;
         photoBox.classList.replace("fx-wait","fx-in");
         photoBox.addEventListener("animationend",()=>{
           photoBox.classList.remove("fx-in");
@@ -1563,7 +1559,6 @@
           alt.className="alt-photo";
           alt.src=image(product,1);
           alt.alt="";
-          alt.loading="lazy";
           card.querySelector(".product-image").appendChild(alt);
         }
         if(!shown.has(card.dataset.productId)){
@@ -1577,5 +1572,15 @@
     setup();
   })();
 </script>
+<style>
+  /* Hide the front photo once the back photo has faded in, so they never stay stacked */
+  @media(hover:hover){
+    .product-card:hover .product-image:has(.alt-photo) img:not(.alt-photo){opacity:0;transition:opacity 0s .6s,transform .65s cubic-bezier(.2,.7,.2,1)}
+  }
+</style>
+<style>
+  /* Short fade to the back photo */
+  .product-image img.alt-photo{transition:opacity .6s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+</style>
 </body>
 </html>
