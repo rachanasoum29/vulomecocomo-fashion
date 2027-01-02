@@ -19,8 +19,8 @@ export function getPool(): Promise<sql.ConnectionPool> {
   if (!config.server || !config.database || !config.user || !config.password) {
     throw new Error("Database configuration is incomplete.");
   }
-  globalForDatabase.wf10Pool ??= new sql.ConnectionPool(config).connect();
-  return globalForDatabase.wf10Pool;
+  const pool = (globalForDatabase.wf10Pool ??= new sql.ConnectionPool(config).connect());
+  return pool;
 }
 
 export async function fetchStockRows(limit?: number): Promise<Record<string, unknown>[]> {
